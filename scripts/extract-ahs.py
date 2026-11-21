@@ -168,5 +168,9 @@ def main():
  source={a['id']:a.pop('sourceText') for a in catalog if 'sourceText' in a};(DATA/'ahs-source.json').write_text(json.dumps(source,ensure_ascii=False,separators=(',',':')))
  (DATA/'ahs-catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')))
  (DATA/'ahs-coverage.json').write_text(json.dumps(dict(schemaVersion=1,documents=audit,totalEntries=len(catalog),statuses=dict(collections.Counter(a['extractionStatus'] for a in catalog))),ensure_ascii=False,indent=2))
+ # Reconcile complete headings after extraction/curated overlays. This stage
+ # changes only names and retains previous names for saved-project migration.
+ import subprocess,sys
+ subprocess.run([sys.executable,str(Path(__file__).with_name('audit-ahs-titles.py')),'--apply'],check=True)
  print(json.dumps(audit,indent=2));print('entries',len(catalog))
 if __name__=='__main__':main()
