@@ -173,15 +173,15 @@ function importSingleRates(text, project) {
   const rows = readCsv(text);
   if (!rows.length) throw Error('CSV kosong.');
   const header = rows.shift().map(c => c.trim().toLowerCase());
-  const keyIndex = header.indexOf('kunci'), priceIndex = header.indexOf('harga');
-  if (keyIndex < 0 || priceIndex < 0) throw Error('Gunakan template CSV dengan kolom kunci dan harga.');
+  const keyIndex = header.indexOf('kunci'), priceIndex = header.includes('harga')?header.indexOf('harga'):header.indexOf('harga satuan');
+  if (keyIndex < 0 || priceIndex < 0) throw Error('Gunakan template CSV dengan kolom kunci dan harga satuan.');
   const resourceRows=resources(project),allowed=new Map(resourceRows.flatMap(c=>c.aliases.map(key=>[key,c.key]))),rates={...project.rates},resourceMeta=structuredClone(project.resourceMeta||{}),draft={...project,rates,resourceMeta};
   let count = 0;
   for (const row of rows) {
     const sourceKey=row[keyIndex],key=allowed.get(sourceKey)||resourceRows.find(c=>resourceIdentity(c)===identityFromKey(sourceKey))?.key,raw=row[priceIndex]?.trim();
     if (!key) throw Error('CSV memuat sumber daya yang tidak ada pada proyek ini.');
-    for (const [column,field,max] of [['kode','code',100],['keterangan','remarks',4000],['sumber harga','priceSource',2000],['nilai kdn','kdn',100]]) {
-      const index=header.indexOf(column);
+    for (const [columns,field,max] of [[['kode'],'code',100],[['keterangan'],'remarks',4000],[['sumber harga'],'priceSource',2000],[['tkdn (%)','tkdn','nilai kdn'],'kdn',100]]) {
+      const index=columns.map(column=>header.indexOf(column)).find(index=>index>=0)??-1;
       if(index>=0){const value=row[index]||'';if(value.length>max)throw Error('Kode/keterangan HSD terlalu panjang.');setResourceMetadata(draft,key,field,value);if(['priceSource','kdn','remarks'].includes(field))markResourceFieldManual(draft,key,field);}
     }
     const shbIndex=header.indexOf('harga shb');
