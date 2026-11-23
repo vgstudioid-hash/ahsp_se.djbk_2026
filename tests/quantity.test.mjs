@@ -1,6 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
 import {validateProject,calculateProject,rateKey} from '../rab-core.js';
+import {shapeIllustration} from '../quantity-illustration.js';
 const row=(shape,dimensions,extra={})=>({...newQuantityRow(shape),dimensions,...extra});
 test('All supported area shapes use the expected geometric formulas',()=>{
  const examples=[['square',{a:3},9],['rectangle',{l:3,w:4},12],['triangle',{b:6,h:4},12],['trapezoid',{a:3,b:5,h:4},16],['parallelogram',{b:6,h:4},24],['rhombus',{d1:6,d2:4},12],['kite',{d1:6,d2:4},12],['circle',{r:2},4*Math.PI],['ellipse',{a:3,b:2},6*Math.PI]];
@@ -37,4 +38,11 @@ test('Quantity segment groups and raster illustrations survive validation and re
  assert.throws(()=>validateQuantityRows([{...row,image:'data:image/svg+xml;base64,aGVsbG8='}]));
  assert.throws(()=>validateQuantityRows([{...row,image:'https://untrusted.example/image.png'}]));
  assert.throws(()=>validateQuantityRows([{...row,image:'data:image/png;base64,'+'A'.repeat(400001)}]));
+});
+test('Quantity illustrations label every requested dimension with the selected unit',()=>{
+ const expected={rhombus:['d₁','d₂'],kite:['d₁','d₂'],square:['s'],box:['p','l','t'],cube:['s'],cylinder:['r','t'],triangularPrism:['alas','t','p'],trapezoidalPrism:['a','b','t','p'],cone:['r','t']};
+ for(const [shape,labels]of Object.entries(expected)){
+  const svg=shapeIllustration(shape,'cm');assert.match(svg,/satuan dimensi cm/);for(const label of labels)assert(svg.includes(`${label} (cm)`),`${shape}: ${label}`);
+ }
+ assert(shapeIllustration('rectangle','unsafe').includes('p (m)'));
 });
