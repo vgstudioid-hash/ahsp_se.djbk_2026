@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { calculateProject, calculateItem, rateKey, resources, toCsv, importRates, validateProject } from '../rab-core.js';
-import { hsdForm } from '../workbook-forms.js';
+import { ahsForm, hsdForm } from '../workbook-forms.js';
 const root = new URL('../public/data/',import.meta.url);
 const catalog = JSON.parse(await readFile(new URL('ahs-catalog.json',root),'utf8'));
 function fixture(){return {name:'Tes RAB',location:'Jakarta',owner:'Pemilik',date:'2026-11-05',overhead:10,tax:11,rates:{},items:[{...structuredClone(catalog[0]),id:'i1',group:'Persiapan',volume:100}],smkk:[{id:'s1',name:'Helm keselamatan',unit:'buah',volume:2,price:50000}]};}
@@ -182,7 +182,8 @@ test('Resource categories distinguish material, wages, equipment, explicit renta
  const p=fixture(),key=rateKey(p.items[0],p.items[0].components[0]);p.resourceMeta={[key]:{code:'L1',remarks:'Upah lokal',priceSource:'Survei proyek',kdn:'85%',shb:100}};const restored=validateProject(p);assert.deepEqual(restored.resourceMeta[key],p.resourceMeta[key]);
  const imported=importRates(toCsv([['kunci','harga','sumber harga','nilai kdn','keterangan'],[key,'120000','Survei toko','90','Sesuai lokasi']]),restored);assert.equal(imported.resourceMeta[key].priceSource,'Survei toko');assert.equal(imported.resourceMeta[key].kdn,'90');assert.equal(imported.resourceMeta[key].remarks,'Sesuai lokasi');assert.equal(imported.rates[key],120000);assert.equal(validateProject({...restored,...imported}).resourceMeta[key].kdn,'90');
  const modern=importRates(toCsv([['kunci','harga satuan','tkdn (%)'],[key,'125000','91%']]),restored);assert.equal(modern.rates[key],125000);assert.equal(modern.resourceMeta[key].kdn,'91%');
- const html=hsdForm(resources({...restored,...imported}),{...restored,...imported});assert.ok(html.indexOf('HARGA SATUAN (Rp)')<html.indexOf('TKDN (%)'));assert.doesNotMatch(html,/HARGA SHB/);assert.match(html,/class="hsd-note-cell"/);assert.match(html,/data-field="priceSource"/);
+ const html=hsdForm(resources({...restored,...imported}),{...restored,...imported});assert.ok(html.indexOf('HARGA SATUAN (Rp)')<html.indexOf('TKDN (%)'));assert.doesNotMatch(html,/HARGA SHB/);assert.match(html,/class="hsd-note-cell"/);assert.match(html,/data-field="priceSource"/);assert.doesNotMatch(html,/data-field="remarks"/);assert.doesNotMatch(html,/>SDA</);assert.match(html,/TKDN belum diisi/);
  const duplicate={...restored,resourceMeta:{[key]:{priceSource:'Sumber sama',remarks:'Sumber sama'}}},duplicateHtml=hsdForm(resources(duplicate),duplicate);assert.equal((duplicateHtml.match(/Sumber sama/g)||[]).length,1);
+ const ahsHtml=ahsForm(restored.items[0],calculateItem(restored.items[0],restored.rates,restored.overhead),restored,true,false);assert.match(ahsHtml,/data-component-move=/);assert.match(ahsHtml,/data-direction="-1"/);assert.match(ahsHtml,/data-direction="1"/);
  assert.throws(()=>validateProject({...p,resourceMeta:{[key]:{kdn:42}}}));assert.throws(()=>validateProject({...p,resourceMeta:{[key]:{priceSource:'x'.repeat(2001)}}}));
 });
