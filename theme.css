@@ -600,15 +600,15 @@ button.component-move:disabled{opacity:.35}
 .rab-export-menu>summary>.ahs-disclosure-icon>*{display:none!important}
 
 :is(button[data-action="backup"],button[data-action="csv"],button[data-action="quantity-csv"],button[data-action="recap-csv"],button[data-action="smkk-csv"],button[data-action="price-template"],button[data-action="resource-csv"])>:is(svg:first-child,.action-symbol-icon,.export-format-icon),
-.rab-export-options>button>:is(svg:first-child,.export-format-icon){box-sizing:border-box;width:24px!important;height:24px!important;min-width:24px;background:center/contain no-repeat url("icons/download.svg");color:transparent!important;stroke:transparent!important}
+.rab-export-options>button>:is(svg:first-child,.export-format-icon){box-sizing:border-box;width:24px!important;height:24px!important;min-width:24px;background:center/20px 20px no-repeat url("icons/download.svg");color:transparent!important;stroke:transparent!important}
 :is(button[data-action="backup"],button[data-action="csv"],button[data-action="quantity-csv"],button[data-action="recap-csv"],button[data-action="smkk-csv"],button[data-action="price-template"],button[data-action="resource-csv"])>:is(svg:first-child,.action-symbol-icon,.export-format-icon)>*,
 .rab-export-options>button>:is(svg:first-child,.export-format-icon)>*{display:none!important}
-:is(button[data-action="import-project"],button[data-action="import-rates"])>svg:first-child{box-sizing:border-box;width:24px!important;height:24px!important;min-width:24px;background:center/contain no-repeat url("icons/upload.svg");color:transparent!important;stroke:transparent!important}
+:is(button[data-action="import-project"],button[data-action="import-rates"])>svg:first-child{box-sizing:border-box;width:24px!important;height:24px!important;min-width:24px;background:center/20px 20px no-repeat url("icons/upload.svg");color:transparent!important;stroke:transparent!important}
 :is(button[data-action="import-project"],button[data-action="import-rates"])>svg:first-child>*{display:none!important}
-button[data-action="import-project"] :is(.project-action-icon,.entry-line-icon){background:center/contain no-repeat url("icons/upload.svg")!important;border:0!important}
+button[data-action="import-project"] .project-action-icon{background:center/20px 20px no-repeat url("icons/upload.svg")!important;border:0!important}
+button.project-entry-choice.symbol-direction[data-action="import-project"] .entry-line-icon{background:center/28px 28px no-repeat url("icons/upload.svg")!important;border:0!important}
 button[data-action="import-project"] :is(.project-action-icon,.entry-line-icon)>svg{display:none!important}
 button[data-action="import-project"] .project-action-icon{width:24px;height:24px;min-width:24px}
-button[data-action="import-project"] .entry-line-icon{background-size:32px!important}
 }
 @media(prefers-reduced-motion:reduce){.ahs-disclosure-toggle::before{transition:none}}
 @media screen and (max-width:760px){.component-editor-row .component-fields{grid-template-columns:1fr 1fr}.component-editor-row .component-fields label:first-child{grid-column:1/-1}}
