@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { calculateProject, calculateItem, rateKey, resources, toCsv, importRates, validateProject } from '../rab-core.js';
-import { ahsForm, hsdForm } from '../workbook-forms.js';
+import { calculateProject, calculateItem, calculateTkdnItem, rateKey, resources, toCsv, importRates, validateProject } from '../rab-core.js';
+import { ahsForm, tkdnForm, hsdForm } from '../workbook-forms.js';
 const root = new URL('../public/data/',import.meta.url);
 const catalog = JSON.parse(await readFile(new URL('ahs-catalog.json',root),'utf8'));
 function fixture(){return {name:'Tes RAB',location:'Jakarta',owner:'Pemilik',date:'2026-11-05',overhead:10,tax:11,rates:{},items:[{...structuredClone(catalog[0]),id:'i1',group:'Persiapan',volume:100}],smkk:[{id:'s1',name:'Helm keselamatan',unit:'buah',volume:2,price:50000}]};}
@@ -186,6 +186,16 @@ test('Resource categories distinguish material, wages, equipment, explicit renta
  const duplicate={...restored,resourceMeta:{[key]:{priceSource:'Sumber sama',remarks:'Sumber sama'}}},duplicateHtml=hsdForm(resources(duplicate),duplicate);assert.equal((duplicateHtml.match(/Sumber sama/g)||[]).length,1);
  const history=group=>`<button data-ahs-history="i1" data-group="${group}" data-direction="undo"></button><button data-ahs-history="i1" data-group="${group}" data-direction="redo"></button>`,ahsHtml=ahsForm(restored.items[0],calculateItem(restored.items[0],restored.rates,restored.overhead),restored,true,false,{historyControls:history});assert.match(ahsHtml,/data-component-move=/);assert.match(ahsHtml,/data-direction="-1"/);assert.match(ahsHtml,/data-direction="1"/);assert.match(ahsHtml,/data-component-edit=/);assert.equal((ahsHtml.match(/data-ahs-history="i1"/g)||[]).length,8);for(const group of ['Tenaga kerja','Bahan','Peralatan','Lain-lain'])assert.match(ahsHtml,new RegExp(`data-group="${group}"`));assert.doesNotMatch(ahsHtml,/data-rate=/);assert.doesNotMatch(ahsHtml,/<span>Tambah<\/span>/);assert.match(ahsHtml,/Harga wajib diisi melalui HSD/);
  assert.throws(()=>validateProject({...p,resourceMeta:{[key]:{kdn:42}}}));assert.throws(()=>validateProject({...p,resourceMeta:{[key]:{priceSource:'x'.repeat(2001)}}}));
+});
+
+test('TKDN analysis mirrors RAB volume, AHS component amount and HSD percentages without changing the AHS form',()=>{
+ const p=fixture(),item=p.items[0];p.overhead=10;p.resourceMeta={};
+ item.components.forEach((component,index)=>{const key=rateKey(item,component);p.rates[key]=(index+1)*100000;p.resourceMeta[key]={kdn:index?'50%':'80%'};});
+ item.volume=4;const result=calculateTkdnItem(item,p),first=result.breakdown[0];
+ assert.equal(result.volume,4);assert.equal(first.workCost,first.cost*4);assert.equal(first.kdn,first.workCost*.8);assert.equal(result.workDirect,result.direct*4);assert.equal(result.workMargin,result.margin*4);assert.equal(result.amount,result.unitPrice*4);assert.equal(result.missingTkdn,0);
+ item.volume=7;const connected=calculateTkdnItem(item,p);assert.equal(connected.breakdown[0].workCost,first.cost*7);assert.equal(connected.breakdown[0].kdn,first.cost*7*.8);
+ const html=tkdnForm(item,connected,p);assert.match(html,/Volume pekerjaan \(B\)/);assert.match(html,/HARGA PEKERJAAN \(Rp\) \(C\)/);assert.match(html,/TKDN \(%\) \(D\)/);assert.match(html,/KDN \(Rp\)/);assert.doesNotMatch(html,/<th>KODE<\/th>/);assert.doesNotMatch(html,/<th>SATUAN<\/th>/);assert.doesNotMatch(html,/<th>KOEFISIEN<\/th>/);assert.doesNotMatch(html,/<th>HARGA SATUAN \(Rp\)<\/th>/);
+ delete p.resourceMeta[rateKey(item,item.components[0])].kdn;const incomplete=calculateTkdnItem(item,p);assert.equal(incomplete.missingTkdn,1);assert.match(tkdnForm(item,incomplete,p),/TKDN belum diisi di HSD/);
 });
 
 test('AHS action and transfer icons use the requested palette and cloud concept',async()=>{
