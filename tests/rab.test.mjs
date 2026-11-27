@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { calculateProject, calculateItem, calculateTkdnItem, rateKey, resources, toCsv, importRates, validateProject } from '../rab-core.js';
-import { ahsForm, tkdnForm, hsdForm } from '../workbook-forms.js';
+import { calculateProject, calculateItem, calculateTkdnItem, calculateTkdnReport, rateKey, resources, toCsv, importRates, validateProject } from '../rab-core.js';
+import { ahsForm, tkdnForm, tkdnDetailForm, tkdnRecapForm, hsdForm } from '../workbook-forms.js';
 const root = new URL('../public/data/',import.meta.url);
 const catalog = JSON.parse(await readFile(new URL('ahs-catalog.json',root),'utf8'));
 function fixture(){return {name:'Tes RAB',location:'Jakarta',owner:'Pemilik',date:'2026-11-05',overhead:10,tax:11,rates:{},items:[{...structuredClone(catalog[0]),id:'i1',group:'Persiapan',volume:100}],smkk:[{id:'s1',name:'Helm keselamatan',unit:'buah',volume:2,price:50000}]};}
@@ -194,8 +194,17 @@ test('TKDN analysis mirrors RAB volume, AHS component amount and HSD percentages
  item.volume=4;const result=calculateTkdnItem(item,p),first=result.breakdown[0];
  assert.equal(result.volume,4);assert.equal(first.workCost,first.cost*4);assert.equal(first.kdn,first.workCost*.8);assert.equal(result.workDirect,result.direct*4);assert.equal(result.workMargin,result.margin*4);assert.equal(result.amount,result.unitPrice*4);assert.equal(result.missingTkdn,0);
  item.volume=7;const connected=calculateTkdnItem(item,p);assert.equal(connected.breakdown[0].workCost,first.cost*7);assert.equal(connected.breakdown[0].kdn,first.cost*7*.8);
- const html=tkdnForm(item,connected,p);assert.match(html,/Volume pekerjaan \(B\)/);assert.match(html,/HARGA PEKERJAAN \(Rp\) \(C\)/);assert.match(html,/TKDN \(%\) \(D\)/);assert.match(html,/KDN \(Rp\)/);assert.doesNotMatch(html,/<th>KODE<\/th>/);assert.doesNotMatch(html,/<th>SATUAN<\/th>/);assert.doesNotMatch(html,/<th>KOEFISIEN<\/th>/);assert.doesNotMatch(html,/<th>HARGA SATUAN \(Rp\)<\/th>/);
+ const html=tkdnForm(item,connected,p);assert.match(html,/Volume pekerjaan/);assert.match(html,/HARGA PEKERJAAN \(Rp\)/);assert.match(html,/TKDN \(%\)/);assert.match(html,/KDN \(Rp\)/);assert.doesNotMatch(html,/\(A\)|\(C\)|\(D\)/);assert.doesNotMatch(html,/Biaya Umum dan Keuntungan/);assert.match(html,/Nilai KDN/);assert.doesNotMatch(html,/<th>KODE<\/th>/);assert.doesNotMatch(html,/<th>SATUAN<\/th>/);assert.doesNotMatch(html,/<th>KOEFISIEN<\/th>/);assert.doesNotMatch(html,/<th>HARGA SATUAN \(Rp\)<\/th>/);
  delete p.resourceMeta[rateKey(item,item.components[0])].kdn;const incomplete=calculateTkdnItem(item,p);assert.equal(incomplete.missingTkdn,1);assert.match(tkdnForm(item,incomplete,p),/TKDN belum diisi di HSD/);
+});
+
+test('TKDN report merges identical AHS volumes and keeps analysis, detail and recap totals identical',()=>{
+ const p=fixture(),components=[['Tenaga kerja','Pekerja',100,100],['Bahan','Semen',200,50],['Peralatan','Molen',300,25],['Lain-lain','Uji mutu',400,0]].map(([group,name,price,kdn])=>({group,name,unit:'unit',coefficient:1,price,kdn}));
+ const work=(id,title,volume)=>({id,code:'A.1',catalogId:'same-ahs',docId:'iv',page:10,title,ahsTitle:'AHS YANG SAMA',unit:'m²',volume,wbsLevel:2,components:components.map(({price,kdn,...component})=>component)}),heading=(id,title)=>({id,code:'',title,unit:'',volume:0,wbsLevel:1,heading:true,components:[]});
+ const first=work('w1','Pekerjaan satu',2),second=work('w2','Pekerjaan dua',3);p.items=[heading('s1','LINGKUP SATU'),first,heading('s2','LINGKUP DUA'),second];p.rates={};p.resourceMeta={};p.smkk=[];
+ components.forEach((source,index)=>{const component=first.components[index],key=rateKey(first,component);p.rates[key]=source.price;p.resourceMeta[key]={kdn:`${source.kdn}%`};});
+ const report=calculateTkdnReport(p);assert.equal(report.analyses.length,1);assert.equal(report.analyses[0].result.volume,5);assert.equal(report.analyses[0].result.itemCount,2);assert.equal(report.total,5000);assert.equal(report.kdn,1375);assert.equal(report.percent,27.5);assert.equal(report.goods.total,1000);assert.equal(report.services.total,4000);assert.equal(report.categories.find(row=>row.id==='IV').total,1500);assert.equal(report.categories.find(row=>row.id==='V').total,500);
+ const analysis=tkdnForm(report.analyses[0].item,report.analyses[0].result,p),detail=tkdnDetailForm(report,p),recap=tkdnRecapForm(report,p);assert.match(analysis,/5 m²/);assert.match(analysis,/2 pekerjaan digabung/);assert.match(analysis,/27,5%/);assert.match(detail,/LINGKUP SATU/);assert.match(detail,/LINGKUP DUA/);assert.match(detail,/Material Langsung/);assert.match(detail,/Alat Kerja \/ Fasilitas Kerja/);assert.match(detail,/27,5%/);assert.match(recap,/Sub Total Barang/);assert.match(recap,/Sub Total Jasa/);assert.match(recap,/27,5%/);
 });
 
 test('AHS action and transfer icons use the requested palette and cloud concept',async()=>{
