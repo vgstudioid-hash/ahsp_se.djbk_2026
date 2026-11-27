@@ -12,3 +12,7 @@ Acuan terkunci adalah build **d26ee01e41a9**, implementasi pada commit **1f7098e
 - Untuk perubahan tampilan yang diminta, periksa tampilan terkait pada desktop/ponsel dan pastikan area lain tetap mengikuti acuan ini. Jangan mengganti acuan terkunci dengan acuan baru tanpa instruksi pengguna.
 
 Dokumen ini mencatat preferensi pengguna yang berlaku lintas tugas; instruksi eksplisit pengguna berikutnya menentukan perubahan yang diizinkan.
+
+## Deployment otomatis setelah perubahan
+
+Instruksi eksplisit pengguna, ditegaskan 27 November 2026: setelah setiap perubahan selesai, lolos pemeriksaan yang relevan, dan disimpan dalam commit, langsung jalankan `npm run deploy` agar pengguna dapat memeriksa hasil terbaru di GitHub Pages. Jangan menunggu permintaan deploy terpisah. Laporkan build, commit sumber, commit deployment, tautan pemeriksaan, serta kendala publikasi jika deploy atau akses situs gagal.
