@@ -223,9 +223,9 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  for(const name of ['upload','download']){const transfer=await icon(name);assert.match(transfer,/fill="#fff"/);assert.match(transfer,/A5\.6 5\.6/);}
 });
 
-test('existing sidebar artwork retains its prior size while each TKDN page has a distinct five-sixths symbol',async()=>{
+test('all sidebar artwork uses five-sixths scale while preserving distinct existing and TKDN symbols',async()=>{
  const css=await readFile(new URL('../theme.css',import.meta.url),'utf8'),icons=await readFile(new URL('../menu-icons.js',import.meta.url),'utf8');
- assert.match(css,/#navigation \.sidebar-menu-icon\{width:28px;height:28px/);assert.match(css,/#navigation \.tkdn-sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);
+ assert.match(css,/#navigation \.sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);assert.match(css,/#navigation \.tkdn-sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);
  assert.match(icons,/const tkdnPageIcon = body => pageIcon\(body\)\.replace\('class="sidebar-menu-icon"','class="sidebar-menu-icon tkdn-sidebar-menu-icon"'\)/);
  assert.match(icons,/tkdn: tkdnAnalysisIcon/);assert.match(icons,/'tkdn-detail': tkdnDetailIcon/);assert.match(icons,/'tkdn-recap': tkdnRecapIcon/);
  for(const name of ['tkdnAnalysisIcon','tkdnDetailIcon','tkdnRecapIcon'])assert.equal((icons.match(new RegExp(`const ${name} =`,'g'))||[]).length,1);
