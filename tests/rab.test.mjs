@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { calculateProject, calculateItem, calculateTkdnItem, calculateTkdnReport, rateKey, resources, toCsv, importRates, validateProject } from '../rab-core.js';
-import { ahsForm, tkdnForm, tkdnDetailForm, tkdnRecapForm, hsdForm } from '../workbook-forms.js';
+import { formHeader, ahsForm, tkdnForm, tkdnDetailForm, tkdnRecapForm, hsdForm } from '../workbook-forms.js';
 const root = new URL('../public/data/',import.meta.url);
 const catalog = JSON.parse(await readFile(new URL('ahs-catalog.json',root),'utf8'));
 function fixture(){return {name:'Tes RAB',location:'Jakarta',owner:'Pemilik',date:'2026-11-05',overhead:10,tax:11,rates:{},items:[{...structuredClone(catalog[0]),id:'i1',group:'Persiapan',volume:100}],smkk:[{id:'s1',name:'Helm keselamatan',unit:'buah',volume:2,price:50000}]};}
@@ -205,6 +205,14 @@ test('TKDN report merges identical AHS volumes and keeps analysis, detail and re
  components.forEach((source,index)=>{const component=first.components[index],key=rateKey(first,component);p.rates[key]=source.price;p.resourceMeta[key]={kdn:`${source.kdn}%`};});
  const report=calculateTkdnReport(p);assert.equal(report.analyses.length,1);assert.equal(report.analyses[0].result.volume,5);assert.equal(report.analyses[0].result.itemCount,2);assert.equal(report.total,5000);assert.equal(report.kdn,1375);assert.equal(report.percent,27.5);assert.equal(report.goods.total,1000);assert.equal(report.services.total,4000);assert.equal(report.categories.find(row=>row.id==='IV').total,1500);assert.equal(report.categories.find(row=>row.id==='V').total,500);
  const analysis=tkdnForm(report.analyses[0].item,report.analyses[0].result,p),detail=tkdnDetailForm(report,p),recap=tkdnRecapForm(report,p);assert.match(analysis,/5 m²/);assert.match(analysis,/2 pekerjaan digabung/);assert.match(analysis,/27,5%/);assert.match(detail,/LINGKUP SATU/);assert.match(detail,/LINGKUP DUA/);assert.match(detail,/Material Langsung/);assert.match(detail,/Alat Kerja \/ Fasilitas Kerja/);assert.match(detail,/27,5%/);assert.doesNotMatch(detail,/tkdn-report-identity/);assert.match(recap,/Sub Total Barang/);assert.match(recap,/Sub Total Jasa/);assert.match(recap,/27,5%/);assert.doesNotMatch(recap,/FORMULIR PERHITUNGAN|Self Assessment|Formulir Rekapitulasi|tkdn-report-identity/);
+});
+
+test('print workbook follows the requested A4 sequence, orientation, margins and typography',async()=>{
+ const app=await readFile(new URL('../rab-app.js',import.meta.url),'utf8'),start=app.indexOf('function printRab()'),end=app.indexOf('function openSavedProject',start),print=app.slice(start,end),sequence=print.slice(print.indexOf('printHtml(['));
+ const order=["formHeader(p,'REKAPITULASI RENCANA","formHeader(p,'RENCANA ANGGARAN",'ahsPages',"formHeader(p,'HARGA SATUAN DASAR","formHeader(p,'REKAPITULASI TKDN","formHeader(p,'RINCIAN TKDN",'tkdnPages'].map(token=>sequence.indexOf(token));assert.ok(order.every(index=>index>=0));assert.deepEqual([...order].sort((a,b)=>a-b),order);
+ assert.match(print,/recap-rab'\)/);assert.match(print,/rab'\)/);assert.match(print,/hsd'\)/);for(const name of ['ahs','tkdn-recap','tkdn-detail','tkdn-analysis'])assert.match(print,new RegExp(`'landscape','${name}'`));
+ const css=await readFile(new URL('../rab.css',import.meta.url),'utf8');assert.match(css,/@page print-portrait\{size:A4 portrait;margin:20mm 15mm 15mm 15mm\}/);assert.match(css,/@page print-landscape\{size:A4 landscape;margin:20mm 15mm 15mm 15mm\}/);assert.match(css,/font-size:11pt/);assert.match(css,/height:16pt/);assert.match(css,/height:20pt/);assert.match(css,/font-size:14pt;text-transform:uppercase/);
+ const header=formHeader({...fixture(),name:'Proyek Contoh'},'RENCANA ANGGARAN BIAYA (RAB)');assert.match(header,/class="print-project-title">Proyek Contoh<\/h1>/);assert.doesNotMatch(header,/<dt>Nama Pekerjaan<\/dt>/);
 });
 
 test('AHS action and transfer icons use the requested palette and cloud concept',async()=>{
