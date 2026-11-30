@@ -238,7 +238,9 @@ test('sidebar artwork uses five-sixths scale and the requested distinct referenc
  assert.match(icons,/const tkdnPageIcon = body => pageIcon\(body\)\.replace\('class="sidebar-menu-icon"','class="sidebar-menu-icon tkdn-sidebar-menu-icon"'\)/);
  assert.match(icons,/tkdn: tkdnAnalysisIcon/);assert.match(icons,/'tkdn-detail': tkdnDetailIcon/);assert.match(icons,/'tkdn-recap': tkdnRecapIcon/);
  for(const name of ['tkdnAnalysisIcon','tkdnDetailIcon','tkdnRecapIcon'])assert.equal((icons.match(new RegExp(`const ${name} =`,'g'))||[]).length,1);
- assert.match(icons,/#ed464d/);assert.match(icons,/#1394d1/);assert.match(icons,/#ffbc12/);
+ for(const color of ['#919fc2','#8cdd81','#8bcaf0'])assert.match(icons,new RegExp(color,'i'));assert.match(icons,/M15 0A15 15/);assert.match(icons,/M32 17A15 15/);
+ for(const color of ['#000','#ed171c','#707070'])assert.match(icons,new RegExp(color,'i'));assert.match(icons,/M0 16 4\.25 8\.625/);assert.match(icons,/m15 24\.6 4\.25-7\.35/);
+ for(const color of ['#ec7da2','#f5c389','#8bcaf0'])assert.match(icons,new RegExp(color,'i'));assert.match(icons,/m8\.7 4\.5 7\.3-4\.3/);assert.match(icons,/m17\.1 19\.2 7\.3-4\.3/);
  for(const old of ['#d2a05f','#6d9fc5','#d96f7a','#c9787d','#8ea675','#d9b469'])assert.doesNotMatch(icons,new RegExp(old,'i'));
  for(const project of ['#ff4b50','#f2385a','fill="#fff"'])assert.match(icons,new RegExp(project,'i'));
  for(const quantity of ['#e95c61','#85b53b','#3c4857','#e5ad21'])assert.match(icons,new RegExp(quantity,'i'));
