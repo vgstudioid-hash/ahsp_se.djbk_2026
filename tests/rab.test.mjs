@@ -222,3 +222,11 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  const edit=await icon('edit');assert.match(edit,/#3572EF/);assert.equal((edit.match(/<path/g)||[]).length,1);assert.match(edit,/fill="#fff"/);
  for(const name of ['upload','download']){const transfer=await icon(name);assert.match(transfer,/fill="#fff"/);assert.match(transfer,/A5\.6 5\.6/);}
 });
+
+test('sidebar artwork is five sixths size and each TKDN page has its requested distinct symbol',async()=>{
+ const css=await readFile(new URL('../theme.css',import.meta.url),'utf8'),icons=await readFile(new URL('../menu-icons.js',import.meta.url),'utf8');
+ assert.match(css,/#navigation \.sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);
+ assert.match(icons,/tkdn: tkdnAnalysisIcon/);assert.match(icons,/'tkdn-detail': tkdnDetailIcon/);assert.match(icons,/'tkdn-recap': tkdnRecapIcon/);
+ for(const name of ['tkdnAnalysisIcon','tkdnDetailIcon','tkdnRecapIcon'])assert.equal((icons.match(new RegExp(`const ${name} =`,'g'))||[]).length,1);
+ assert.match(icons,/#ed464d/);assert.match(icons,/#1394d1/);assert.match(icons,/#ffbc12/);
+});
