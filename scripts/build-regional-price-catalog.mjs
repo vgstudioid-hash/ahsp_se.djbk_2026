@@ -61,8 +61,8 @@ for(const s of sourceRows){
   let price=s.sourcePrice*(s.unitConversion?.factor??1),adjustment=s.unitConversion?`${s.unitConversion.reason}. `:'';
   if(s.mappingBasis)adjustment+=s.mappingBasis+' ';
   if(s.applicability)adjustment+=s.applicability+' ';
-  if(s.tax.included==null)adjustment+='Perlakuan PPN tidak dinyatakan sumber; harga kutipan dipakai tanpa koreksi PPN. Periksa agar PPN tidak dihitung ganda sebelum anggaran final. ';
-  if(s.tax.included&&r.group!=='Tenaga kerja'){price/=1+s.tax.effectivePercent/100;adjustment+=`PPN efektif ${s.tax.effectivePercent}% dikeluarkan dari harga sumber agar tidak ditambahkan dua kali dalam RAB.`;}
+  if(s.tax.included==null)adjustment+='Perlakuan PPN sumber tidak dinyatakan; harga sumber dipertahankan apa adanya tanpa koreksi pajak. PPN kontrak RAB dihitung terpisah sesuai lingkup kontrak. ';
+  if(s.tax.included&&r.group!=='Tenaga kerja'){const stated=Number.isFinite(s.tax.effectivePercent)?` efektif ${s.tax.effectivePercent}%`:'';adjustment+=`Harga bruto sumber dipertahankan termasuk PPN${stated} tanpa pengurangan. PPN kontrak RAB dihitung terpisah sesuai lingkup kontrak.`;}
   if(escalation){price*=escalation.factor;adjustment+=escalation.kind?.startsWith('regional-cpi-')?`Estimasi penyesuaian ${group==='Tenaga kerja'?'upah':group==='Bahan'?'bahan':'sewa alat'} menggunakan proksi IHK BPS ${escalation.percent}% (${escalation.basePeriod} → ${escalation.targetPeriod}). ${group==='Tenaga kerja'?escalation.limitation:group==='Bahan'?'Proksi IHK umum karena belum ada pasangan indeks komoditas yang terverifikasi; bukan IHPB spesifik bahan.':'Proksi IHK umum untuk estimasi sewa, bukan indeks harga sewa alat resmi. Tidak diterapkan ke harga pembelian alat.'} ${escalation.targetUrl}`:` Eskalasi BPS ${escalation.series}: ${escalation.baseValue} → ${escalation.targetValue} (${escalation.percent.toFixed(4)}%), ${escalation.basePeriod} → Oktober2026. ${bps.tableUrl} ${bps.releaseUrl}`;}
   const entry={escalation,identity:r.identity,resourceId:r.id,name:r.name,group:r.group,unit:r.unit,region:s.region,subRegion:s.subRegion,source:s,price:moneyRound(price),reason,adjustment};
   (reason?review:candidates).push(entry);
@@ -101,5 +101,5 @@ const publication={schemaVersion:1,preparedOn:'2026-11-30',summary,records};
 await writeFile(new URL('public/data/regional-price-catalog.json',root),JSON.stringify(publication,null,2));
 await writeFile(new URL('public/data/regional-price-runtime.json',root),JSON.stringify(compactPriceCatalog(publication)));
 await writeFile(sourceDir+'/price-match-review.json',JSON.stringify([...review,...conflicts],null,2));
-await writeFile(new URL('public/reports/harga-terverifikasi-2026.csv',root),toCsv([['Sumber daya','Kelompok','Satuan','Region','Sub Region','Harga acuan (lihat catatan PPN)','Tahun basis','Dokumen sumber','Halaman/baris','Harga sumber','Satuan sumber','Catatan'],...records.map(r=>[r.name,r.group,r.unit,r.region,r.subRegion,r.price,r.basisYear,r.evidence.sourceTitle,r.evidence.locator,r.evidence.sourcePrice,r.evidence.unit,r.remarks])]));
+await writeFile(new URL('public/reports/harga-terverifikasi-2026.csv',root),toCsv([['Sumber daya','Kelompok','Satuan','Region','Sub Region','Harga acuan bruto sumber','Tahun basis','Dokumen sumber','Halaman/baris','Harga sumber','Satuan sumber','Catatan'],...records.map(r=>[r.name,r.group,r.unit,r.region,r.subRegion,r.price,r.basisYear,r.evidence.sourceTitle,r.evidence.locator,r.evidence.sourcePrice,r.evidence.unit,r.remarks])]));
 console.log(JSON.stringify(summary,null,2));
