@@ -223,6 +223,15 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  for(const name of ['upload','download']){const transfer=await icon(name);assert.match(transfer,/fill="#fff"/);assert.match(transfer,/A5\.6 5\.6/);}
 });
 
+test('global header is removed, edition moves to every footer, toolbars match and money uses Indonesian separators',async()=>{
+ const index=await readFile(new URL('../index.html',import.meta.url),'utf8'),references=await readFile(new URL('../references.html',import.meta.url),'utf8'),app=await readFile(new URL('../rab-app.js',import.meta.url),'utf8'),library=await readFile(new URL('../app.js',import.meta.url),'utf8'),css=await readFile(new URL('../theme.css',import.meta.url),'utf8');
+ for(const html of [index,references]){assert.doesNotMatch(html,/<header class="topbar">/);assert.match(html,/<footer>.*VGSTudio\.id ©.*class="footer-edition">EDISI 2026/s);assert.match(html,/floating-mobile-menu/);}
+ assert.match(app,/const breadcrumb=\$\('#breadcrumb-current'\);if\(breadcrumb\)/);assert.match(library,/const breadcrumb=\$\('#breadcrumb-current'\);if\(breadcrumb\)/);
+ assert.match(app,/class="button subtle" data-action="import-project"/);assert.match(app,/key==='budget'\?'data-money'/);assert.match(app,/moneyInput\(p\.budget\)/);
+ assert.match(css,/min-height:44px;height:44px;padding:9px 13px;font-family:inherit;font-size:12px/);assert.match(css,/background:#e3efe4!important;border-color:#7fa58a!important/);assert.match(css,/width:24px!important;height:24px!important/);
+ assert.match(app,/const fmt = n => new Intl\.NumberFormat\('id-ID'/);assert.match(app,/const rp = n => 'Rp ' \+ fmt\(n\)/);
+});
+
 test('sidebar artwork uses five-sixths scale and the requested distinct reference concepts',async()=>{
  const css=await readFile(new URL('../theme.css',import.meta.url),'utf8'),icons=await readFile(new URL('../menu-icons.js',import.meta.url),'utf8');
  assert.match(css,/#navigation \.sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);assert.match(css,/#navigation \.tkdn-sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);
