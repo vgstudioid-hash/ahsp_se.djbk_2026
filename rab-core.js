@@ -1,5 +1,5 @@
-import {cleanResourceName,normalizedResourceUnit,resourceIdentity,buildResourceCodeIndex,buildResourceNameIndex,normalizeItemResources} from './resource-cleanup.5178ca7bd8c9.js';
-import { validateQuantityRows, quantitySummary } from './quantity-core.5178ca7bd8c9.js';
+import {cleanResourceName,normalizedResourceUnit,resourceIdentity,buildResourceCodeIndex,buildResourceNameIndex,normalizeItemResources} from './resource-cleanup.25b966f1cf86.js';
+import { validateQuantityRows, quantitySummary } from './quantity-core.25b966f1cf86.js';
 export const groups = ['Tenaga kerja', 'Bahan', 'Peralatan', 'Lain-lain'];
 export const moneyRound = n => Math.round((n + Number.EPSILON) * 100) / 100;
 export function nonnegative(value) {
@@ -268,12 +268,17 @@ export function nextEmpiricalCode(project){
  return 'Empiris-'+String(next).padStart(3,'0');
 }
 export const priceRegions=Object.freeze({
- 'Jawa Barat':Object.freeze(['Purwakarta','Karawang','Kab. Bekasi','Kota Bekasi','Kota Bandung','Kab. Bogor','Indramayu','Subang']),
+ 'Jawa Barat':Object.freeze(['Kabupaten Bandung','Kabupaten Bandung Barat','Kabupaten Bekasi','Kabupaten Bogor','Kabupaten Cirebon','Kabupaten Indramayu','Kabupaten Karawang','Kabupaten Kuningan','Kabupaten Majalengka','Kabupaten Purwakarta','Kabupaten Subang','Kabupaten Sumedang','Kota Bekasi','Kota Bogor','Kota Cirebon']),
  Jakarta:Object.freeze(['Jakarta']),Banten:Object.freeze(['Banten']),Lampung:Object.freeze(['Lampung'])
 });
+const priceSubRegionAliases=Object.freeze({'Jawa Barat':Object.freeze({Purwakarta:'Kabupaten Purwakarta',Karawang:'Kabupaten Karawang','Kab. Bekasi':'Kabupaten Bekasi','Kab. Bogor':'Kabupaten Bogor',Indramayu:'Kabupaten Indramayu',Subang:'Kabupaten Subang'})});
+const legacyPriceSubRegions=Object.freeze({'Jawa Barat':Object.freeze(['Kota Bandung'])});
+export function canonicalPriceSubRegion(region,subRegion){return priceSubRegionAliases[region]?.[subRegion]||subRegion;}
+function validPriceSubRegion(region,subRegion){return priceRegions[region]?.includes(subRegion)||legacyPriceSubRegions[region]?.includes(subRegion);}
 export function priceProfileKey(region='',subRegion=''){
  if(!region&&!subRegion)return 'general';
- if(!Object.hasOwn(priceRegions,region)||!priceRegions[region].includes(subRegion))throw Error('Pilih Region dan Sub Region yang sesuai.');
+ subRegion=canonicalPriceSubRegion(region,subRegion);
+ if(!Object.hasOwn(priceRegions,region)||!validPriceSubRegion(region,subRegion))throw Error('Pilih Region dan Sub Region yang sesuai.');
  return region+'|'+subRegion;
 }
 function validatePriceProfile(p){
@@ -296,12 +301,13 @@ function validatePriceProfile(p){
  return {rates,resourceMeta};
 }
 export function snapshotPriceProfile(p){
- const region=p.priceRegion||'',sub=p.priceSubRegion||'';
+ const region=p.priceRegion||'',sub=canonicalPriceSubRegion(region,p.priceSubRegion||'');
  if(region&&!sub)return;
  p.priceProfiles??={};p.priceProfiles[priceProfileKey(region,sub)]=structuredClone({rates:p.rates,resourceMeta:p.resourceMeta||{}});
 }
 export function selectPriceRegion(p,region,subRegion=''){
  if(region&&!Object.hasOwn(priceRegions,region))throw Error('Region tidak valid.');
+ subRegion=canonicalPriceSubRegion(region,subRegion);
  if(subRegion)priceProfileKey(region,subRegion);
  if(!region&&subRegion)throw Error('Pilih Region dahulu.');
  snapshotPriceProfile(p);p.priceRegion=region;p.priceSubRegion=subRegion;
@@ -309,12 +315,17 @@ export function selectPriceRegion(p,region,subRegion=''){
  p.rates=structuredClone(profile?.rates||{});p.resourceMeta=structuredClone(profile?.resourceMeta||{});
 }
 function validatePriceRegions(p,rates,resourceMeta){
- const priceRegion=p.priceRegion||'',priceSubRegion=p.priceSubRegion||'',priceProfiles={};
+ const priceRegion=p.priceRegion||'',priceSubRegion=canonicalPriceSubRegion(priceRegion,p.priceSubRegion||''),priceProfiles={};
  if(typeof priceRegion!=='string'||typeof priceSubRegion!=='string'||priceRegion&&!Object.hasOwn(priceRegions,priceRegion)||!priceRegion&&priceSubRegion)throw Error('Region harga tidak valid.');
  if(priceSubRegion)priceProfileKey(priceRegion,priceSubRegion);
  if(p.priceProfiles!=null&&(!p.priceProfiles||typeof p.priceProfiles!=='object'||Array.isArray(p.priceProfiles)))throw Error('Kelompok harga wilayah tidak valid.');
- const allowed=new Set(['general',...Object.entries(priceRegions).flatMap(([r,subs])=>subs.map(sub=>priceProfileKey(r,sub)))]);
- for(const [key,profile]of Object.entries(p.priceProfiles||{})){if(!allowed.has(key)||!profile||typeof profile!=='object')throw Error('Kelompok harga wilayah tidak valid.');priceProfiles[key]=validatePriceProfile(profile);}
+ const allowed=new Set(['general',...Object.entries(priceRegions).flatMap(([r,subs])=>subs.map(sub=>priceProfileKey(r,sub))),...Object.entries(legacyPriceSubRegions).flatMap(([r,subs])=>subs.map(sub=>priceProfileKey(r,sub)))]);
+ for(const [key,profile]of Object.entries(p.priceProfiles||{})){
+  if(key!=='general'&&(!key.includes('|')||key.startsWith('|')||key.endsWith('|')))throw Error('Kelompok harga wilayah tidak valid.');
+  const separator=key.indexOf('|'),region=separator<0?'':key.slice(0,separator),sub=separator<0?'':key.slice(separator+1),normalizedKey=key==='general'?'general':priceProfileKey(region,sub);
+  if(!allowed.has(normalizedKey)||!profile||typeof profile!=='object')throw Error('Kelompok harga wilayah tidak valid.');
+  const validated=validatePriceProfile(profile);if(!priceProfiles[normalizedKey]||key===normalizedKey)priceProfiles[normalizedKey]=validated;
+ }
  if(!priceRegion||priceSubRegion)priceProfiles[priceProfileKey(priceRegion,priceSubRegion)]={rates:structuredClone(rates),resourceMeta:structuredClone(resourceMeta)};
  else if(Object.keys(rates).length||Object.keys(resourceMeta).length)throw Error('Harga wilayah memerlukan Sub Region.');
  return {priceRegion,priceSubRegion,priceProfiles};

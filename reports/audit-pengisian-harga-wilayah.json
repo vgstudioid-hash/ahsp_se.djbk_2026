@@ -1,51 +1,51 @@
 {
   "reviewedOn": "2026-11-21",
   "ahs": 5637,
-  "scopeCount": 11,
+  "scopeCount": 18,
   "example": {
     "id": "vi:table:478:655",
     "code": "3.11.2.3",
-    "title": "Pemasangan 1 buah Jendela Kaca uPVC 2 daun ukuran 1,150 m x"
+    "title": "Pemasangan 1 buah Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m"
   },
   "regions": [
     {
       "region": "Jawa Barat",
-      "subRegion": "Purwakarta",
+      "subRegion": "Kabupaten Bandung",
       "identities": 4996,
-      "available": 930,
-      "missing": 4066,
+      "available": 922,
+      "missing": 4074,
       "upvc": [
         {
           "name": "Pekerja",
           "unit": "OH",
           "coefficient": 0.167,
-          "price": 186818.06,
-          "remarks": "Upah sumber 8 jam/hari; Purwakarta; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Purwakarta, Pekerja · Jawa Barat/Purwakarta · harga sumber Rp 182600 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 148963.36,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bandung; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kabupaten Bandung, Pekerja · Jawa Barat/Kabupaten Bandung · harga sumber Rp 145600 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Tukang Aluminium",
           "unit": "OH",
           "coefficient": 0.167,
-          "price": 226309.72,
-          "remarks": "Upah sumber 8 jam/hari; Purwakarta; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Purwakarta, Tukang · Jawa Barat/Purwakarta · harga sumber Rp 221200 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 180577.15,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bandung; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kabupaten Bandung, Tukang · Jawa Barat/Kabupaten Bandung · harga sumber Rp 176500 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Kepala Tukang",
           "unit": "OH",
           "coefficient": 0.017,
-          "price": 238689.23,
-          "remarks": "Upah sumber 8 jam/hari; Purwakarta; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Purwakarta, Kepala Tukang · Jawa Barat/Purwakarta · harga sumber Rp 233300 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 190398.91,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bandung; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kabupaten Bandung, Kepala Tukang · Jawa Barat/Kabupaten Bandung · harga sumber Rp 186100 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Mandor",
           "unit": "OH",
           "coefficient": 0.006,
-          "price": 238689.23,
-          "remarks": "Upah sumber 8 jam/hari; Purwakarta; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Purwakarta, Mandor · Jawa Barat/Purwakarta · harga sumber Rp 233300 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 190398.91,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bandung; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kabupaten Bandung, Mandor · Jawa Barat/Kabupaten Bandung · harga sumber Rp 186100 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
@@ -59,10 +59,255 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Karawang",
+      "subRegion": "Kabupaten Bandung Barat",
       "identities": 4996,
-      "available": 938,
-      "missing": 4058,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 147326.4,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bandung Barat; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 26, Tabel 1.10 blok 5, Kabupaten Bandung Barat, Pekerja · Jawa Barat/Kabupaten Bandung Barat · harga sumber Rp 144000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 178530.95,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bandung Barat; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 26, Tabel 1.10 blok 5, Kabupaten Bandung Barat, Tukang · Jawa Barat/Kabupaten Bandung Barat · harga sumber Rp 174500 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 188250.4,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bandung Barat; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 26, Tabel 1.10 blok 5, Kabupaten Bandung Barat, Kepala Tukang · Jawa Barat/Kabupaten Bandung Barat · harga sumber Rp 184000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 188250.4,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bandung Barat; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 26, Tabel 1.10 blok 5, Kabupaten Bandung Barat, Mandor · Jawa Barat/Kabupaten Bandung Barat · harga sumber Rp 184000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Bekasi",
+      "identities": 4996,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 216794.89,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bekasi; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Bekasi, Pekerja · Jawa Barat/Kabupaten Bekasi · harga sumber Rp 211900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 262732.08,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bekasi; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Bekasi, Tukang · Jawa Barat/Kabupaten Bekasi · harga sumber Rp 256800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 277055.48,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bekasi; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Bekasi, Kepala Tukang · Jawa Barat/Kabupaten Bekasi · harga sumber Rp 270800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 277055.48,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bekasi; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Bekasi, Mandor · Jawa Barat/Kabupaten Bekasi · harga sumber Rp 270800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Bogor",
+      "identities": 4996,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 196946.75,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Bogor, Pekerja · Jawa Barat/Kabupaten Bogor · harga sumber Rp 192500 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 238382.3,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bogor; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Bogor, Tukang · Jawa Barat/Kabupaten Bogor · harga sumber Rp 233000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 251375.67,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Bogor, Kepala Tukang · Jawa Barat/Kabupaten Bogor · harga sumber Rp 245700 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 251375.67,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Bogor, Mandor · Jawa Barat/Kabupaten Bogor · harga sumber Rp 245700 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Cirebon",
+      "identities": 4996,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 113461.79,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Cirebon; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Cirebon, Pekerja · Jawa Barat/Kabupaten Cirebon · harga sumber Rp 110900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 137504.64,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Cirebon; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Cirebon, Tukang · Jawa Barat/Kabupaten Cirebon · harga sumber Rp 134400 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 144973.27,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Cirebon; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Cirebon, Kepala Tukang · Jawa Barat/Kabupaten Cirebon · harga sumber Rp 141700 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 144973.27,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Cirebon; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Cirebon, Mandor · Jawa Barat/Kabupaten Cirebon · harga sumber Rp 141700 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Indramayu",
+      "identities": 4996,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 120725.8,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Indramayu; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Indramayu, Pekerja · Jawa Barat/Kabupaten Indramayu · harga sumber Rp 118000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 146303.3,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Indramayu; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Indramayu, Tukang · Jawa Barat/Kabupaten Indramayu · harga sumber Rp 143000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 154283.48,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Indramayu; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Indramayu, Kepala Tukang · Jawa Barat/Kabupaten Indramayu · harga sumber Rp 150800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 154283.48,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Indramayu; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Indramayu, Mandor · Jawa Barat/Kabupaten Indramayu · harga sumber Rp 150800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Karawang",
+      "identities": 4996,
+      "available": 930,
+      "missing": 4066,
       "upvc": [
         {
           "name": "Pekerja",
@@ -70,7 +315,7 @@
           "coefficient": 0.167,
           "price": 138000,
           "remarks": "Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Perbup Kab. Karawang Nomor 28 Tahun 2025 tentang SHS 2026.pdf · PDF 231 baris 1 · Jawa Barat/Karawang · harga sumber Rp 138000 per Orang / Hari; tahun sumber 2026, basis 2026. https://drive.google.com/file/d/1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti/view"
+          "source": "Perbup Kab. Karawang Nomor 28 Tahun 2025 tentang SHS 2026.pdf · PDF 231 baris 1 · Jawa Barat/Kabupaten Karawang · harga sumber Rp 138000 per Orang / Hari; tahun sumber 2026, basis 2026. https://drive.google.com/file/d/1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti/view"
         },
         {
           "name": "Tukang Aluminium",
@@ -78,7 +323,7 @@
           "coefficient": 0.167,
           "price": 150000,
           "remarks": "Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Perbup Kab. Karawang Nomor 28 Tahun 2025 tentang SHS 2026.pdf · PDF 231 baris 8 · Jawa Barat/Karawang · harga sumber Rp 150000 per Orang / Hari; tahun sumber 2026, basis 2026. https://drive.google.com/file/d/1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti/view"
+          "source": "Perbup Kab. Karawang Nomor 28 Tahun 2025 tentang SHS 2026.pdf · PDF 231 baris 8 · Jawa Barat/Kabupaten Karawang · harga sumber Rp 150000 per Orang / Hari; tahun sumber 2026, basis 2026. https://drive.google.com/file/d/1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti/view"
         },
         {
           "name": "Kepala Tukang",
@@ -86,7 +331,7 @@
           "coefficient": 0.017,
           "price": 165000,
           "remarks": "Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Perbup Kab. Karawang Nomor 28 Tahun 2025 tentang SHS 2026.pdf · PDF 230 baris 19 · Jawa Barat/Karawang · harga sumber Rp 165000 per Orang / Hari; tahun sumber 2026, basis 2026. https://drive.google.com/file/d/1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti/view"
+          "source": "Perbup Kab. Karawang Nomor 28 Tahun 2025 tentang SHS 2026.pdf · PDF 230 baris 19 · Jawa Barat/Kabupaten Karawang · harga sumber Rp 165000 per Orang / Hari; tahun sumber 2026, basis 2026. https://drive.google.com/file/d/1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti/view"
         },
         {
           "name": "Mandor",
@@ -94,7 +339,7 @@
           "coefficient": 0.006,
           "price": 165000,
           "remarks": "Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Perbup Kab. Karawang Nomor 28 Tahun 2025 tentang SHS 2026.pdf · PDF 230 baris 28 · Jawa Barat/Karawang · harga sumber Rp 165000 per Orang / Hari; tahun sumber 2026, basis 2026. https://drive.google.com/file/d/1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti/view"
+          "source": "Perbup Kab. Karawang Nomor 28 Tahun 2025 tentang SHS 2026.pdf · PDF 230 baris 28 · Jawa Barat/Kabupaten Karawang · harga sumber Rp 165000 per Orang / Hari; tahun sumber 2026, basis 2026. https://drive.google.com/file/d/1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti/view"
         },
         {
           "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
@@ -108,42 +353,238 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kab. Bekasi",
+      "subRegion": "Kabupaten Kuningan",
       "identities": 4996,
-      "available": 930,
-      "missing": 4066,
+      "available": 922,
+      "missing": 4074,
       "upvc": [
         {
           "name": "Pekerja",
           "unit": "OH",
           "coefficient": 0.167,
-          "price": 216794.89,
-          "remarks": "Upah sumber 8 jam/hari; Kab. Bekasi; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Kab. Bekasi, Pekerja · Jawa Barat/Kab. Bekasi · harga sumber Rp 211900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 107220.88,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Kuningan; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 4 (berlanjut PDF 26), Kabupaten Kuningan, Pekerja · Jawa Barat/Kabupaten Kuningan · harga sumber Rp 104800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Tukang Aluminium",
           "unit": "OH",
           "coefficient": 0.167,
-          "price": 262732.08,
-          "remarks": "Upah sumber 8 jam/hari; Kab. Bekasi; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Kab. Bekasi, Tukang · Jawa Barat/Kab. Bekasi · harga sumber Rp 256800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 129933.7,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Kuningan; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 4 (berlanjut PDF 26), Kabupaten Kuningan, Tukang · Jawa Barat/Kabupaten Kuningan · harga sumber Rp 127000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Kepala Tukang",
           "unit": "OH",
           "coefficient": 0.017,
-          "price": 277055.48,
-          "remarks": "Upah sumber 8 jam/hari; Kab. Bekasi; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Kab. Bekasi, Kepala Tukang · Jawa Barat/Kab. Bekasi · harga sumber Rp 270800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 137095.4,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Kuningan; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 4 (berlanjut PDF 26), Kabupaten Kuningan, Kepala Tukang · Jawa Barat/Kabupaten Kuningan · harga sumber Rp 134000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Mandor",
           "unit": "OH",
           "coefficient": 0.006,
-          "price": 277055.48,
-          "remarks": "Upah sumber 8 jam/hari; Kab. Bekasi; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Kab. Bekasi, Mandor · Jawa Barat/Kab. Bekasi · harga sumber Rp 270800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 137095.4,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Kuningan; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 4 (berlanjut PDF 26), Kabupaten Kuningan, Mandor · Jawa Barat/Kabupaten Kuningan · harga sumber Rp 134000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Majalengka",
+      "identities": 4996,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 108550.91,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Majalengka; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 4 (berlanjut PDF 26), Kabupaten Majalengka, Pekerja · Jawa Barat/Kabupaten Majalengka · harga sumber Rp 106100 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 131570.66,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Majalengka; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 4 (berlanjut PDF 26), Kabupaten Majalengka, Tukang · Jawa Barat/Kabupaten Majalengka · harga sumber Rp 128600 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 138732.36,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Majalengka; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 4 (berlanjut PDF 26), Kabupaten Majalengka, Kepala Tukang · Jawa Barat/Kabupaten Majalengka · harga sumber Rp 135600 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 138732.36,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Majalengka; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 4 (berlanjut PDF 26), Kabupaten Majalengka, Mandor · Jawa Barat/Kabupaten Majalengka · harga sumber Rp 135600 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Purwakarta",
+      "identities": 4996,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 186818.06,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Purwakarta; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Purwakarta, Pekerja · Jawa Barat/Kabupaten Purwakarta · harga sumber Rp 182600 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 226309.72,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Purwakarta; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Purwakarta, Tukang · Jawa Barat/Kabupaten Purwakarta · harga sumber Rp 221200 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 238689.23,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Purwakarta; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Purwakarta, Kepala Tukang · Jawa Barat/Kabupaten Purwakarta · harga sumber Rp 233300 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 238689.23,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Purwakarta; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kabupaten Purwakarta, Mandor · Jawa Barat/Kabupaten Purwakarta · harga sumber Rp 233300 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Subang",
+      "identities": 4996,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 140062.39,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Subang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Subang, Pekerja · Jawa Barat/Kabupaten Subang · harga sumber Rp 136900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 169732.29,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Subang; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Subang, Tukang · Jawa Barat/Kabupaten Subang · harga sumber Rp 165900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 178940.19,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Subang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Subang, Kepala Tukang · Jawa Barat/Kabupaten Subang · harga sumber Rp 174900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 178940.19,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Subang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 3, Kabupaten Subang, Mandor · Jawa Barat/Kabupaten Subang · harga sumber Rp 174900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
+          "unit": "buah",
+          "coefficient": 1,
+          "price": null,
+          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Sumedang",
+      "identities": 4996,
+      "available": 922,
+      "missing": 4074,
+      "upvc": [
+        {
+          "name": "Pekerja",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 146098.68,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Sumedang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kabupaten Sumedang, Pekerja · Jawa Barat/Kabupaten Sumedang · harga sumber Rp 142800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Tukang Aluminium",
+          "unit": "OH",
+          "coefficient": 0.167,
+          "price": 177098.61,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Sumedang; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kabupaten Sumedang, Tukang · Jawa Barat/Kabupaten Sumedang · harga sumber Rp 173100 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Kepala Tukang",
+          "unit": "OH",
+          "coefficient": 0.017,
+          "price": 186715.75,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Sumedang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kabupaten Sumedang, Kepala Tukang · Jawa Barat/Kabupaten Sumedang · harga sumber Rp 182500 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+        },
+        {
+          "name": "Mandor",
+          "unit": "OH",
+          "coefficient": 0.006,
+          "price": 186715.75,
+          "remarks": "Upah sumber 8 jam/hari; Kabupaten Sumedang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kabupaten Sumedang, Mandor · Jawa Barat/Kabupaten Sumedang · harga sumber Rp 182500 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
@@ -159,8 +600,8 @@
       "region": "Jawa Barat",
       "subRegion": "Kota Bekasi",
       "identities": 4996,
-      "available": 930,
-      "missing": 4066,
+      "available": 922,
+      "missing": 4074,
       "upvc": [
         {
           "name": "Pekerja",
@@ -206,42 +647,42 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kota Bandung",
+      "subRegion": "Kota Bogor",
       "identities": 4996,
-      "available": 925,
-      "missing": 4071,
+      "available": 922,
+      "missing": 4074,
       "upvc": [
         {
           "name": "Pekerja",
           "unit": "OH",
           "coefficient": 0.167,
-          "price": 167370.84,
-          "remarks": "Upah sumber 8 jam/hari; Kota Bandung; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.18% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. Tidak digunakan untuk bahan atau wilayah lain. https://bandungkota.bps.go.id/id/pressrelease/2026/11/02/173660/oktober-2026-inflasi-year-on-year-y-on-y-kota-bandung-sebesar-2-95-persen.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kota Bandung, Pekerja · Jawa Barat/Kota Bandung · harga sumber Rp 163800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.1800% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 200936.84,
+          "remarks": "Upah sumber 8 jam/hari; Kota Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kota Bogor, Pekerja · Jawa Barat/Kota Bogor · harga sumber Rp 196400 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Tukang Aluminium",
           "unit": "OH",
           "coefficient": 0.167,
-          "price": 202827.3,
-          "remarks": "Upah sumber 8 jam/hari; Kota Bandung; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.18% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. Tidak digunakan untuk bahan atau wilayah lain. https://bandungkota.bps.go.id/id/pressrelease/2026/11/02/173660/oktober-2026-inflasi-year-on-year-y-on-y-kota-bandung-sebesar-2-95-persen.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kota Bandung, Tukang · Jawa Barat/Kota Bandung · harga sumber Rp 198500 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.1800% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 243497.8,
+          "remarks": "Upah sumber 8 jam/hari; Kota Bogor; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kota Bogor, Tukang · Jawa Barat/Kota Bogor · harga sumber Rp 238000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Kepala Tukang",
           "unit": "OH",
           "coefficient": 0.017,
-          "price": 213964.92,
-          "remarks": "Upah sumber 8 jam/hari; Kota Bandung; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.18% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. Tidak digunakan untuk bahan atau wilayah lain. https://bandungkota.bps.go.id/id/pressrelease/2026/11/02/173660/oktober-2026-inflasi-year-on-year-y-on-y-kota-bandung-sebesar-2-95-persen.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kota Bandung, Kepala Tukang · Jawa Barat/Kota Bandung · harga sumber Rp 209400 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.1800% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 256798.1,
+          "remarks": "Upah sumber 8 jam/hari; Kota Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kota Bogor, Kepala Tukang · Jawa Barat/Kota Bogor · harga sumber Rp 251000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Mandor",
           "unit": "OH",
           "coefficient": 0.006,
-          "price": 213964.92,
-          "remarks": "Upah sumber 8 jam/hari; Kota Bandung; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.18% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. Tidak digunakan untuk bahan atau wilayah lain. https://bandungkota.bps.go.id/id/pressrelease/2026/11/02/173660/oktober-2026-inflasi-year-on-year-y-on-y-kota-bandung-sebesar-2-95-persen.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kota Bandung, Mandor · Jawa Barat/Kota Bandung · harga sumber Rp 209400 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.1800% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 256798.1,
+          "remarks": "Upah sumber 8 jam/hari; Kota Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 24, Tabel 1.10 blok 1, Kota Bogor, Mandor · Jawa Barat/Kota Bogor · harga sumber Rp 251000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
@@ -255,140 +696,42 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kab. Bogor",
+      "subRegion": "Kota Cirebon",
       "identities": 4996,
-      "available": 930,
-      "missing": 4066,
+      "available": 922,
+      "missing": 4074,
       "upvc": [
         {
           "name": "Pekerja",
           "unit": "OH",
           "coefficient": 0.167,
-          "price": 196946.75,
-          "remarks": "Upah sumber 8 jam/hari; Kab. Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Kab. Bogor, Pekerja · Jawa Barat/Kab. Bogor · harga sumber Rp 192500 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 114587.2,
+          "remarks": "Upah sumber 8 jam/hari; Kota Cirebon; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kota Cirebon, Pekerja · Jawa Barat/Kota Cirebon · harga sumber Rp 112000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Tukang Aluminium",
           "unit": "OH",
           "coefficient": 0.167,
-          "price": 238382.3,
-          "remarks": "Upah sumber 8 jam/hari; Kab. Bogor; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Kab. Bogor, Tukang · Jawa Barat/Kab. Bogor · harga sumber Rp 233000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 138834.67,
+          "remarks": "Upah sumber 8 jam/hari; Kota Cirebon; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kota Cirebon, Tukang · Jawa Barat/Kota Cirebon · harga sumber Rp 135700 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Kepala Tukang",
           "unit": "OH",
           "coefficient": 0.017,
-          "price": 251375.67,
-          "remarks": "Upah sumber 8 jam/hari; Kab. Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Kab. Bogor, Kepala Tukang · Jawa Barat/Kab. Bogor · harga sumber Rp 245700 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 146405.61,
+          "remarks": "Upah sumber 8 jam/hari; Kota Cirebon; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kota Cirebon, Kepala Tukang · Jawa Barat/Kota Cirebon · harga sumber Rp 143100 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Mandor",
           "unit": "OH",
           "coefficient": 0.006,
-          "price": 251375.67,
-          "remarks": "Upah sumber 8 jam/hari; Kab. Bogor; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 1, Kab. Bogor, Mandor · Jawa Barat/Kab. Bogor · harga sumber Rp 245700 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
-        },
-        {
-          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
-          "unit": "buah",
-          "coefficient": 1,
-          "price": null,
-          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
-          "source": ""
-        }
-      ]
-    },
-    {
-      "region": "Jawa Barat",
-      "subRegion": "Indramayu",
-      "identities": 4996,
-      "available": 930,
-      "missing": 4066,
-      "upvc": [
-        {
-          "name": "Pekerja",
-          "unit": "OH",
-          "coefficient": 0.167,
-          "price": 120725.8,
-          "remarks": "Upah sumber 8 jam/hari; Indramayu; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Indramayu, Pekerja · Jawa Barat/Indramayu · harga sumber Rp 118000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
-        },
-        {
-          "name": "Tukang Aluminium",
-          "unit": "OH",
-          "coefficient": 0.167,
-          "price": 146303.3,
-          "remarks": "Upah sumber 8 jam/hari; Indramayu; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Indramayu, Tukang · Jawa Barat/Indramayu · harga sumber Rp 143000 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
-        },
-        {
-          "name": "Kepala Tukang",
-          "unit": "OH",
-          "coefficient": 0.017,
-          "price": 154283.48,
-          "remarks": "Upah sumber 8 jam/hari; Indramayu; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Indramayu, Kepala Tukang · Jawa Barat/Indramayu · harga sumber Rp 150800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
-        },
-        {
-          "name": "Mandor",
-          "unit": "OH",
-          "coefficient": 0.006,
-          "price": 154283.48,
-          "remarks": "Upah sumber 8 jam/hari; Indramayu; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Indramayu, Mandor · Jawa Barat/Indramayu · harga sumber Rp 150800 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
-        },
-        {
-          "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",
-          "unit": "buah",
-          "coefficient": 1,
-          "price": null,
-          "remarks": "Belum ada harga dengan kecocokan identitas, satuan dan wilayah yang dapat dipertanggungjawabkan.",
-          "source": ""
-        }
-      ]
-    },
-    {
-      "region": "Jawa Barat",
-      "subRegion": "Subang",
-      "identities": 4996,
-      "available": 930,
-      "missing": 4066,
-      "upvc": [
-        {
-          "name": "Pekerja",
-          "unit": "OH",
-          "coefficient": 0.167,
-          "price": 140062.39,
-          "remarks": "Upah sumber 8 jam/hari; Subang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Subang, Pekerja · Jawa Barat/Subang · harga sumber Rp 136900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
-        },
-        {
-          "name": "Tukang Aluminium",
-          "unit": "OH",
-          "coefficient": 0.167,
-          "price": 169732.29,
-          "remarks": "Upah sumber 8 jam/hari; Subang; 1 hari / 8 jam. Estimasi klasifikasi ke kelompok Tukang pada tarif daerah; sumber tidak merinci tarif keahlian ini. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Subang, Tukang · Jawa Barat/Subang · harga sumber Rp 165900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
-        },
-        {
-          "name": "Kepala Tukang",
-          "unit": "OH",
-          "coefficient": 0.017,
-          "price": 178940.19,
-          "remarks": "Upah sumber 8 jam/hari; Subang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Subang, Kepala Tukang · Jawa Barat/Subang · harga sumber Rp 174900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
-        },
-        {
-          "name": "Mandor",
-          "unit": "OH",
-          "coefficient": 0.006,
-          "price": 178940.19,
-          "remarks": "Upah sumber 8 jam/hari; Subang; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
-          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Subang, Mandor · Jawa Barat/Subang · harga sumber Rp 174900 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
+          "price": 146405.61,
+          "remarks": "Upah sumber 8 jam/hari; Kota Cirebon; 1 hari / 8 jam. Honorarium Non ASN untuk pekerjaan fisik/konstruksi swakelola; acuan perencanaan, bukan otomatis tarif pasar kontraktor. Estimasi penyesuaian upah menggunakan proksi IHK BPS 2.31% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing. https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html Harga upah sumber/estimasi tetap dapat diedit. TKDN produk tidak berlaku untuk upah tenaga kerja.",
+          "source": "Kepgub Jawa Barat No.900/Kep.239-BPKAD/2024 — SHS Tahun 2025 · PDF 25, Tabel 1.10 blok 2, Kota Cirebon, Mandor · Jawa Barat/Kota Cirebon · harga sumber Rp 143100 per OH; tahun sumber 2025, basis 2026, estimasi/proksi IHK 2.3100% (Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun) → Oktober 2026). https://drive.google.com/file/d/1KXEj1gp7afNY_GGnOMWWmk6MRW7UgaQP/view"
         },
         {
           "name": "Jendela Kaca uPVC 2 daun ukuran 1,150 m x 1,30 m",

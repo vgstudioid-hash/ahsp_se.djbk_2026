@@ -13,8 +13,8 @@
       "pages": 215,
       "textCharacters": 570987,
       "status": "Teks diekstrak; pencocokan belum lengkap",
-      "databaseRows": 176,
-      "automaticPrices": 243
+      "databaseRows": 330,
+      "automaticPrices": 467
     },
     {
       "id": "1HDCoNS_DUHymKmP3FdKpgZ7vORrtaO6j",
@@ -67,7 +67,7 @@
       "bytes": 216447,
       "extractedPriceRows": 0,
       "status": "Workbook dibaca",
-      "databaseRows": 176,
+      "databaseRows": 330,
       "automaticPrices": 0
     },
     {
@@ -93,8 +93,8 @@
       "bytes": 220795,
       "extractedPriceRows": 3784,
       "status": "Workbook dibaca",
-      "databaseRows": 5856,
-      "automaticPrices": 49
+      "databaseRows": 5893,
+      "automaticPrices": 99
     },
     {
       "id": "1xy81pXlfBancwCGy2tdb7IIEr7-ThGWU",
@@ -199,7 +199,7 @@
       "textCharacters": 1450933,
       "status": "Teks diekstrak; pencocokan belum lengkap",
       "databaseRows": 12238,
-      "automaticPrices": 328
+      "automaticPrices": 586
     },
     {
       "id": "1nzzcht7b5M7LCaGYCZuMLGRxlKVaOLfB",
@@ -546,7 +546,7 @@
       "textCharacters": 961593,
       "status": "Teks diekstrak; pencocokan belum lengkap",
       "databaseRows": 9818,
-      "automaticPrices": 6268
+      "automaticPrices": 11747
     },
     {
       "id": "1B0CoNBFnFCCIDttHO8lLmgzVbubfbdya",
@@ -756,7 +756,7 @@
       "textCharacters": 0,
       "status": "Pindai gambar: 125 halaman bahan wilayah relevan dibaca OCR perkolom; angka calon terpilih diperiksa OCR harga terpisah. Belum seluruh907 halaman.",
       "databaseRows": 4959,
-      "automaticPrices": 52,
+      "automaticPrices": 37,
       "ocrPagesRead": 125
     },
     {
@@ -772,7 +772,7 @@
       "textCharacters": 2428770,
       "status": "Teks diekstrak; pencocokan belum lengkap",
       "databaseRows": 9931,
-      "automaticPrices": 645
+      "automaticPrices": 1044
     },
     {
       "id": "16pX0y7cDcBQophAjIEIzTfvrS8OxtRtV",
