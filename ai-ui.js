@@ -1,4 +1,4 @@
-import { calculateProject } from './rab-core.a12a76ab811e.js';
+import { calculateProject } from './rab-core.61be88f42785.js';
 const sessions=new Map();
 let connection={url:'',token:''};
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
