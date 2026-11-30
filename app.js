@@ -1,6 +1,6 @@
-import {pageMenuIcons} from './menu-icons.1e7462a148ed.js';
-import { initButtonNavigation } from './button-navigation.1e7462a148ed.js';
-import { normalize } from './search-core.1e7462a148ed.js';
+import {pageMenuIcons} from './menu-icons.99531b42dd28.js';
+import { initButtonNavigation } from './button-navigation.99531b42dd28.js';
+import { normalize } from './search-core.99531b42dd28.js';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
@@ -80,7 +80,7 @@ function runSearch(q) {
   $('#search-input').value=q;
   if (q.trim().length<2) { $('#search-results').innerHTML='<div class="empty-state">Masukkan minimal dua karakter untuk mulai mencari.</div>'; return; }
   if (!worker) {
-    worker=new Worker(new URL('./search-worker.1e7462a148ed.js', import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./search-worker.99531b42dd28.js', import.meta.url),{type:'module'});
     worker.onmessage=({data})=>{
       if(data.id!==searchId || route()!=='search') return;
       const total=data.groups.reduce((n,g)=>n+g.total,0); const query=new URLSearchParams(location.hash.split('?')[1]).get('q')||'';
