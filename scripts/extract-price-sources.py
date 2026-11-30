@@ -20,7 +20,7 @@ def add(fid,location,name,spec,unit,price,year,region,sub,tax,code='',extra=None
  if extra:r.update(extra)
  prices.append(r)
 # Column coordinates are verified against retained PDF word positions, not inferred prices.
-configs=[('1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti','Jawa Barat','Karawang',2026,{'code':(55,140),'name':(140,237),'spec':(237,418),'unit':(418,479),'price':(479,558)},5,{'included':True,'effectivePercent':11,'basis':'Pasal 3 ayat (1), PDF hal. 3; barang/jasa nonmewah: PPN 12% × DPP 11/12. Upah tenaga kerja langsung tidak dikenai PPN.'}),('1Mj6VV8UVmAVNH_FQPHZwLLu2BqhAQZyQ','Jawa Barat','Kota Bekasi',2026,{'code':(73,129),'name':(129,262),'spec':(262,460),'unit':(460,496),'price':(496,549),'tkdn':(549,591)},6,{'included':True,'effectivePercent':11,'basis':'Diktum KELIMA dan KETUJUH, PDF hal. 4; barang nonmewah PPN 12% × DPP 11/12. TKDN tercetak SSH belum dianggap sertifikat P3DN.'})]
+configs=[('1Aoyp4xmG2LTwSArkigUKrTf0WnO69Eti','Jawa Barat','Kabupaten Karawang',2026,{'code':(55,140),'name':(140,237),'spec':(237,418),'unit':(418,479),'price':(479,558)},5,{'included':True,'effectivePercent':11,'basis':'Pasal 3 ayat (1), PDF hal. 3; barang/jasa nonmewah: PPN 12% × DPP 11/12. Upah tenaga kerja langsung tidak dikenai PPN.'}),('1Mj6VV8UVmAVNH_FQPHZwLLu2BqhAQZyQ','Jawa Barat','Kota Bekasi',2026,{'code':(73,129),'name':(129,262),'spec':(262,460),'unit':(460,496),'price':(496,549),'tkdn':(549,591)},6,{'included':True,'effectivePercent':11,'basis':'Diktum KELIMA dan KETUJUH, PDF hal. 4; barang nonmewah PPN 12% × DPP 11/12. TKDN tercetak SSH belum dianggap sertifikat P3DN.'})]
 for fid,region,sub,year,cols,start,tax in configs:
  d=fitz.open(root/(fid+'.pdf'));count=0
  for pi in range(start-1,len(d)):
@@ -43,7 +43,7 @@ for fid,region,sub,year,cols,start,tax in configs:
  print(byid[fid]['name'],count,flush=True)
 # Structured provincial Excel: region qualifiers are explicitly in each specification.
 fid='1wR0gGXAz1GfFkpeFD8a-e-34wlnM2Nsh';w=openpyxl.load_workbook(root/(fid+'.xlsx'),data_only=True,read_only=True)
-subs={'Kota Bandung':'Kota Bandung','Kabupaten Karawang':'Karawang','Kab. Karawang':'Karawang','Karawang':'Karawang','Kabupaten Purwakarta':'Purwakarta','Purwakarta':'Purwakarta','Kabupaten Bekasi':'Kab. Bekasi','Kab. Bekasi':'Kab. Bekasi','Kota Bekasi':'Kota Bekasi','Kabupaten Bogor':'Kab. Bogor','Kab. Bogor':'Kab. Bogor','Kabupaten Indramayu':'Indramayu','Indramayu':'Indramayu','Kabupaten Subang':'Subang','Subang':'Subang'}
+subs={'Kota Bandung':'Kota Bandung','Kabupaten Karawang':'Kabupaten Karawang','Kab. Karawang':'Kabupaten Karawang','Karawang':'Kabupaten Karawang','Kabupaten Purwakarta':'Kabupaten Purwakarta','Purwakarta':'Kabupaten Purwakarta','Kabupaten Bekasi':'Kabupaten Bekasi','Kab. Bekasi':'Kabupaten Bekasi','Kota Bekasi':'Kota Bekasi','Kabupaten Bogor':'Kabupaten Bogor','Kab. Bogor':'Kabupaten Bogor','Kabupaten Indramayu':'Kabupaten Indramayu','Indramayu':'Kabupaten Indramayu','Kabupaten Subang':'Kabupaten Subang','Subang':'Kabupaten Subang'}
 for sh in w:
  for i,r in enumerate(sh.values,1):
   if i==1 or not isinstance(r[7],(float,int)) or r[7]<=0:continue

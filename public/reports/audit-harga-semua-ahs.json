@@ -1,15 +1,15 @@
 {
   "preparedOn": "2026-11-21",
   "allAhs": 5637,
-  "scopeCount": 11,
-  "ahsScopeChecks": 62007,
+  "scopeCount": 18,
+  "ahsScopeChecks": 101466,
   "summary": [
     {
       "region": "Jawa Barat",
-      "subRegion": "Purwakarta",
+      "subRegion": "Kabupaten Bandung",
       "ahs": 5637,
-      "complete": 727,
-      "partial": 4359,
+      "complete": 720,
+      "partial": 4366,
       "withoutPrice": 96,
       "withoutComponents": 455,
       "byGroup": {
@@ -19,11 +19,11 @@
         },
         "Bahan": {
           "components": 10330,
-          "priced": 3233
+          "priced": 3204
         },
         "Peralatan": {
           "components": 7098,
-          "priced": 676
+          "priced": 675
         },
         "Lain-lain": {
           "components": 10,
@@ -33,10 +33,145 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Karawang",
+      "subRegion": "Kabupaten Bandung Barat",
       "ahs": 5637,
-      "complete": 775,
-      "partial": 4311,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Bekasi",
+      "ahs": 5637,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Bogor",
+      "ahs": 5637,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Cirebon",
+      "ahs": 5637,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Indramayu",
+      "ahs": 5637,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Karawang",
+      "ahs": 5637,
+      "complete": 768,
+      "partial": 4318,
       "withoutPrice": 96,
       "withoutComponents": 455,
       "byGroup": {
@@ -46,11 +181,11 @@
         },
         "Bahan": {
           "components": 10330,
-          "priced": 3232
+          "priced": 3203
         },
         "Peralatan": {
           "components": 7098,
-          "priced": 676
+          "priced": 675
         },
         "Lain-lain": {
           "components": 10,
@@ -60,10 +195,10 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kab. Bekasi",
+      "subRegion": "Kabupaten Kuningan",
       "ahs": 5637,
-      "complete": 727,
-      "partial": 4359,
+      "complete": 720,
+      "partial": 4366,
       "withoutPrice": 96,
       "withoutComponents": 455,
       "byGroup": {
@@ -73,11 +208,119 @@
         },
         "Bahan": {
           "components": 10330,
-          "priced": 3233
+          "priced": 3204
         },
         "Peralatan": {
           "components": 7098,
-          "priced": 676
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Majalengka",
+      "ahs": 5637,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Purwakarta",
+      "ahs": 5637,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Subang",
+      "ahs": 5637,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
+        },
+        "Lain-lain": {
+          "components": 10,
+          "priced": 0
+        }
+      }
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Sumedang",
+      "ahs": 5637,
+      "complete": 720,
+      "partial": 4366,
+      "withoutPrice": 96,
+      "withoutComponents": 455,
+      "byGroup": {
+        "Tenaga kerja": {
+          "components": 17593,
+          "priced": 15578
+        },
+        "Bahan": {
+          "components": 10330,
+          "priced": 3204
+        },
+        "Peralatan": {
+          "components": 7098,
+          "priced": 675
         },
         "Lain-lain": {
           "components": 10,
@@ -89,8 +332,8 @@
       "region": "Jawa Barat",
       "subRegion": "Kota Bekasi",
       "ahs": 5637,
-      "complete": 727,
-      "partial": 4359,
+      "complete": 720,
+      "partial": 4366,
       "withoutPrice": 96,
       "withoutComponents": 455,
       "byGroup": {
@@ -100,11 +343,11 @@
         },
         "Bahan": {
           "components": 10330,
-          "priced": 3233
+          "priced": 3204
         },
         "Peralatan": {
           "components": 7098,
-          "priced": 676
+          "priced": 675
         },
         "Lain-lain": {
           "components": 10,
@@ -114,10 +357,10 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kota Bandung",
+      "subRegion": "Kota Bogor",
       "ahs": 5637,
-      "complete": 714,
-      "partial": 4372,
+      "complete": 720,
+      "partial": 4366,
       "withoutPrice": 96,
       "withoutComponents": 455,
       "byGroup": {
@@ -127,11 +370,11 @@
         },
         "Bahan": {
           "components": 10330,
-          "priced": 3094
+          "priced": 3204
         },
         "Peralatan": {
           "components": 7098,
-          "priced": 676
+          "priced": 675
         },
         "Lain-lain": {
           "components": 10,
@@ -141,10 +384,10 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kab. Bogor",
+      "subRegion": "Kota Cirebon",
       "ahs": 5637,
-      "complete": 727,
-      "partial": 4359,
+      "complete": 720,
+      "partial": 4366,
       "withoutPrice": 96,
       "withoutComponents": 455,
       "byGroup": {
@@ -154,65 +397,11 @@
         },
         "Bahan": {
           "components": 10330,
-          "priced": 3233
+          "priced": 3204
         },
         "Peralatan": {
           "components": 7098,
-          "priced": 676
-        },
-        "Lain-lain": {
-          "components": 10,
-          "priced": 0
-        }
-      }
-    },
-    {
-      "region": "Jawa Barat",
-      "subRegion": "Indramayu",
-      "ahs": 5637,
-      "complete": 727,
-      "partial": 4359,
-      "withoutPrice": 96,
-      "withoutComponents": 455,
-      "byGroup": {
-        "Tenaga kerja": {
-          "components": 17593,
-          "priced": 15578
-        },
-        "Bahan": {
-          "components": 10330,
-          "priced": 3233
-        },
-        "Peralatan": {
-          "components": 7098,
-          "priced": 676
-        },
-        "Lain-lain": {
-          "components": 10,
-          "priced": 0
-        }
-      }
-    },
-    {
-      "region": "Jawa Barat",
-      "subRegion": "Subang",
-      "ahs": 5637,
-      "complete": 727,
-      "partial": 4359,
-      "withoutPrice": 96,
-      "withoutComponents": 455,
-      "byGroup": {
-        "Tenaga kerja": {
-          "components": 17593,
-          "priced": 15578
-        },
-        "Bahan": {
-          "components": 10330,
-          "priced": 3233
-        },
-        "Peralatan": {
-          "components": 7098,
-          "priced": 676
+          "priced": 675
         },
         "Lain-lain": {
           "components": 10,

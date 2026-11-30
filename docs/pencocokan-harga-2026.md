@@ -1,12 +1,12 @@
 # Database harga AHSP — status implementasi
 
-21 November 2026. UI/UX terkunci dipertahankan. Perubahan saat ini berupa data, pemilihan sumber, pembaruan harga otomatis yang terlacak, dan laporan.
+30 November 2026. UI/UX terkunci dipertahankan. Perubahan saat ini berupa data, pemilihan sumber, pembaruan harga otomatis yang terlacak, dan laporan.
 
 ## Hasil dan batas cakupan
 
-- Register53 dokumen Drive tersimpan bersama URL dan SHA256. Basis data mempunyai **43,154 baris kutipan/calon harga**, **4,996 identitas AHSP**, dan **7,585 pasangan harga–wilayah untuk 968 identitas**. Baris sumber mencakup calon/duplikat pembacaan; bukan seluruhnya harga siap pakai. Angka ini tidak berarti semua harga telah lengkap.
-- Seluruh5637 entri AHS diperiksa pada11 pasangan wilayah: 62,007 pemeriksaan AHS–wilayah. Sebanyak455 entri tidak mempunyai rincian komponen. Nama terpotong/gabung dan bahan yang salah terbaca sebagai upah memerlukan pemeriksaan sumber; tidak diberi harga upah secara sembarang.
-- Pasangan harga perkelompok: {"Bahan": 6661, "Tenaga kerja": 320, "Peralatan": 604}. Perwilayah: {"Jawa Barat/Purwakarta": 930, "Jawa Barat/Karawang": 938, "Jawa Barat/Kab. Bekasi": 930, "Jawa Barat/Kota Bekasi": 930, "Jawa Barat/Kota Bandung": 925, "Jawa Barat/Kab. Bogor": 930, "Jawa Barat/Indramayu": 930, "Jawa Barat/Subang": 930, "Jakarta/Jakarta": 24, "Banten/Banten": 40, "Lampung/Lampung": 78}.
+- Register53 dokumen Drive tersimpan bersama URL dan SHA256. Basis data mempunyai **43,499 baris kutipan/calon harga**, **4,996 identitas AHSP**, dan **13,980 pasangan harga–wilayah untuk 966 identitas**. Baris sumber mencakup calon/duplikat pembacaan; bukan seluruhnya harga siap pakai. Angka ini tidak berarti semua harga telah lengkap.
+- Seluruh5637 entri AHS diperiksa pada18 pasangan wilayah: 101,466 pemeriksaan AHS–wilayah. Sebanyak455 entri tidak mempunyai rincian komponen. Nama terpotong/gabung dan bahan yang salah terbaca sebagai upah memerlukan pemeriksaan sumber; tidak diberi harga upah secara sembarang.
+- Pasangan harga perkelompok: {"Bahan": 12343, "Tenaga kerja": 544, "Peralatan": 1093}. Lima belas Sub Region Jawa Barat masing-masing mempunyai 922 pasangan harga, kecuali Kabupaten Karawang dengan 930 pasangan; Jakarta/Jakarta 24, Banten/Banten 40, dan Lampung/Lampung 78.
 - Bahan dan sewa mengutamakan Jurnal2025 yang kompatibel; Jurnal2023 menjadi pelengkap dengan basis indeks sebanding. Tabel jurnal relevan dibaca perkolom, angka calon yang cocok diperiksa kembali pada raster kolom harga. OCR yang tidak sepakat ditahan. Ini pemeriksaan otomatis silang, bukan klaim pemeriksaan visual manual setiap baris.
 - Upah Jawa Barat mengutamakan Kepgub No.900/Kep.239-BPKAD/2024, SHS2025, Tabel1.10 PDF24–26. Dokumen mengatur honorarium NonASN fisik/konstruksi swakelola, sehingga batas penerapannya dicatat. Tarif pemerintah2026 lokal yang tersedia didahulukan dari2025. Workbook tidak dinyatakan sebagai peraturan. Keahlian yang menggunakan kelompok Tukang tetap diberi label estimasi klasifikasi.
 - Lampung memakai Kota Bandar Lampung sesuai instruksi pengguna, bukan survei seluruhprovinsi. Upah perjam×8→OH, bulanan÷30→OH; OJ dari bulanan÷240. Koefisien AHS tidak berubah. Aturan bulanan upah tidak diterapkan ke sewa alat/lahan.
@@ -14,7 +14,7 @@
 
 ## Acuan wilayah terdekat yang disetujui
 
-Pengguna menyetujui pada21 November2026: "Boleh, beri keterangan estimasi" untuk bahan/alat tanpa harga lokal. Sebanyak6.206 pasangan memakai acuan dalam provinsi sama. `public/data/regional-reference-policy.json` menyimpan urutan wilayah sumber yang tersedia; ini urutan kedekatan administratif, bukan klaim jarak GIS. Harga langsung setempat diutamakan, konflik lokal tidak dilewati dengan harga kota lain, dan donor harus rekaman langsung (tidak berantai). Upah tidak memperoleh fallback. ID dan angka donor, lokasi target/sumber serta label bukan survei setempat tetap tersimpan.
+Pengguna menyetujui pada21 November2026: "Boleh, beri keterangan estimasi" untuk bahan/alat tanpa harga lokal. Sebanyak12.395 pasangan memakai acuan dalam provinsi sama. `public/data/regional-reference-policy.json` menyimpan urutan wilayah sumber yang tersedia; ini urutan kedekatan administratif, bukan klaim jarak GIS. Harga langsung setempat diutamakan, konflik lokal tidak dilewati dengan harga kota lain, dan donor harus rekaman langsung (tidak berantai). Upah tidak memperoleh fallback. ID dan angka donor, lokasi target/sumber serta label bukan survei setempat tetap tersimpan.
 
 ## Eskalasi dan pajak
 

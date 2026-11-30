@@ -8,7 +8,7 @@ urls={
 'banten':'https://banten.bps.go.id/id/pressrelease/2026/11/02/170363/inflasi-year-on-year-y-on-y-provinsi-banten-pada-oktober-2026-tercatat-sebesar-2-76-persen.html',
 'lampung':'https://lampung.bps.go.id/id/pressrelease/2026/11/02/170377/oktober-2026-inflasi-year-on-year-y-on-y-provinsi-lampung-mengalami-inflasi-sebesar-3-83-persen.html'}
 p['proxies']=[bek]
-scopes=[('Jawa Barat',s,'jabar',2.31,'Jawa Barat') for s in ['Purwakarta','Karawang','Kab. Bekasi','Kab. Bogor','Indramayu','Subang']]+[('Jawa Barat','Kota Bandung','bandung',2.18,'Kota Bandung'),('Jakarta','Jakarta','jakarta',1.91,'DKI Jakarta'),('Banten','Banten','banten',1.81,'Banten'),('Lampung','Lampung','lampung',2.86,'Lampung')]
+scopes=[('Jawa Barat',s,'jabar',2.31,'Jawa Barat') for s in ['Kabupaten Bandung','Kabupaten Bandung Barat','Kabupaten Bekasi','Kabupaten Bogor','Kabupaten Cirebon','Kabupaten Indramayu','Kabupaten Karawang','Kabupaten Kuningan','Kabupaten Majalengka','Kabupaten Purwakarta','Kabupaten Subang','Kabupaten Sumedang','Kota Bogor','Kota Cirebon']]+[('Jakarta','Jakarta','jakarta',1.91,'DKI Jakarta'),('Banten','Banten','banten',1.81,'Banten'),('Lampung','Lampung','lampung',2.86,'Lampung')]
 for region,sub,key,percent,label in scopes:
  p['proxies'].append(dict(region=region,subRegion=sub,sourceYear=2025,basisYear=2026,method='regional-cpi-wage-proxy',series='IHK umum '+label+' (2022=100), inflasi tahun kalender',percent=percent,basePeriod='Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)',targetPeriod='Oktober 2026',url=urls[key],sourceTitle='BRS Perkembangan Indeks Harga Konsumen '+label+', Oktober 2026; 2 November 2026',pages=[2],quote='Tingkat inflasi year to date sebesar '+str(percent).replace('.',',')+' persen.',limitation='Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. '+('IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing.' if key=='jabar' else 'Tidak digunakan untuk bahan atau wilayah lain.')))
 json.dump(p,open(data/'bps-wage-proxies.json','w'),ensure_ascii=False,indent=2)
@@ -40,4 +40,4 @@ for i,(name,value) in enumerate(lampung,1):
  if name=='Tukang':
   for base in [r,h]:
    a=copy.deepcopy(base);a['id']+=':trade-estimate';a['matchNames']=trades;a['fallbackOnly']=True;a['mappingBasis']+=' Estimasi klasifikasi ke tarif kelompok Tukang; sumber tidak merinci keahlian aluminium/batu/kayu/besi/cat/kaca/tembok/pelitur.';rows.append(a)
-json.dump(dict(schemaVersion=1,reviewedOn='2026-11-21',rows=rows),open(data/'reviewed-regional-wages.json','w'),ensure_ascii=False,indent=2)
+json.dump(dict(schemaVersion=1,reviewedOn='2026-11-30',rows=rows),open(data/'reviewed-regional-wages.json','w'),ensure_ascii=False,indent=2)

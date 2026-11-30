@@ -6,14 +6,21 @@
   "method": "Urutan kedekatan wilayah dalam provinsi yang sama di antara lokasi sumber yang tersedia; bukan klaim jarak GIS atau survei harga target.",
   "donors": {
     "Jawa Barat": {
-      "Purwakarta": ["Karawang", "Kota Bandung", "Kab. Bekasi", "Kota Bekasi", "Subang", "Kab. Bogor", "Indramayu"],
-      "Karawang": ["Kab. Bekasi", "Purwakarta", "Kota Bekasi", "Subang", "Kota Bandung", "Kab. Bogor", "Indramayu"],
-      "Kab. Bekasi": ["Kota Bekasi", "Karawang", "Kab. Bogor", "Purwakarta", "Subang", "Kota Bandung", "Indramayu"],
-      "Kota Bekasi": ["Kab. Bekasi", "Kab. Bogor", "Karawang", "Purwakarta", "Kota Bandung", "Subang", "Indramayu"],
-      "Kota Bandung": ["Purwakarta", "Subang", "Karawang", "Kab. Bogor", "Kota Bekasi", "Kab. Bekasi", "Indramayu"],
-      "Kab. Bogor": ["Kota Bekasi", "Kab. Bekasi", "Purwakarta", "Karawang", "Kota Bandung", "Subang", "Indramayu"],
-      "Indramayu": ["Subang", "Purwakarta", "Karawang", "Kota Bandung", "Kab. Bekasi", "Kota Bekasi", "Kab. Bogor"],
-      "Subang": ["Purwakarta", "Kota Bandung", "Karawang", "Indramayu", "Kab. Bekasi", "Kota Bekasi", "Kab. Bogor"]
+      "Kabupaten Bandung": ["Kabupaten Bandung Barat", "Kabupaten Sumedang", "Kabupaten Purwakarta", "Kabupaten Majalengka", "Kabupaten Bogor", "Kabupaten Subang", "Kabupaten Karawang", "Kabupaten Kuningan", "Kabupaten Cirebon", "Kota Bogor", "Kota Cirebon", "Kabupaten Bekasi", "Kota Bekasi", "Kabupaten Indramayu"],
+      "Kabupaten Bandung Barat": ["Kabupaten Bandung", "Kabupaten Purwakarta", "Kabupaten Sumedang", "Kabupaten Bogor", "Kabupaten Subang", "Kabupaten Karawang", "Kabupaten Majalengka", "Kota Bogor", "Kabupaten Bekasi", "Kota Bekasi", "Kabupaten Cirebon", "Kota Cirebon", "Kabupaten Kuningan", "Kabupaten Indramayu"],
+      "Kabupaten Bekasi": ["Kota Bekasi", "Kabupaten Karawang", "Kabupaten Bogor", "Kabupaten Purwakarta", "Kota Bogor", "Kabupaten Subang", "Kabupaten Bandung Barat", "Kabupaten Bandung", "Kabupaten Sumedang", "Kabupaten Indramayu", "Kabupaten Majalengka", "Kabupaten Cirebon", "Kota Cirebon", "Kabupaten Kuningan"],
+      "Kabupaten Bogor": ["Kota Bogor", "Kota Bekasi", "Kabupaten Bekasi", "Kabupaten Bandung Barat", "Kabupaten Karawang", "Kabupaten Purwakarta", "Kabupaten Bandung", "Kabupaten Subang", "Kabupaten Sumedang", "Kabupaten Majalengka", "Kabupaten Indramayu", "Kabupaten Cirebon", "Kota Cirebon", "Kabupaten Kuningan"],
+      "Kabupaten Cirebon": ["Kota Cirebon", "Kabupaten Kuningan", "Kabupaten Majalengka", "Kabupaten Indramayu", "Kabupaten Sumedang", "Kabupaten Subang", "Kabupaten Bandung", "Kabupaten Purwakarta", "Kabupaten Karawang", "Kabupaten Bandung Barat", "Kabupaten Bekasi", "Kota Bekasi", "Kabupaten Bogor", "Kota Bogor"],
+      "Kabupaten Indramayu": ["Kabupaten Cirebon", "Kabupaten Subang", "Kabupaten Majalengka", "Kota Cirebon", "Kabupaten Kuningan", "Kabupaten Sumedang", "Kabupaten Purwakarta", "Kabupaten Karawang", "Kabupaten Bandung", "Kabupaten Bandung Barat", "Kabupaten Bekasi", "Kota Bekasi", "Kabupaten Bogor", "Kota Bogor"],
+      "Kabupaten Karawang": ["Kabupaten Bekasi", "Kabupaten Purwakarta", "Kabupaten Subang", "Kota Bekasi", "Kabupaten Bogor", "Kabupaten Bandung Barat", "Kabupaten Indramayu", "Kota Bogor", "Kabupaten Bandung", "Kabupaten Sumedang", "Kabupaten Majalengka", "Kabupaten Cirebon", "Kota Cirebon", "Kabupaten Kuningan"],
+      "Kabupaten Kuningan": ["Kabupaten Cirebon", "Kota Cirebon", "Kabupaten Majalengka", "Kabupaten Indramayu", "Kabupaten Sumedang", "Kabupaten Subang", "Kabupaten Bandung", "Kabupaten Purwakarta", "Kabupaten Bandung Barat", "Kabupaten Karawang", "Kabupaten Bogor", "Kota Bogor", "Kabupaten Bekasi", "Kota Bekasi"],
+      "Kabupaten Majalengka": ["Kabupaten Sumedang", "Kabupaten Cirebon", "Kabupaten Indramayu", "Kabupaten Kuningan", "Kota Cirebon", "Kabupaten Subang", "Kabupaten Bandung", "Kabupaten Purwakarta", "Kabupaten Bandung Barat", "Kabupaten Karawang", "Kabupaten Bogor", "Kota Bogor", "Kabupaten Bekasi", "Kota Bekasi"],
+      "Kabupaten Purwakarta": ["Kabupaten Karawang", "Kabupaten Subang", "Kabupaten Bandung Barat", "Kabupaten Bandung", "Kabupaten Bekasi", "Kabupaten Sumedang", "Kota Bekasi", "Kabupaten Bogor", "Kabupaten Indramayu", "Kota Bogor", "Kabupaten Majalengka", "Kabupaten Cirebon", "Kota Cirebon", "Kabupaten Kuningan"],
+      "Kabupaten Subang": ["Kabupaten Purwakarta", "Kabupaten Indramayu", "Kabupaten Karawang", "Kabupaten Sumedang", "Kabupaten Bandung Barat", "Kabupaten Majalengka", "Kabupaten Bandung", "Kabupaten Bekasi", "Kabupaten Cirebon", "Kota Bekasi", "Kabupaten Bogor", "Kota Cirebon", "Kota Bogor", "Kabupaten Kuningan"],
+      "Kabupaten Sumedang": ["Kabupaten Bandung", "Kabupaten Bandung Barat", "Kabupaten Majalengka", "Kabupaten Subang", "Kabupaten Kuningan", "Kabupaten Purwakarta", "Kabupaten Cirebon", "Kabupaten Indramayu", "Kabupaten Karawang", "Kota Cirebon", "Kabupaten Bogor", "Kota Bogor", "Kabupaten Bekasi", "Kota Bekasi"],
+      "Kota Bekasi": ["Kabupaten Bekasi", "Kabupaten Bogor", "Kota Bogor", "Kabupaten Karawang", "Kabupaten Purwakarta", "Kabupaten Bandung Barat", "Kabupaten Subang", "Kabupaten Bandung", "Kabupaten Sumedang", "Kabupaten Indramayu", "Kabupaten Majalengka", "Kabupaten Cirebon", "Kota Cirebon", "Kabupaten Kuningan"],
+      "Kota Bogor": ["Kabupaten Bogor", "Kota Bekasi", "Kabupaten Bekasi", "Kabupaten Bandung Barat", "Kabupaten Karawang", "Kabupaten Purwakarta", "Kabupaten Bandung", "Kabupaten Subang", "Kabupaten Sumedang", "Kabupaten Majalengka", "Kabupaten Indramayu", "Kabupaten Cirebon", "Kota Cirebon", "Kabupaten Kuningan"],
+      "Kota Cirebon": ["Kabupaten Cirebon", "Kabupaten Kuningan", "Kabupaten Majalengka", "Kabupaten Indramayu", "Kabupaten Sumedang", "Kabupaten Subang", "Kabupaten Bandung", "Kabupaten Purwakarta", "Kabupaten Karawang", "Kabupaten Bandung Barat", "Kabupaten Bekasi", "Kota Bekasi", "Kabupaten Bogor", "Kota Bogor"]
     }
   }
 }

@@ -6,19 +6,19 @@ import {rateKey,validateProject,selectPriceRegion,resourceMetadata,resources,cal
 import {resourceIdentity} from '../resource-cleanup.js';
 const c={name:'Pekerja',unit:'OH',group:'Tenaga kerja',coefficient:2};
 const item={id:'w',docId:'iv',code:'A',title:'Pekerjaan',unit:'m3',group:'Pekerjaan',volume:3,components:[c]};
-const fixture=()=>({name:'Harga',location:'',owner:'',date:'2026-11-21',overhead:0,tax:0,items:[structuredClone(item),{...structuredClone(item),id:'v',docId:'vi'}],rates:{},resourceMeta:{},smkk:[],priceRegion:'Jawa Barat',priceSubRegion:'Karawang'});
-const record={id:'official-k',identity:resourceIdentity(c),region:'Jawa Barat',subRegion:'Karawang',basisYear:2026,price:138000,status:'verified',sourceText:'SHS Karawang 2026 PDF 231',remarks:'Sumber upah harian'};
+const fixture=()=>({name:'Harga',location:'',owner:'',date:'2026-11-21',overhead:0,tax:0,items:[structuredClone(item),{...structuredClone(item),id:'v',docId:'vi'}],rates:{},resourceMeta:{},smkk:[],priceRegion:'Jawa Barat',priceSubRegion:'Kabupaten Karawang'});
+const record={id:'official-k',identity:resourceIdentity(c),region:'Jawa Barat',subRegion:'Kabupaten Karawang',basisYear:2026,price:138000,status:'verified',sourceText:'SHS Karawang 2026 PDF 231',remarks:'Sumber upah harian'};
 const catalog=(rows=[record])=>createPriceCatalog({schemaVersion:1,records:rows});
 test('verified regional prices fill shared AHS/HSD aliases and recalculate without modifying coefficients',()=>{
  const p=fixture(),before=structuredClone(p.items);assert.equal(applyPriceCatalog(p,catalog()),1);assert.equal(p.rates[rateKey(p.items[0],c)],138000);assert.equal(p.rates[rateKey(p.items[1],c)],138000);assert.equal(calculateProject(p).subtotal,1656000);assert.deepEqual(p.items,before);assert.equal(applyPriceCatalog(p,catalog()),0);
 });
 test('autofill preserves manual and zero prices, manual blanks, metadata and region isolation through backup',()=>{
  const p=fixture(),key=rateKey(item,c);p.rates[key]=0;assert.equal(applyPriceCatalog(p,catalog()),0);delete p.rates[key];markPriceFieldManual(p,key,'price');assert.equal(applyPriceCatalog(p,catalog()),0);
- const restored=validateProject(p);assert.equal(applyPriceCatalog(restored,catalog()),0);selectPriceRegion(restored,'Jawa Barat','Purwakarta');assert.equal(applyPriceCatalog(restored,catalog()),0);selectPriceRegion(restored,'Jawa Barat','Karawang');assert.equal(applyPriceCatalog(restored,catalog()),0);
+ const restored=validateProject(p);assert.equal(applyPriceCatalog(restored,catalog()),0);selectPriceRegion(restored,'Jawa Barat','Kabupaten Purwakarta');assert.equal(applyPriceCatalog(restored,catalog()),0);selectPriceRegion(restored,'Jawa Barat','Kabupaten Karawang');assert.equal(applyPriceCatalog(restored,catalog()),0);
  const q=fixture();markPriceFieldManual(q,key,'priceSource');q.resourceMeta[key].remarks='Catatan sendiri';assert.equal(applyPriceCatalog(q,catalog()),1);const m=resourceMetadata(q,resources(q)[0]);assert.equal(m.priceSource,undefined);assert.equal(m.remarks,'Catatan sendiri');assert.equal(m.catalogPriceYear,2026);assert.equal(m.kdn,undefined);
 });
 test('no automatic provincial fallback, incomplete selection, technical/unit mismatch or conflicting price choice',()=>{
- const p=fixture();p.priceRegion='';p.priceSubRegion='';assert.equal(applyPriceCatalog(p,catalog()),0);p.priceRegion='Jawa Barat';assert.equal(applyPriceCatalog(p,catalog()),0);p.priceSubRegion='Karawang';assert.equal(applyPriceCatalog(p,catalog([{...record,identity:resourceIdentity({...c,unit:'OJ'})}])),0);assert.equal(applyPriceCatalog(p,catalog([record,{...record,id:'other',price:150000}])),0);
+ const p=fixture();p.priceRegion='';p.priceSubRegion='';assert.equal(applyPriceCatalog(p,catalog()),0);p.priceRegion='Jawa Barat';assert.equal(applyPriceCatalog(p,catalog()),0);p.priceSubRegion='Kabupaten Karawang';assert.equal(applyPriceCatalog(p,catalog([{...record,identity:resourceIdentity({...c,unit:'OJ'})}])),0);assert.equal(applyPriceCatalog(p,catalog([record,{...record,id:'other',price:150000}])),0);
  p.rates[rateKey(p.items[0],c)]=110000;p.rates[rateKey(p.items[1],c)]=120000;assert.equal(applyPriceCatalog(p,catalog()),0);assert.equal(Object.values(p.rates).length,2);
 });
 test('CSV user edits remain manual and catalog origins survive profile validation',()=>{
@@ -42,7 +42,7 @@ test('TKDN requires product/certificate evidence, remains independent of manual 
 });
 test('Mandor Kota Bekasi prioritizes the statutory 2025 tariff with transparent 2026 CPI planning estimate for OH and OJ',async()=>{
  const data=JSON.parse(await readFile(new URL('../public/data/regional-price-catalog.json',import.meta.url),'utf8')),idx=createPriceCatalog(data),p=fixture();p.items=[{...structuredClone(item),components:[{...c,name:'Mandor',coefficient:1},{...c,name:'Mandor',unit:'OJ',coefficient:1}]}];selectPriceRegion(p,'Jawa Barat','Kota Bekasi');assert.equal(applyPriceCatalog(p,idx),2);const res=resources(p);assert.equal(res.find(c=>c.unit==='OH').price,282304.02);assert.equal(res.find(c=>c.unit==='OJ').price,35288);for(const r of res){const m=resourceMetadata(p,r);assert.match(m.priceSource,/2025/);assert.match(m.priceSource,/2\.2100/);assert.match(m.remarks,/proksi IHK/);}
- selectPriceRegion(p,'Jawa Barat','Kab. Bekasi');assert.equal(applyPriceCatalog(p,idx),2);assert.notEqual(resources(p)[0].price,282304.02);selectPriceRegion(p,'Jawa Barat','Kota Bekasi');assert.equal(resources(p)[0].price,282304.02);
+ selectPriceRegion(p,'Jawa Barat','Kabupaten Bekasi');assert.equal(applyPriceCatalog(p,idx),2);assert.notEqual(resources(p)[0].price,282304.02);selectPriceRegion(p,'Jawa Barat','Kota Bekasi');assert.equal(resources(p)[0].price,282304.02);
 });
 
 test('project entry requires a valid location before using AHS while legacy backups remain readable',()=>{
@@ -64,7 +64,7 @@ test('UPVC wages use each Jabar local tariff and explicit trade estimates in bot
   const a={...structuredClone(item),id:'manual-upvc',docId:'vi',manual:true,code:'3.11.2.3',title:'Pasang Jendela UPVC',unit:'buah',volume:1,components:['Pekerja','Tukang Aluminium','Kepala Tukang','Mandor'].map((name,i)=>({...c,name,coefficient:[.167,.167,.017,.006][i]}))};
   const before=structuredClone(p),preview=priceCatalogPreview(p,a,idx);assert.deepEqual(p,before);assert.equal(resources(preview).filter(r=>r.price>0).length,4,sub);
   p.items.push(a);assert.equal(applyPriceCatalog(p,idx),4,sub);assert.deepEqual(p.rates,preview.rates);assert(resources(p).every(r=>r.price>0));
-  const aluminum=data.records.find(r=>r.region==='Jawa Barat'&&r.subRegion===sub&&r.name==='Tukang Aluminium');assert(aluminum);if(sub!=='Karawang')assert.match(aluminum.remarks,/Estimasi klasifikasi/);
+  const aluminum=data.records.find(r=>r.region==='Jawa Barat'&&r.subRegion===sub&&r.name==='Tukang Aluminium');assert(aluminum);if(sub!=='Kabupaten Karawang')assert.match(aluminum.remarks,/Estimasi klasifikasi/);
  }
 });
 

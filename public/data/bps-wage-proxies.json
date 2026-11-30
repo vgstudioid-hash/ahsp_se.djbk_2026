@@ -24,7 +24,7 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Purwakarta",
+      "subRegion": "Kabupaten Bandung",
       "sourceYear": 2025,
       "basisYear": 2026,
       "method": "regional-cpi-wage-proxy",
@@ -42,7 +42,7 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Karawang",
+      "subRegion": "Kabupaten Bandung Barat",
       "sourceYear": 2025,
       "basisYear": 2026,
       "method": "regional-cpi-wage-proxy",
@@ -60,7 +60,7 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kab. Bekasi",
+      "subRegion": "Kabupaten Bekasi",
       "sourceYear": 2025,
       "basisYear": 2026,
       "method": "regional-cpi-wage-proxy",
@@ -78,7 +78,7 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kab. Bogor",
+      "subRegion": "Kabupaten Bogor",
       "sourceYear": 2025,
       "basisYear": 2026,
       "method": "regional-cpi-wage-proxy",
@@ -96,7 +96,7 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Indramayu",
+      "subRegion": "Kabupaten Cirebon",
       "sourceYear": 2025,
       "basisYear": 2026,
       "method": "regional-cpi-wage-proxy",
@@ -114,7 +114,7 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Subang",
+      "subRegion": "Kabupaten Indramayu",
       "sourceYear": 2025,
       "basisYear": 2026,
       "method": "regional-cpi-wage-proxy",
@@ -132,21 +132,147 @@
     },
     {
       "region": "Jawa Barat",
-      "subRegion": "Kota Bandung",
+      "subRegion": "Kabupaten Karawang",
       "sourceYear": 2025,
       "basisYear": 2026,
       "method": "regional-cpi-wage-proxy",
-      "series": "IHK umum Kota Bandung (2022=100), inflasi tahun kalender",
-      "percent": 2.18,
+      "series": "IHK umum Jawa Barat (2022=100), inflasi tahun kalender",
+      "percent": 2.31,
       "basePeriod": "Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)",
       "targetPeriod": "Oktober 2026",
-      "url": "https://bandungkota.bps.go.id/id/pressrelease/2026/11/02/173660/oktober-2026-inflasi-year-on-year-y-on-y-kota-bandung-sebesar-2-95-persen.html",
-      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Kota Bandung, Oktober 2026; 2 November 2026",
+      "url": "https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html",
+      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Jawa Barat, Oktober 2026; 2 November 2026",
       "pages": [
         2
       ],
-      "quote": "Tingkat inflasi year to date sebesar 2,18 persen.",
-      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. Tidak digunakan untuk bahan atau wilayah lain."
+      "quote": "Tingkat inflasi year to date sebesar 2,31 persen.",
+      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing."
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Kuningan",
+      "sourceYear": 2025,
+      "basisYear": 2026,
+      "method": "regional-cpi-wage-proxy",
+      "series": "IHK umum Jawa Barat (2022=100), inflasi tahun kalender",
+      "percent": 2.31,
+      "basePeriod": "Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)",
+      "targetPeriod": "Oktober 2026",
+      "url": "https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html",
+      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Jawa Barat, Oktober 2026; 2 November 2026",
+      "pages": [
+        2
+      ],
+      "quote": "Tingkat inflasi year to date sebesar 2,31 persen.",
+      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing."
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Majalengka",
+      "sourceYear": 2025,
+      "basisYear": 2026,
+      "method": "regional-cpi-wage-proxy",
+      "series": "IHK umum Jawa Barat (2022=100), inflasi tahun kalender",
+      "percent": 2.31,
+      "basePeriod": "Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)",
+      "targetPeriod": "Oktober 2026",
+      "url": "https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html",
+      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Jawa Barat, Oktober 2026; 2 November 2026",
+      "pages": [
+        2
+      ],
+      "quote": "Tingkat inflasi year to date sebesar 2,31 persen.",
+      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing."
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Purwakarta",
+      "sourceYear": 2025,
+      "basisYear": 2026,
+      "method": "regional-cpi-wage-proxy",
+      "series": "IHK umum Jawa Barat (2022=100), inflasi tahun kalender",
+      "percent": 2.31,
+      "basePeriod": "Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)",
+      "targetPeriod": "Oktober 2026",
+      "url": "https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html",
+      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Jawa Barat, Oktober 2026; 2 November 2026",
+      "pages": [
+        2
+      ],
+      "quote": "Tingkat inflasi year to date sebesar 2,31 persen.",
+      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing."
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Subang",
+      "sourceYear": 2025,
+      "basisYear": 2026,
+      "method": "regional-cpi-wage-proxy",
+      "series": "IHK umum Jawa Barat (2022=100), inflasi tahun kalender",
+      "percent": 2.31,
+      "basePeriod": "Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)",
+      "targetPeriod": "Oktober 2026",
+      "url": "https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html",
+      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Jawa Barat, Oktober 2026; 2 November 2026",
+      "pages": [
+        2
+      ],
+      "quote": "Tingkat inflasi year to date sebesar 2,31 persen.",
+      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing."
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kabupaten Sumedang",
+      "sourceYear": 2025,
+      "basisYear": 2026,
+      "method": "regional-cpi-wage-proxy",
+      "series": "IHK umum Jawa Barat (2022=100), inflasi tahun kalender",
+      "percent": 2.31,
+      "basePeriod": "Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)",
+      "targetPeriod": "Oktober 2026",
+      "url": "https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html",
+      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Jawa Barat, Oktober 2026; 2 November 2026",
+      "pages": [
+        2
+      ],
+      "quote": "Tingkat inflasi year to date sebesar 2,31 persen.",
+      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing."
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kota Bogor",
+      "sourceYear": 2025,
+      "basisYear": 2026,
+      "method": "regional-cpi-wage-proxy",
+      "series": "IHK umum Jawa Barat (2022=100), inflasi tahun kalender",
+      "percent": 2.31,
+      "basePeriod": "Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)",
+      "targetPeriod": "Oktober 2026",
+      "url": "https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html",
+      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Jawa Barat, Oktober 2026; 2 November 2026",
+      "pages": [
+        2
+      ],
+      "quote": "Tingkat inflasi year to date sebesar 2,31 persen.",
+      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing."
+    },
+    {
+      "region": "Jawa Barat",
+      "subRegion": "Kota Cirebon",
+      "sourceYear": 2025,
+      "basisYear": 2026,
+      "method": "regional-cpi-wage-proxy",
+      "series": "IHK umum Jawa Barat (2022=100), inflasi tahun kalender",
+      "percent": 2.31,
+      "basePeriod": "Desember 2025 (konvensi tarif tahunan 2025 berlaku sampai akhir tahun)",
+      "targetPeriod": "Oktober 2026",
+      "url": "https://jabar.bps.go.id/id/pressrelease/2026/11/02/170359/oktober-2026-jawa-barat-mengalami-inflasi-tahunan-year-on-year-sebesar-2-90-persen-dengan-indeks-harga-konsumen-ihk-sebesar-112-69.html",
+      "sourceTitle": "BRS Perkembangan Indeks Harga Konsumen Jawa Barat, Oktober 2026; 2 November 2026",
+      "pages": [
+        2
+      ],
+      "quote": "Tingkat inflasi year to date sebesar 2,31 persen.",
+      "limitation": "Proksi biaya hidup untuk estimasi anggaran upah, bukan indeks upah konstruksi atau tarif resmi 2026. Tarif tahunan sumber 2025 diperlakukan berlaku sampai akhir 2025. IHK provinsi dipakai sebagai proksi untuk kabupaten; harga dasar tetap tarif kabupaten masing-masing."
     },
     {
       "region": "Jakarta",

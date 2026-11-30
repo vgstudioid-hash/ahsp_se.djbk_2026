@@ -6,7 +6,7 @@ import openpyxl
 parser=argparse.ArgumentParser();parser.add_argument('source_directory');parser.add_argument('--year',type=int);args=parser.parse_args()
 if args.year is not None and not 2000<=args.year<=2200:raise ValueError('Tahun harga tidak valid')
 root=pathlib.Path(args.source_directory);repo=pathlib.Path(__file__).resolve().parents[1];fid='146vrCHoOF_3axqj17Ea8oW8eZyfqd552';w=openpyxl.load_workbook(root/(fid+'.xlsx'),read_only=True,data_only=True)
-regions={'Kota Bekasi':'Kota Bekasi','Kota Bandung':'Kota Bandung','Kabupaten Bekasi':'Kab. Bekasi','Kabupaten Karawang':'Karawang','Kabupaten Purwakarta':'Purwakarta','Kabupaten Bogor':'Kab. Bogor','Kabupaten Indramayu':'Indramayu','Kabupaten Subang':'Subang'}
+regions={name:name for name in ['Kabupaten Bandung','Kabupaten Bandung Barat','Kabupaten Bekasi','Kabupaten Bogor','Kabupaten Cirebon','Kabupaten Indramayu','Kabupaten Karawang','Kabupaten Kuningan','Kabupaten Majalengka','Kabupaten Purwakarta','Kabupaten Subang','Kabupaten Sumedang','Kota Bekasi','Kota Bogor','Kota Cirebon']}
 rows=[]
 for sheet in w:
  for i,r in enumerate(sheet.values,1):

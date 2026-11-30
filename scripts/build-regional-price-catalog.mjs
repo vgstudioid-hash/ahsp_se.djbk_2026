@@ -2,7 +2,7 @@ import {compactPriceCatalog} from '../price-catalog.js';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {cleanResourceName,normalizedResourceUnit,resourceIdentity} from '../resource-cleanup.js';
-import {priceRegions,moneyRound,toCsv} from '../rab-core.js';
+import {priceRegions,canonicalPriceSubRegion,moneyRound,toCsv} from '../rab-core.js';
 const root=new URL('../',import.meta.url),load=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
 const sourceDir=process.argv[2]||'/workspace/price-sources';
 const previous=await load('public/data/regional-price-catalog.json');
@@ -16,6 +16,10 @@ const checkedJournals=[];
 for(const [year,suffix]of [[2025,''],[2023,'-2023']]){
  const journal=JSON.parse(await readFile(sourceDir+'/journal-image-checked'+suffix+'.json','utf8'));
  for(const row of journal.rows){if(!row.reviewed)continue;const reviewed={...row,bpsCommodity:row.group==='Bahan'?commodityFor(row.name):undefined,sourcePriority:year===2025?20:40};sourceRows.push(reviewed);checkedJournals.push(reviewed);}
+}
+for(const row of sourceRows){
+ if(row.subRegion)row.subRegion=canonicalPriceSubRegion(row.region,row.subRegion);
+ if(/\b(?:Perbup|Kepwal|Kepgub|Pergub)\b/i.test(row.sourceTitle||''))row.authority??='regional-regulation';
 }
 await writeFile(new URL('public/data/journal-reviewed-prices.json',root),JSON.stringify({schemaVersion:1,rows:checkedJournals},null,2));
 import {commodityFor} from './bps-commodity-match.mjs';
@@ -93,7 +97,7 @@ if(referencePolicy.enabled){
  }
 }
 const summary={resources:inventory.resources.length,structuredPriceRows:sourceRows.length,verifiedPrices:records.length,resourcesWithPrice:new Set(records.map(r=>r.identity)).size,regionalReferences:records.filter(r=>r.regionalReference).length,conflictingCandidates:conflicts.length,olderOrTaxUnresolved:review.length,byRegion:Object.fromEntries(Object.entries(priceRegions).flatMap(([region,subs])=>subs.map(sub=>[region+'/'+sub,records.filter(r=>r.region===region&&r.subRegion===sub).length])))};
-const publication={schemaVersion:1,preparedOn:'2026-11-21',summary,records};
+const publication={schemaVersion:1,preparedOn:'2026-11-30',summary,records};
 await writeFile(new URL('public/data/regional-price-catalog.json',root),JSON.stringify(publication,null,2));
 await writeFile(new URL('public/data/regional-price-runtime.json',root),JSON.stringify(compactPriceCatalog(publication)));
 await writeFile(sourceDir+'/price-match-review.json',JSON.stringify([...review,...conflicts],null,2));
