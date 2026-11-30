@@ -223,7 +223,7 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  for(const name of ['upload','download']){const transfer=await icon(name);assert.match(transfer,/fill="#fff"/);assert.match(transfer,/A5\.6 5\.6/);}
 });
 
-test('all sidebar artwork uses five-sixths scale while preserving distinct existing and TKDN symbols',async()=>{
+test('sidebar artwork uses five-sixths scale and the requested distinct reference concepts',async()=>{
  const css=await readFile(new URL('../theme.css',import.meta.url),'utf8'),icons=await readFile(new URL('../menu-icons.js',import.meta.url),'utf8');
  assert.match(css,/#navigation \.sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);assert.match(css,/#navigation \.tkdn-sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);
  assert.match(icons,/const tkdnPageIcon = body => pageIcon\(body\)\.replace\('class="sidebar-menu-icon"','class="sidebar-menu-icon tkdn-sidebar-menu-icon"'\)/);
@@ -231,5 +231,9 @@ test('all sidebar artwork uses five-sixths scale while preserving distinct exist
  for(const name of ['tkdnAnalysisIcon','tkdnDetailIcon','tkdnRecapIcon'])assert.equal((icons.match(new RegExp(`const ${name} =`,'g'))||[]).length,1);
  assert.match(icons,/#ed464d/);assert.match(icons,/#1394d1/);assert.match(icons,/#ffbc12/);
  for(const old of ['#d2a05f','#6d9fc5','#d96f7a','#c9787d','#8ea675','#d9b469'])assert.doesNotMatch(icons,new RegExp(old,'i'));
- for(const varied of ['#2f80ed','#f04f5a','#ffb627','#5b8def','#f45b69','#d946ef','#ff9f43','#ffc145'])assert.match(icons,new RegExp(varied,'i'));
+ for(const project of ['#ff4b50','#f2385a','fill="#fff"'])assert.match(icons,new RegExp(project,'i'));
+ for(const quantity of ['#e95c61','#85b53b','#3c4857','#e5ad21'])assert.match(icons,new RegExp(quantity,'i'));
+ for(const rab of ['#65b5f6','#55aaf0','#2f80ed'])assert.match(icons,new RegExp(rab,'i'));
+ for(const ahs of ['#1d95c9','#405365','#2f80ed','#5b8def'])assert.match(icons,new RegExp(ahs,'i'));
+ for(const varied of ['#ffb627','#d946ef','#ff9f43','#ffc145'])assert.match(icons,new RegExp(varied,'i'));
 });

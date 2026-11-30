@@ -354,11 +354,11 @@ Hasil: lapisan `public/data/ahs-corrections.json` mengoreksi 537 AHS / 700 kelom
 
 Perubahan tampilan pada tugas ini dibatasi pada enam ikon sidebar Informasi Umum–HSD mengikuti referensi pengguna dengan palet hijau/biru, serta pemusatan ikon delete dan latar sorotnya (padding/gap nol, flex center). Bagian lain mengikuti acuan tampilan yang dikunci pengguna.
 
-Penyesuaian sidebar berikutnya: ikon eksisting dan tiga ikon TKDN ditampilkan 23,3333 px (5/6 dari 28 px) di dalam kotak penempatan 28 px yang tetap sejajar. Identitas ikon eksisting dipertahankan, tetapi palet muted yang berulang diganti variasi warna terang dan bayangan dua tingkat seperti artwork TKDN: rumah biru–jingga, kalkulasi empat warna, grafik merah–kuning–biru, RAB empat warna, AHS pie kontras, HSD ungu–kuning, percakapan jingga–biru, dan Pustaka kuning–biru–hijau. Analisa TKDN memakai empat bidang warna dengan pusat merah, Rincian TKDN memakai pasangan tautan biru, dan Rekapitulasi TKDN memakai empat keping puzzle. Perubahan terbatas pada ikon dan skalanya; tata letak halaman serta alur menu tetap dipertahankan.
+Penyesuaian sidebar berikutnya: ikon eksisting dan tiga ikon TKDN ditampilkan 23,3333 px (5/6 dari 28 px) di dalam kotak penempatan 28 px yang tetap sejajar. Identitas ikon eksisting dipertahankan dengan konsep referensi yang berbeda: Informasi Umum memakai rumah putih/invert pada bidang merah dua nada, Quantity memakai empat kuadran operasi matematika, grafik tetap merah–kuning–biru, RAB memakai tiga lobus biru, AHS memakai diagram bersegmen biru–charcoal, HSD ungu–kuning, percakapan jingga–biru, dan Pustaka kuning–biru–hijau. Analisa TKDN memakai empat bidang warna dengan pusat merah, Rincian TKDN memakai pasangan tautan biru, dan Rekapitulasi TKDN memakai empat keping puzzle. Perubahan terbatas pada ikon dan skalanya; tata letak halaman serta alur menu tetap dipertahankan.
 
-Ikon menu AHS berikutnya mengikuti referensi simbol nilai/harga dengan grafik garis biru; HSD mengikuti label harga diagonal dengan cincin dan simbol mata uang. Keduanya mengikuti skala 23,3333 px dan palet kontras yang sudah disetujui. Ikon menu lain dipertahankan.
+Ikon menu AHS mengikuti konsep diagram lingkaran tersegmentasi dengan empat bidang biru–charcoal; HSD mengikuti label harga diagonal dengan cincin dan simbol mata uang. Keduanya mengikuti skala 23,3333 px dan palet kontras yang sudah disetujui. Ikon menu lain dipertahankan.
 
-Ikon Quantity memakai empat bidang operasi matematika merah, hijau, biru, dan kuning, mengikuti skala 23,3333 px dan tetap sejajar dengan menu lain.
+Ikon Quantity memakai empat bidang operasi matematika koral, hijau, charcoal, dan emas, mengikuti skala 23,3333 px dan tetap sejajar dengan menu lain.
 
 ### Acuan final UX/UI — 14 November 2026
 
