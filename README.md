@@ -53,9 +53,9 @@ Katalog mencakup **5.637 entri** yang diperoleh dari tabel analisis serta daftar
 | V — Bina Marga | 1.132/1.132 | 1.100/1.100 |
 | VI — Cipta Karya | 2.816/2.816 | 2.817/2.817 |
 
-**Status data:** 18 template diperiksa, 4.840 ekstraksi tabel numerik. 333 tabel memerlukan pemeriksaan/parameter. dan 446 rujukan sumber tanpa rincian koefisien lengkap yang terhubung. Cakupan kode bukan jaminan seluruh AHSP siap hitung tanpa pemeriksaan: sumber memuat rumus produktivitas, tabel gabungan, rujukan Peraturan Menteri PUPR 8/2023, dan ketidakseragaman kode. Nilai yang tidak tersedia tidak diganti nol atau koefisien rekaan.
+**Status data:** 4.913 AHSP berstatus terverifikasi: 18 template kurasi dan 4.895 entri yang seluruh identitas komponen, satuan, serta token koefisiennya berhasil dicocokkan kembali dengan teks tata letak PDF sumber. Sebanyak 284 tabel tetap memerlukan pemeriksaan/parameter dan 440 entri masih berupa rujukan sumber tanpa rincian koefisien lengkap yang terhubung. Cakupan kode bukan jaminan setiap AHSP siap hitung: sumber memuat rumus produktivitas, tabel gabungan, rujukan Peraturan Menteri PUPR 8/2023, dan ketidakseragaman kode. Nilai yang tidak tersedia tidak diganti nol atau koefisien rekaan.
 
-Menu AHS dan pemilih AHS pada RAB mencari seluruh katalog, dengan filter bidang/status dan pemuatan bertahap 48 entri. Entri hasil ekstraksi/rujukan menampilkan koefisien serta teks sumber, lalu membuka form pemeriksaan untuk melengkapi atau mengoreksi data. Pengguna wajib menyatakan pemeriksaan seluruh komponen, satuan, asumsi dan koefisien sebelum menyimpan sebagai analisis manual pada proyek. Halaman rujukan, identitas baris RAB, uraian, volume dan Quantity dipertahankan saat menghubungkan hasil pemeriksaan. Harga contoh PDF tidak diimpor ke HSD.
+Menu AHS dan pemilih AHS pada RAB mencari seluruh katalog, dengan filter bidang/status dan pemuatan bertahap 48 entri. Entri terverifikasi dapat langsung dipilih. Entri `review`/`reference` yang ditahan menampilkan teks sumber dan membuka form pemeriksaan untuk melengkapi atau mengoreksi data; pengguna wajib menyatakan pemeriksaan seluruh komponen, satuan, asumsi dan koefisien sebelum menyimpannya sebagai analisis manual pada proyek. Halaman rujukan, identitas baris RAB, uraian, volume dan Quantity dipertahankan saat menghubungkan hasil pemeriksaan. Harga contoh PDF tidak diimpor ke HSD.
 
 Sumber data dan cara membangun ulang:
 
@@ -64,7 +64,9 @@ Sumber data dan cara membangun ulang:
 - `public/data/ahs-inventory.json`: semua baris kode daftar isi, termasuk kode berulang dan teks sumber.
 - `public/data/ahs-source.json`: bukti teks tabel/rujukan, dimuat hanya saat analisis dibuka.
 - `public/data/ahs-coverage.json`: jumlah, status, serta hash teks sumber per lampiran; dapat diunduh dari aplikasi.
+- `public/reports/verifikasi-sumber-ahsp.json`: jejak keputusan verifikasi per AHSP, termasuk metode, jumlah komponen, dan alasan entri yang tetap ditahan.
 - `python3 scripts/extract-ahs.py`: ekstraksi deterministik dari indeks teks PDF unggahan; tidak mengeksekusi rumus dari dokumen.
+- `python3 scripts/verify-ahs-source.py`: mencocokkan ulang identitas, nama, kode, satuan, serta token koefisien komponen dengan bukti teks tata letak PDF sebelum menetapkan status `verified`.
 - `npm test`: memeriksa keberadaan setiap tabel per halaman, seluruh kode inventaris, token koefisien lengkap, satuan/skema, serta kasus nama komponen multibaris.
 
 Template contoh BM memakai asumsi pelaksanaan yang dijelaskan pada sumber; harga alat dapat sudah mencakup operator, BBM dan bahan habis pakai. Analisis gabungan yang memakai harga pekerjaan lain memerlukan pemeriksaan agar biaya umum tidak dikenakan dua kali.

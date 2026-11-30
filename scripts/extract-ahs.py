@@ -172,5 +172,10 @@ def main():
  # changes only names and retains previous names for saved-project migration.
  import subprocess,sys
  subprocess.run([sys.executable,str(Path(__file__).with_name('audit-ahs-titles.py')),'--apply'],check=True)
- print(json.dumps(audit,indent=2));print('entries',len(catalog))
+ # Reconcile rows with an independent parser, then promote only entries whose
+ # complete runtime components can be traced back to retained PDF text.
+ subprocess.run([sys.executable,str(Path(__file__).with_name('audit-ahs-completeness.py'))],check=True)
+ subprocess.run([sys.executable,str(Path(__file__).with_name('verify-ahs-source.py'))],check=True)
+ final_coverage=json.loads((DATA/'ahs-coverage.json').read_text())
+ print(json.dumps(final_coverage['documents'],indent=2));print('entries',len(catalog),'statuses',final_coverage['statuses'])
 if __name__=='__main__':main()
