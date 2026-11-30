@@ -1,6 +1,6 @@
-import {pageMenuIcons} from './menu-icons.4417bf10d6d5.js';
-import { initButtonNavigation } from './button-navigation.4417bf10d6d5.js';
-import { normalize } from './search-core.4417bf10d6d5.js';
+import {pageMenuIcons} from './menu-icons.31e22c8ef766.js';
+import { initButtonNavigation } from './button-navigation.31e22c8ef766.js';
+import { normalize } from './search-core.31e22c8ef766.js';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
@@ -52,7 +52,7 @@ function route() { return (location.hash.slice(1).split('?')[0] || 'home'); }
 const names = { home: 'Ikhtisar', library: 'Pustaka Dokumen', fields: 'Bidang Pekerjaan', saved: 'Tersimpan', search: 'Pencarian' };
 function updateNav() {
   $('#navigation').innerHTML = [['project','Informasi Umum'],['quantity','Quantity Pekerjaan'],['recap','Rekapitulasi RAB'],['rab','Rencana Anggaran Biaya (RAB)'],['catalog','Analisa Harga Satuan (AHS)'],['prices','Harga Satuan Dasar (HSD)']].map(([r,label])=>`<a href="index.html#${r}"><span class="nav-symbol">${pageMenuIcons[r]}</span><span>${label}</span></a>`).join('')+`<a href="#library" class="active" aria-current="page"><span class="nav-symbol">${pageMenuIcons.pustaka}</span><span>Dasar-dasar Perhitungan (Pustaka)</span></a>`;
-  $('#breadcrumb-current').textContent = names[route()] || names.home;
+  const breadcrumb=$('#breadcrumb-current');if(breadcrumb)breadcrumb.textContent = names[route()] || names.home;
 }
 function blueprint() {
   return `<div class="blueprint" aria-hidden="true"><div class="blueprint-label"><span></span> KNOWLEDGE BUILDS BETTER</div><svg viewBox="0 0 430 270" fill="none"><defs><pattern id="bluegrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" stroke="currentColor" stroke-opacity=".12" stroke-width=".5"/></pattern></defs><rect width="430" height="270" fill="url(#bluegrid)"/><g stroke="currentColor" stroke-width="1"><path d="m34 192 172-72 185 69-172 72z" opacity=".3"/><path d="m76 183 127-54 130 48-127 55zM76 183v-14l127-53 130 48v13M203 116v13"/><path d="M108 156V90l95-40 94 35v66M108 90l95 35 94-40M203 125v66M120 152V99l70 26v58M216 181v-49l69-29v51M134 156v-51M149 162v-51M164 168v-51M179 174v-51M230 174v-49M245 168v-49M260 162v-49M274 156v-49M120 118l70 26M120 136l70 26M216 151l69-29M216 168l69-29"/><path d="m87 82 116-49 116 43-116 50zM87 82v8l116 43 116-49v-8M203 126v7M163 51v-9l40-17 41 15v9M163 42l40 15 41-17M203 57v10"/><path d="M108 204v15m189-34v15M108 214l189-24M86 95 60 85M86 170l-26-10M66 88v73M339 168l22-10M339 189l22-10M355 160v20" stroke-dasharray="3 4" opacity=".6"/><path d="m57 88 10-5m-10 80 10-5m37 59 8-7m181-16 8-7"/><circle cx="203" cy="32" r="4" fill="#e9bc76" stroke="none"/><path d="M336 62h34m-17-17v34M46 209h18m-9-9v18" opacity=".5"/></g><text x="174" y="237" fill="currentColor" font-size="8" letter-spacing="2" transform="rotate(-8 174 237)">PRESISI DALAM SETIAP DETAIL</text></svg><span class="blueprint-corner">FIG. 01 / KERANGKA REFERENSI</span></div>`;
@@ -80,7 +80,7 @@ function runSearch(q) {
   $('#search-input').value=q;
   if (q.trim().length<2) { $('#search-results').innerHTML='<div class="empty-state">Masukkan minimal dua karakter untuk mulai mencari.</div>'; return; }
   if (!worker) {
-    worker=new Worker(new URL('./search-worker.4417bf10d6d5.js', import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./search-worker.31e22c8ef766.js', import.meta.url),{type:'module'});
     worker.onmessage=({data})=>{
       if(data.id!==searchId || route()!=='search') return;
       const total=data.groups.reduce((n,g)=>n+g.total,0); const query=new URLSearchParams(location.hash.split('?')[1]).get('q')||'';
@@ -91,7 +91,7 @@ function runSearch(q) {
   }
   worker.postMessage({id:++searchId,docs,query:q});
 }
-function closeMenu(){ $('#sidebar').classList.remove('open');$('#nav-overlay').hidden=true;$('#menu-button').setAttribute('aria-expanded','false'); }
+function closeMenu(){ $('#sidebar').classList.remove('open');$('#nav-overlay').hidden=true;$('#menu-button')?.setAttribute('aria-expanded','false'); }
 function render() {
   updateNav(); closeMenu();
   const r=route();
@@ -141,10 +141,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='title-filter'){titleQuery=e.target.value;renderCards();}});
 document.addEventListener('submit',e=>{if(e.target.id==='search-form'){e.preventDefault();const q=new FormData(e.target).get('q').trim();if(q.length<2){toast('Masukkan minimal dua karakter.');return;}const hash=`#search?q=${encodeURIComponent(q)}`;if(location.hash===hash)runSearch(q);else location.hash=hash;}});
-$('#menu-button').innerHTML=icon('menu');$('#quick-search-icon').innerHTML=icon('search');$('#close-reader').innerHTML=icon('close');$('#bookmark-page').innerHTML=icon('bookmark');$('#reader-download').innerHTML=icon('download');$('#reader-external').innerHTML=icon('external');
+$('#menu-button').innerHTML=icon('menu');const quickSearchIcon=$('#quick-search-icon');if(quickSearchIcon)quickSearchIcon.innerHTML=icon('search');$('#close-reader').innerHTML=icon('close');$('#bookmark-page').innerHTML=icon('bookmark');$('#reader-download').innerHTML=icon('download');$('#reader-external').innerHTML=icon('external');
 $('#menu-button').onclick=()=>{const open=$('#sidebar').classList.toggle('open');$('#nav-overlay').hidden=!open;$('#menu-button').setAttribute('aria-expanded',open);};$('#nav-overlay').onclick=closeMenu;
-$('#quick-search').onclick=()=>{if(route()!=='search')location.hash='#search';setTimeout(()=>$('#search-input')?.focus(),0);};
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!$('#reader').open){e.preventDefault();$('#quick-search').click();}if(e.key==='Escape')closeMenu();});
+const openQuickSearch=()=>{if(route()!=='search')location.hash='#search';setTimeout(()=>$('#search-input')?.focus(),0);};const quickSearch=$('#quick-search');if(quickSearch)quickSearch.onclick=openQuickSearch;
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!$('#reader').open){e.preventDefault();openQuickSearch();}if(e.key==='Escape')closeMenu();});
 $('#close-reader').onclick=()=>$('#reader').close();$('#reader').addEventListener('close',()=>{document.body.classList.remove('reader-open');readerDoc=null;});
 $('#pdf-mode').onclick=()=>{readerMode='pdf';paintReader();};$('#text-mode').onclick=()=>{readerMode='text';paintReader();};
 $('#previous-page').onclick=()=>{if(readerDoc&&readerPage>1){readerPage--;paintReader();}};$('#next-page').onclick=()=>{if(readerDoc&&readerPage<readerDoc.pages){readerPage++;paintReader();}};
