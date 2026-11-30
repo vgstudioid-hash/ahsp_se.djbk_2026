@@ -233,7 +233,9 @@ test('sidebar artwork uses five-sixths scale and the requested distinct referenc
  for(const old of ['#d2a05f','#6d9fc5','#d96f7a','#c9787d','#8ea675','#d9b469'])assert.doesNotMatch(icons,new RegExp(old,'i'));
  for(const project of ['#ff4b50','#f2385a','fill="#fff"'])assert.match(icons,new RegExp(project,'i'));
  for(const quantity of ['#e95c61','#85b53b','#3c4857','#e5ad21'])assert.match(icons,new RegExp(quantity,'i'));
- for(const rab of ['#65b5f6','#55aaf0','#2f80ed'])assert.match(icons,new RegExp(rab,'i'));
- for(const ahs of ['#1d95c9','#405365','#2f80ed','#5b8def'])assert.match(icons,new RegExp(ahs,'i'));
+ for(const rab of ['#65b5f6','#41a5d9','#2f80ed'])assert.match(icons,new RegExp(rab,'i'));
+ assert.match(icons,/M16 \.8a8\.4 8\.4/);assert.match(icons,/M8\.7 15\.5c2\.9/);assert.match(icons,/M23\.3 15\.5c-2\.9/);
+ for(const ahs of ['#0f82bd','#536274','#2f80ed','#334155'])assert.match(icons,new RegExp(ahs,'i'));
+ assert.match(icons,/M14\.3 0A14\.3 14\.3/);assert.match(icons,/M30\.7 10\.8a1 1/);assert.match(icons,/M0 18a1 1/);
  for(const varied of ['#ffb627','#d946ef','#ff9f43','#ffc145'])assert.match(icons,new RegExp(varied,'i'));
 });
