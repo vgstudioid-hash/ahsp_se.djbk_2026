@@ -230,4 +230,6 @@ test('all sidebar artwork uses five-sixths scale while preserving distinct exist
  assert.match(icons,/tkdn: tkdnAnalysisIcon/);assert.match(icons,/'tkdn-detail': tkdnDetailIcon/);assert.match(icons,/'tkdn-recap': tkdnRecapIcon/);
  for(const name of ['tkdnAnalysisIcon','tkdnDetailIcon','tkdnRecapIcon'])assert.equal((icons.match(new RegExp(`const ${name} =`,'g'))||[]).length,1);
  assert.match(icons,/#ed464d/);assert.match(icons,/#1394d1/);assert.match(icons,/#ffbc12/);
+ for(const old of ['#d2a05f','#6d9fc5','#d96f7a','#c9787d','#8ea675','#d9b469'])assert.doesNotMatch(icons,new RegExp(old,'i'));
+ for(const varied of ['#2f80ed','#f04f5a','#ffb627','#5b8def','#f45b69','#d946ef','#ff9f43','#ffc145'])assert.match(icons,new RegExp(varied,'i'));
 });
