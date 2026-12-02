@@ -16,18 +16,24 @@ function decorateActionSymbols(){
  const downloads=new Set(['backup','csv','quantity-csv','recap-csv','smkk-csv','price-template','resource-csv']);
  const uploads=new Set(['import-project','import-rates']);
  const prints=new Set(['print','print-hsd','print-quantity','print-recap','print-smkk']);
+ const additions=new Set(['new','start-project','open-project-manager','add-heading','add-description','empirical','manual','manual-row','smkk-add','calculate-volume']);
+ const artwork={
+  add:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/>',
+  print:'<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/>'
+ };
  for(const control of document.querySelectorAll('button')){
-  const action=control.dataset.action,kind=downloads.has(action)?'download':uploads.has(action)?'upload':prints.has(action)||control.hasAttribute('data-print-ahs')?'print':null;
+  const action=control.dataset.action,kind=downloads.has(action)?'download':uploads.has(action)?'upload':prints.has(action)||control.hasAttribute('data-print-ahs')?'print':additions.has(action)?'add':null;
   const direction=kind==='download'||kind==='upload'||control.matches('[data-move],[data-component-move],[data-wbs-shift],[data-smkk-group-toggle],[data-action="toggle-smkk"],#previous-page,#next-page');
   const destructive=control.matches('.trash-button,[data-component-remove],[data-component-last],[data-close-dialog].icon-button,#close-reader');
   control.classList.toggle('symbol-direction',direction);
   control.classList.toggle('symbol-general',!direction&&!destructive);control.classList.toggle('symbol-destructive',destructive);
   if(!kind)continue;
   const walker=document.createTreeWalker(control,NodeFilter.SHOW_TEXT);let text;while(text=walker.nextNode()){const value=text.nodeValue.replace(/[←→↑↓]/g,'');if(value!==text.nodeValue)text.nodeValue=value;}
-  if(control.querySelector('svg'))continue;
-  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.classList.add('action-symbol-icon');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
-  icon.innerHTML=kind==='download'?'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>':kind==='upload'?'<path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/>':'<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/>';
-  control.prepend(icon);
+  let icon=control.querySelector('svg:not(.navigation-direction-icon)');
+  if(!icon){icon=document.createElementNS('http://www.w3.org/2000/svg','svg');control.prepend(icon);}
+  if(icon.dataset.actionSymbol!==kind){icon.classList.add('action-symbol-icon',`action-symbol-${kind}`);icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','2.4');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');icon.innerHTML=artwork[kind];icon.dataset.actionSymbol=kind;}
  }
 }
 function decorate(){

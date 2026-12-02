@@ -1,13 +1,13 @@
-import {pageMenuIcons} from './menu-icons.78b38790c543.js';
-import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.78b38790c543.js';
-import { initButtonNavigation } from './button-navigation.78b38790c543.js';
-import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.78b38790c543.js';
-import { openQuantityCalculator } from './quantity-calculator.78b38790c543.js';
-import { mountAssistant } from './ai-ui.78b38790c543.js';
-import { quantityShapes, quantitySummary, quantityRowValue, quantityUnit, newQuantityRow, validateQuantityRows } from './quantity-core.78b38790c543.js';
-import { quantityWork, quantityOverview, quantitySheet, quantityReport, quantityExpression } from './quantity-ui.78b38790c543.js';
-import { formHeader, ahsForm, tkdnForm, tkdnConclusion, tkdnDetailForm, tkdnRecapForm, hsdForm } from './workbook-forms.78b38790c543.js';
-import { calculateProject, calculateItem, calculateTkdnReport, configureResourceCatalog, applyCatalogCorrections, applyCatalogTitles, prepareItemResources, resourceMetadata, setResourcePrice, setResourceMetadata, priceRegions, selectPriceRegion, snapshotPriceProfile, resources, rateKey, nonnegative, nextEmpiricalCode, toCsv, importRates, validateProject, groups, wbsNumbers, wbsTitle, wbsStructure, summarizeScopes, summarizeScopePackages, smkkScope, smkkRowResult, moneyRound, projectInformationErrors, ahsTitle, ahsCode } from './rab-core.78b38790c543.js';
+import {pageMenuIcons} from './menu-icons.a91af21f6c7f.js';
+import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.a91af21f6c7f.js';
+import { initButtonNavigation } from './button-navigation.a91af21f6c7f.js';
+import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.a91af21f6c7f.js';
+import { openQuantityCalculator } from './quantity-calculator.a91af21f6c7f.js';
+import { mountAssistant } from './ai-ui.a91af21f6c7f.js';
+import { quantityShapes, quantitySummary, quantityRowValue, quantityUnit, newQuantityRow, validateQuantityRows } from './quantity-core.a91af21f6c7f.js';
+import { quantityWork, quantityOverview, quantitySheet, quantityReport, quantityExpression } from './quantity-ui.a91af21f6c7f.js';
+import { formHeader, ahsForm, tkdnForm, tkdnConclusion, tkdnDetailForm, tkdnRecapForm, hsdForm } from './workbook-forms.a91af21f6c7f.js';
+import { calculateProject, calculateItem, calculateTkdnReport, configureResourceCatalog, applyCatalogCorrections, applyCatalogTitles, prepareItemResources, resourceMetadata, setResourcePrice, setResourceMetadata, priceRegions, selectPriceRegion, snapshotPriceProfile, resources, rateKey, nonnegative, nextEmpiricalCode, toCsv, importRates, validateProject, groups, wbsNumbers, wbsTitle, wbsStructure, summarizeScopes, summarizeScopePackages, smkkScope, smkkRowResult, moneyRound, projectInformationErrors, ahsTitle, ahsCode } from './rab-core.a91af21f6c7f.js';
 
 const smkkGroupNames={'1':'Penyiapan Dokumen Penerapan SMKK','2':'Sosialisasi, Promosi dan Pelatihan','3':'Alat Pelindung Kerja dan Alat Pelindung Diri','4':'Asuransi','5':'Personel Keselamatan Konstruksi','6':'Fasilitas Sarana, Prasarana dan Alat Kesehatan','7':'Rambu dan Perlengkapan Lalu Lintas','8':'Konsultasi dengan Ahli terkait Keselamatan Konstruksi','9':'Kegiatan dan Peralatan terkait Pengendalian Risiko Keselamatan Konstruksi'};
 const $ = s => document.querySelector(s);
@@ -481,9 +481,10 @@ function updateOtherFrozenHeaders(){
   let overlay=frozenTableHeaders.get(table);
   if(h.top>=top||rect.bottom<=top+h.height){if(overlay)overlay.hidden=true;continue;}
   if(!overlay){overlay=document.createElement('div');overlay.className='other-frozen-header';overlay.setAttribute('aria-hidden','true');document.body.append(overlay);frozenTableHeaders.set(table,overlay);}
-  overlay.hidden=false;Object.assign(overlay.style,{left:box.left+'px',top:top+'px',width:wrap.clientWidth+'px',height:h.height+'px'});
-  const copy=head.cloneNode(true),clone=document.createElement('table');clone.className=table.className;Object.assign(clone.style,{width:rect.width+'px',minWidth:rect.width+'px',tableLayout:'fixed',transform:`translateX(${-wrap.scrollLeft}px)`});
-  [...copy.querySelectorAll('th')].forEach((th,i)=>{th.style.width=head.rows[0].cells[i].getBoundingClientRect().width+'px';if(i<pinned){Object.assign(th.style,{position:'relative',left:'0px',transform:`translateX(${wrap.scrollLeft}px)`,zIndex:'2'});}});clone.append(copy);
+  const workspace=document.querySelector('.workspace')?.getBoundingClientRect(),left=Math.max(box.left,workspace?.left||0,0),right=Math.min(box.right,workspace?.right||innerWidth,innerWidth),clipped=Math.max(0,left-box.left);
+  overlay.hidden=false;Object.assign(overlay.style,{left:left+'px',top:top+'px',width:Math.max(0,right-left)+'px',height:h.height+'px'});
+  const copy=head.cloneNode(true),clone=document.createElement('table');clone.className=table.className;Object.assign(clone.style,{width:rect.width+'px',minWidth:rect.width+'px',tableLayout:'fixed',transform:`translateX(${-(wrap.scrollLeft+clipped)}px)`});
+  [...copy.querySelectorAll('th')].forEach((th,i)=>{th.style.width=head.rows[0].cells[i].getBoundingClientRect().width+'px';if(i<pinned){Object.assign(th.style,{position:'relative',left:'0px',transform:`translateX(${wrap.scrollLeft+clipped}px)`,zIndex:'2'});}});clone.append(copy);
   if(table.matches('.resource-sheet')){const category=[...table.querySelectorAll('.resource-category')].filter(row=>row.getBoundingClientRect().top<=top+h.height).at(-1);if(category){const body=document.createElement('tbody');body.append(category.cloneNode(true));clone.append(body);overlay.style.height=(h.height+category.getBoundingClientRect().height)+'px';}}
   overlay.replaceChildren(clone);
  }
