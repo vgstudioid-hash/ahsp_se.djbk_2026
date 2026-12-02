@@ -481,9 +481,10 @@ function updateOtherFrozenHeaders(){
   let overlay=frozenTableHeaders.get(table);
   if(h.top>=top||rect.bottom<=top+h.height){if(overlay)overlay.hidden=true;continue;}
   if(!overlay){overlay=document.createElement('div');overlay.className='other-frozen-header';overlay.setAttribute('aria-hidden','true');document.body.append(overlay);frozenTableHeaders.set(table,overlay);}
-  overlay.hidden=false;Object.assign(overlay.style,{left:box.left+'px',top:top+'px',width:wrap.clientWidth+'px',height:h.height+'px'});
-  const copy=head.cloneNode(true),clone=document.createElement('table');clone.className=table.className;Object.assign(clone.style,{width:rect.width+'px',minWidth:rect.width+'px',tableLayout:'fixed',transform:`translateX(${-wrap.scrollLeft}px)`});
-  [...copy.querySelectorAll('th')].forEach((th,i)=>{th.style.width=head.rows[0].cells[i].getBoundingClientRect().width+'px';if(i<pinned){Object.assign(th.style,{position:'relative',left:'0px',transform:`translateX(${wrap.scrollLeft}px)`,zIndex:'2'});}});clone.append(copy);
+  const workspace=document.querySelector('.workspace')?.getBoundingClientRect(),left=Math.max(box.left,workspace?.left||0,0),right=Math.min(box.right,workspace?.right||innerWidth,innerWidth),clipped=Math.max(0,left-box.left);
+  overlay.hidden=false;Object.assign(overlay.style,{left:left+'px',top:top+'px',width:Math.max(0,right-left)+'px',height:h.height+'px'});
+  const copy=head.cloneNode(true),clone=document.createElement('table');clone.className=table.className;Object.assign(clone.style,{width:rect.width+'px',minWidth:rect.width+'px',tableLayout:'fixed',transform:`translateX(${-(wrap.scrollLeft+clipped)}px)`});
+  [...copy.querySelectorAll('th')].forEach((th,i)=>{th.style.width=head.rows[0].cells[i].getBoundingClientRect().width+'px';if(i<pinned){Object.assign(th.style,{position:'relative',left:'0px',transform:`translateX(${wrap.scrollLeft+clipped}px)`,zIndex:'2'});}});clone.append(copy);
   if(table.matches('.resource-sheet')){const category=[...table.querySelectorAll('.resource-category')].filter(row=>row.getBoundingClientRect().top<=top+h.height).at(-1);if(category){const body=document.createElement('tbody');body.append(category.cloneNode(true));clone.append(body);overlay.style.height=(h.height+category.getBoundingClientRect().height)+'px';}}
   overlay.replaceChildren(clone);
  }
