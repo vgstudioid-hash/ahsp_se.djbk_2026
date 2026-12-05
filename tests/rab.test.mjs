@@ -220,7 +220,7 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  assert.match(await icon('up'),/#35858E/);assert.match(await icon('down'),/#35858E/);
  assert.match(await icon('undo'),/#aa5e7a/);assert.match(await icon('redo'),/#aa5e7a/);
  const edit=await icon('edit');assert.match(edit,/#3572EF/);assert.equal((edit.match(/<path/g)||[]).length,1);assert.match(edit,/fill="#fff"/);
- for(const name of ['upload','download']){const transfer=await icon(name);assert.match(transfer,/fill="#fff"/);assert.match(transfer,/A5\.6 5\.6/);}
+ for(const name of ['upload','download']){const transfer=await icon(name);assert.match(transfer,/fill="#fff"/);assert.match(transfer,/A6 6/);assert.match(transfer,/<rect x="1" y="1" width="22" height="22" rx="4"/);}
 });
 
 test('global header is removed, edition moves to every footer, toolbars match and money uses Indonesian separators',async()=>{
@@ -231,6 +231,8 @@ test('global header is removed, edition moves to every footer, toolbars match an
  assert.match(css,/min-height:44px;height:44px;padding:9px 13px;font-family:inherit;font-size:12px/);assert.match(css,/background:#e3efe4!important;border-color:#7fa58a!important/);assert.match(css,/width:24px!important;height:24px!important/);
  assert.match(css,/--ui-action-height:44px;--ui-action-radius:9px;--ui-action-border:1px;--ui-action-icon:24px;--ui-action-stroke:2\.4px/);assert.match(css,/#main \.rab-heading>\.action-row\{[^}]*justify-content:flex-end/);assert.match(css,/\.workspace\{box-sizing:border-box;min-width:0;max-width:calc\(100vw - var\(--sidebar\)\);overflow-x:clip\}/);assert.match(css,/project-entry-choice\[data-action="start-project"\].*icons\/add\.svg/);assert.match(css,/project-entry-choice\[data-action="import-project"\].*icons\/upload\.svg/);
  for(const kind of ['add','download','upload','print'])assert.match(navigation,new RegExp(`${kind}:'`));assert.match(navigation,/icon\.classList\.add\('action-symbol-icon',`action-symbol-\$\{kind\}`\)/);
+ assert.match(navigation,/action-symbol-surface/);assert.match(navigation,/navigation-direction-surface/);assert.match(css,/--ui-control-font-size:13px;--ui-icon-button-size:28px/);assert.match(css,/icon-only-control[^}]*border:0!important/);
+ assert.doesNotMatch(app,/references\.html#library" target="_blank"/);assert.match(references,/href="index\.html#rab" class="brand"/);assert.match(references,/>RAB<span class="brand-bold">Studio/);
  assert.match(server,/relative\.startsWith\('icons\/'\)/);
  assert.match(app,/const fmt = n => new Intl\.NumberFormat\('id-ID'/);assert.match(app,/const rp = n => 'Rp ' \+ fmt\(n\)/);
 });

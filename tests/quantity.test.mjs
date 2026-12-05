@@ -40,9 +40,10 @@ test('Quantity segment groups and raster illustrations survive validation and re
  assert.throws(()=>validateQuantityRows([{...row,image:'data:image/png;base64,'+'A'.repeat(400001)}]));
 });
 test('Quantity illustrations label every requested dimension with the selected unit',()=>{
- const expected={rhombus:['d₁','d₂'],kite:['d₁','d₂'],square:['s'],box:['p','l','t'],cube:['s'],cylinder:['r','t'],triangularPrism:['alas','t','p'],trapezoidalPrism:['a','b','t','p'],cone:['r','t']};
+ const expected={length:['L'],square:['s'],rectangle:['p','l'],triangle:['alas','t'],trapezoid:['a','b','t'],parallelogram:['alas','t'],rhombus:['d₁','d₂'],kite:['d₁','d₂'],circle:['r'],ellipse:['a','b'],box:['p','l','t'],cube:['s'],cylinder:['r','t'],triangularPrism:['alas','t','p'],trapezoidalPrism:['a','b','t','p'],cone:['r','t'],sphere:['r']};
  for(const [shape,labels]of Object.entries(expected)){
   const svg=shapeIllustration(shape,'cm');assert.match(svg,/satuan dimensi cm/);for(const label of labels)assert(svg.includes(`${label} (cm)`),`${shape}: ${label}`);
  }
+ const count=shapeIllustration('count','cm','buah');assert.match(count,/satuan pekerjaan buah/);assert.match(count,/n \(buah\)/);
  assert(shapeIllustration('rectangle','unsafe').includes('p (m)'));
 });
