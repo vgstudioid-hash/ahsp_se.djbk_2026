@@ -1,10 +1,11 @@
 const dimensionUnit=value=>['m','cm','mm'].includes(value)?value:'m';
+const countUnit=value=>String(value||'satuan').replace(/[<>&"']/g,'').trim().slice(0,24)||'satuan';
 const label=(x,y,text,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${text}</text>`;
 
-export function shapeIllustration(key,unit='m'){
- const u=dimensionUnit(unit),d=name=>`${name} (${u})`;
+export function shapeIllustration(key,unit='m',workUnit='satuan'){
+ const u=dimensionUnit(unit),d=name=>`${name} (${u})`,n=`n (${countUnit(workUnit)})`;
  const drawings={
-  count:'<circle cx="70" cy="65" r="15"/><circle cx="130" cy="65" r="15"/><circle cx="190" cy="65" r="15"/>',
+  count:`<circle cx="70" cy="65" r="15"/><circle cx="130" cy="65" r="15"/><circle cx="190" cy="65" r="15"/>${label(130,108,n)}`,
   length:`<path d="M35 85h210m-210-10v20m210-20v20"/>${label(140,68,d('L'))}`,
   square:`<path d="M75 25h110v110H75z"/>${label(130,153,d('s'))}`,
   rectangle:`<path d="M40 35h200v90H40z"/>${label(140,148,d('p'))}${label(244,84,d('l'),'start')}`,
@@ -23,5 +24,6 @@ export function shapeIllustration(key,unit='m'){
   triangularPrism:`<path d="m40 130 50-100 50 100zm50-100 95-15 55 100-100 15M40 130l95-15M185 15l-50 100h105M90 30v100"/>${label(90,151,d('alas'))}${label(96,83,d('t'))}${label(189,143,d('p'))}`,
   trapezoidalPrism:`<path d="m35 130 35-75h90l35 75zm35-75 65-40h90l35 75-65 40M160 55l65-40M195 130l65-40M115 55v75"/>${label(115,48,d('a'))}${label(115,151,d('b'))}${label(122,94,d('t'),'start')}${label(226,118,d('p'))}`
  };
- return `<svg viewBox="0 0 280 175" role="img" aria-label="Ilustrasi bentuk ${key}; satuan dimensi ${u}" fill="none" stroke="#527b66" stroke-width="2"><g>${drawings[key]||drawings.rectangle}</g><style>text{fill:#174b41;stroke:none;font:11px Inter,"Segoe UI",Arial,sans-serif;font-weight:600}</style></svg>`;
+ const aria=key==='count'?`Ilustrasi jumlah; satuan pekerjaan ${countUnit(workUnit)}`:`Ilustrasi bentuk ${key}; satuan dimensi ${u}`;
+ return `<svg viewBox="0 0 280 175" role="img" aria-label="${aria}" fill="none" stroke="#527b66" stroke-width="2"><g>${drawings[key]||drawings.rectangle}</g><style>text{fill:#174b41;stroke:none;font:11px Inter,"Segoe UI",Arial,sans-serif;font-weight:600}</style></svg>`;
 }

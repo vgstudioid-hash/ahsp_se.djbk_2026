@@ -18,10 +18,10 @@ function decorateActionSymbols(){
  const prints=new Set(['print','print-hsd','print-quantity','print-recap','print-smkk']);
  const additions=new Set(['new','start-project','open-project-manager','add-heading','add-description','empirical','manual','manual-row','smkk-add','calculate-volume']);
  const artwork={
-  add:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',
-  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
-  upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/>',
-  print:'<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/>'
+  add:'<rect class="action-symbol-surface action-symbol-surface-add" x="1" y="1" width="22" height="22" rx="4"/><path class="action-symbol-glyph" d="M12 7.5v9M7.5 12h9"/>',
+  download:'<rect class="action-symbol-surface action-symbol-surface-transfer" x="1" y="1" width="22" height="22" rx="4"/><path class="action-symbol-cloud" d="M6.5 18a4.2 4.2 0 0 1-.7-8.3A6 6 0 0 1 17.3 9a4.5 4.5 0 0 1-.4 9Z"/><path class="action-symbol-transfer-arrow" d="M12 9v7m-2.5-2.5L12 16l2.5-2.5"/>',
+  upload:'<rect class="action-symbol-surface action-symbol-surface-transfer" x="1" y="1" width="22" height="22" rx="4"/><path class="action-symbol-cloud" d="M6.5 18a4.2 4.2 0 0 1-.7-8.3A6 6 0 0 1 17.3 9a4.5 4.5 0 0 1-.4 9Z"/><path class="action-symbol-transfer-arrow" d="M12 16V9m-2.5 2.5L12 9l2.5 2.5"/>',
+  print:'<rect class="action-symbol-surface action-symbol-surface-print" x="1" y="1" width="22" height="22" rx="4"/><path class="action-symbol-glyph" d="M7 9V5h10v4M7 17H5V9h14v8h-2M7 14h10v5H7z"/>'
  };
  for(const control of document.querySelectorAll('button')){
   const action=control.dataset.action,kind=downloads.has(action)?'download':uploads.has(action)?'upload':prints.has(action)||control.hasAttribute('data-print-ahs')?'print':additions.has(action)?'add':null;
@@ -54,7 +54,7 @@ function decorate(){
    }
   }
   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.classList.add('navigation-direction-icon');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.dataset.direction=direction;
-  icon.innerHTML=direction==='back'?'<path d="m11 6-6 6 6 6" stroke="#65b5f0"/><path d="m19 6-6 6 6 6" stroke="#238de1"/>':'<path d="m5 6 6 6-6 6" stroke="#65b5f0"/><path d="m13 6 6 6-6 6" stroke="#238de1"/>';
+  icon.innerHTML='<rect class="navigation-direction-surface" x="1" y="1" width="22" height="22" rx="4"/>'+(direction==='back'?'<path class="navigation-direction-glyph" d="m10 8-4 4 4 4m5-8-4 4 4 4"/>':'<path class="navigation-direction-glyph" d="m9 8 4 4-4 4m5-8 4 4-4 4"/>');
   control.classList.add('navigation-button');if(direction==='back')control.prepend(icon);else control.append(icon);
  }
  decorateActionSymbols();
