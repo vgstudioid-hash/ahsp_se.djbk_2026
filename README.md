@@ -358,9 +358,9 @@ Penyesuaian sidebar berikutnya: ikon eksisting dan tiga ikon TKDN ditampilkan 23
 
 Ikon menu AHS mengikuti konsep diagram lingkaran tiga sektor dengan celah tegas; HSD mengikuti label harga diagonal dengan cincin dan simbol mata uang. Keduanya mengikuti skala 23,3333 px dan palet kontras yang sudah disetujui. Ikon menu lain dipertahankan.
 
-Kontrol aksi memakai geometri bersama: tinggi 44 px untuk action row, radius 9 px, garis 1 px, ikon arah/aksi 24 px dengan stroke 2,4 px, serta hover hijau yang sama. Posisi judul dan action row diseragamkan pada seluruh halaman; ikon fungsi tambah, impor, ekspor, cetak, dan navigasi memakai satu artwork per fungsi. Area kerja dibatasi pada sisi kanan sidebar dan tabel tetap bergeser di dalam pembungkusnya agar latar halaman tidak menabrak sidebar.
+Kontrol aksi memakai geometri bersama: tinggi 44 px untuk action row, radius 9 px, garis 1 px, ikon arah/aksi 20 px dengan stroke 2,4 px, serta hover hijau yang sama. Posisi judul dan action row diseragamkan pada seluruh halaman; ikon fungsi tambah, impor, ekspor, cetak, dan navigasi memakai satu artwork per fungsi. Area kerja dibatasi pada sisi kanan sidebar dan tabel tetap bergeser di dalam pembungkusnya agar latar halaman tidak menabrak sidebar.
 
-Ikon aksi kini memakai artwork penuh 24 px tanpa border pembungkus sekunder; tombol ikon-saja mempunyai area interaksi 28 px dan semua teks kontrol memakai 13 px pada desktop. Pustaka dibuka pada tab yang sama dengan identitas RAB Studio. Ilustrasi Quantity menampilkan keterangan satuan pada setiap dimensi, termasuk satuan pekerjaan untuk bentuk jumlah.
+Ikon aksi kini memakai artwork penuh 20 px tanpa border pembungkus sekunder; tombol ikon-saja mempunyai area interaksi 28 px dan semua teks kontrol memakai 13 px pada desktop. Khusus kartu Informasi Umum Pekerjaan, ikon Project Baru dan Impor Project memakai skala 44 px agar seimbang dengan bidang kartunya. Pustaka dibuka pada tab yang sama dengan identitas RAB Studio. Ilustrasi Quantity menampilkan keterangan satuan pada setiap dimensi, termasuk satuan pekerjaan untuk bentuk jumlah.
 
 Ikon Quantity memakai empat bidang operasi matematika koral, hijau, charcoal, dan emas, mengikuti skala 23,3333 px dan tetap sejajar dengan menu lain.
 
