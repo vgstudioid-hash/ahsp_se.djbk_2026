@@ -17,12 +17,6 @@ function decorateActionSymbols(){
  const uploads=new Set(['import-project','import-rates']);
  const prints=new Set(['print','print-hsd','print-quantity','print-recap','print-smkk']);
  const additions=new Set(['new','start-project','open-project-manager','add-heading','add-description','empirical','manual','manual-row','smkk-add','calculate-volume']);
- const artwork={
-  add:'<rect class="action-symbol-surface action-symbol-surface-add" x="1" y="1" width="22" height="22" rx="4"/><path class="action-symbol-glyph" d="M12 7.5v9M7.5 12h9"/>',
-  download:'<rect class="action-symbol-surface action-symbol-surface-transfer" x="1" y="1" width="22" height="22" rx="4"/><path class="action-symbol-cloud" d="M6.5 18a4.2 4.2 0 0 1-.7-8.3A6 6 0 0 1 17.3 9a4.5 4.5 0 0 1-.4 9Z"/><path class="action-symbol-transfer-arrow" d="M12 9v7m-2.5-2.5L12 16l2.5-2.5"/>',
-  upload:'<rect class="action-symbol-surface action-symbol-surface-transfer" x="1" y="1" width="22" height="22" rx="4"/><path class="action-symbol-cloud" d="M6.5 18a4.2 4.2 0 0 1-.7-8.3A6 6 0 0 1 17.3 9a4.5 4.5 0 0 1-.4 9Z"/><path class="action-symbol-transfer-arrow" d="M12 16V9m-2.5 2.5L12 9l2.5 2.5"/>',
-  print:'<rect class="action-symbol-surface action-symbol-surface-print" x="1" y="1" width="22" height="22" rx="4"/><path class="action-symbol-glyph" d="M7 9V5h10v4M7 17H5V9h14v8h-2M7 14h10v5H7z"/>'
- };
  for(const control of document.querySelectorAll('button')){
   const action=control.dataset.action,kind=downloads.has(action)?'download':uploads.has(action)?'upload':prints.has(action)||control.hasAttribute('data-print-ahs')?'print':additions.has(action)?'add':null;
   const direction=kind==='download'||kind==='upload'||control.matches('[data-move],[data-component-move],[data-wbs-shift],[data-smkk-group-toggle],[data-action="toggle-smkk"],#previous-page,#next-page');
@@ -33,7 +27,7 @@ function decorateActionSymbols(){
   const walker=document.createTreeWalker(control,NodeFilter.SHOW_TEXT);let text;while(text=walker.nextNode()){const value=text.nodeValue.replace(/[←→↑↓]/g,'');if(value!==text.nodeValue)text.nodeValue=value;}
   let icon=control.querySelector('svg:not(.navigation-direction-icon)');
   if(!icon){icon=document.createElementNS('http://www.w3.org/2000/svg','svg');control.prepend(icon);}
-  if(icon.dataset.actionSymbol!==kind){icon.classList.add('action-symbol-icon',`action-symbol-${kind}`);icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','2.4');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');icon.innerHTML=artwork[kind];icon.dataset.actionSymbol=kind;}
+  if(icon.dataset.actionSymbol!==kind){icon.classList.add('action-symbol-icon',`action-symbol-${kind}`);icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.replaceChildren();icon.dataset.actionSymbol=kind;}
  }
 }
 function decorate(){
@@ -54,7 +48,7 @@ function decorate(){
    }
   }
   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.classList.add('navigation-direction-icon');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.dataset.direction=direction;
-  icon.innerHTML='<rect class="navigation-direction-surface" x="1" y="1" width="22" height="22" rx="4"/>'+(direction==='back'?'<path class="navigation-direction-glyph" d="m10 8-4 4 4 4m5-8-4 4 4 4"/>':'<path class="navigation-direction-glyph" d="m9 8 4 4-4 4m5-8 4 4-4 4"/>');
+  icon.replaceChildren();
   control.classList.add('navigation-button');if(direction==='back')control.prepend(icon);else control.append(icon);
  }
  decorateActionSymbols();
