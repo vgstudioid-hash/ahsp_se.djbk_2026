@@ -362,6 +362,8 @@ Kontrol aksi memakai geometri bersama: tinggi 44 px untuk action row, radius 9 p
 
 Ikon aksi kini memakai artwork penuh 20 px tanpa border pembungkus sekunder; tombol ikon-saja mempunyai area interaksi 28 px dan semua teks kontrol memakai 13 px pada desktop. Khusus kartu Informasi Umum Pekerjaan, ikon Project Baru dan Impor Project memakai skala 44 px agar seimbang dengan bidang kartunya. Pustaka dibuka pada tab yang sama dengan identitas RAB Studio. Ilustrasi Quantity menampilkan keterangan satuan pada setiap dimensi, termasuk satuan pekerjaan untuk bentuk jumlah.
 
+Setiap fungsi memakai satu aset ikon kanonik di seluruh aplikasi: next/previous, naik/turun, indent/outdent, tambah, edit, hapus, undo/redo, impor/ekspor, dan cetak. Ikon-saja tidak memakai border pembungkus, mempunyai radius serta hover yang sama, dan tabel AHS menyediakan kolom AKSI terpisah agar nilai keuangan tetap rata kanan serta kontrol tetap rata tengah.
+
 Ikon Quantity memakai empat bidang operasi matematika koral, hijau, charcoal, dan emas, mengikuti skala 23,3333 px dan tetap sejajar dengan menu lain.
 
 ### Acuan final UX/UI — 14 November 2026
