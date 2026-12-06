@@ -2,6 +2,7 @@ let initialized=false;
 function directionFor(control){
  if(control.matches('#navigation a,.brand,.skip-link'))return null;
  const explicit=control.dataset.navigation;
+ if(explicit==='none')return null;
  if(explicit==='back'||explicit==='forward')return explicit;
  if(control.id==='previous-page')return 'back';
  if(control.id==='next-page')return 'forward';

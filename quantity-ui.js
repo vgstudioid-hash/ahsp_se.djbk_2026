@@ -1,8 +1,9 @@
-import { wbsStructure, ahsCode } from './rab-core.c5d8e78e62db.js';
-import { quantityShapes, quantityCategoryNames, quantitySummary, quantityRowValue } from './quantity-core.c5d8e78e62db.js';
+import { wbsStructure, ahsCode } from './rab-core.3c12c6fe840a.js';
+import { quantityShapes, quantityCategoryNames, quantitySummary, quantityRowValue } from './quantity-core.3c12c6fe840a.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:6}).format(n);
-export const quantityWork=(p,id)=>{const structure=wbsStructure(p.items),work=p.items.filter((i,n)=>!i.heading&&!structure[n].rollup);return work.find(i=>i.id===id)||work[0];};
+export const quantityWorks=p=>{const structure=wbsStructure(p.items);return p.items.filter((i,n)=>!i.heading&&!structure[n].rollup);};
+export const quantityWork=(p,id)=>{const work=quantityWorks(p);return work.find(i=>i.id===id)||work[0];};
 export function quantityExpression(row){const s=quantityShapes[row.shape];return `${s.formula}; ${s.fields.map(([key,label])=>`${label}=${fmt(row.dimensions[key])}${s.category==='count'?'':' '+row.dimensionUnit}`).join(', ')}; faktor=${fmt(row.multiplier)}`;}
 export function quantityOverview(p,selectedId){
  const item=quantityWork(p,selectedId);let summary;try{if(item)summary=quantitySummary(item.quantityRows||[],item.unit);}catch{}
