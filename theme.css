@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=f5e64b18e146")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=f5e64b18e146")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=f5e64b18e146")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=cfbf9a2f90c4")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=cfbf9a2f90c4")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=cfbf9a2f90c4")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=f5e64b18e146")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=cfbf9a2f90c4")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=f5e64b18e146")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=cfbf9a2f90c4")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -713,7 +713,7 @@ button.project-entry-choice.symbol-direction[data-action="import-project"] .entr
 :is(.action-symbol-icon,.navigation-direction-icon,.add-icon,.update-icon){display:inline-block;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;color:transparent!important;stroke:transparent!important}
 :is(.action-symbol-icon,.navigation-direction-icon,.add-icon,.update-icon)>*{display:none!important}
 .add-icon,.action-symbol-add{background-image:url("icons/add.svg")!important}
-.update-icon{background-image:url("icons/update.svg?v=6061b6")!important}
+.update-icon{background-image:url("icons/update.svg?v=6061b6-2")!important}
 .action-symbol-upload{background-image:url("icons/upload.svg")!important}
 .action-symbol-download{background-image:url("icons/download.svg")!important}
 .action-symbol-print{background-image:url("icons/print.svg")!important}
@@ -825,3 +825,26 @@ button.project-entry-choice.symbol-direction[data-action="import-project"] .entr
 :is(#main,#analysis-dialog,#reader) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){font-size:16px}
 }
 }
+
+/* Desktop sidebar rests as an icon rail and expands over the page on hover/focus. */
+@media screen and (min-width:761px){
+:root{--sidebar-rail:72px}
+.sidebar{width:var(--sidebar-rail);padding:30px 10px 20px;overflow-x:hidden;transition:width .18s ease,box-shadow .18s ease;box-shadow:1px 0 0 #52624e}
+.workspace{margin-left:var(--sidebar-rail);max-width:calc(100vw - var(--sidebar-rail))}
+.sidebar:is(:hover,:focus-within){width:var(--sidebar);box-shadow:8px 0 24px #14271f2e}
+.sidebar .brand{width:max-content;min-height:48px;justify-content:flex-start;gap:0}
+.sidebar .brand-mark{flex:0 0 43px;margin-left:4px}
+.sidebar .brand>span:last-child{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .18s ease,opacity .12s ease,margin-left .18s ease}
+.sidebar:is(:hover,:focus-within) .brand>span:last-child{max-width:160px;opacity:1;margin-left:11px}
+.sidebar-caption,.nav-label{opacity:0;visibility:hidden;transition:opacity .12s ease}
+.sidebar:is(:hover,:focus-within) :is(.sidebar-caption,.nav-label){opacity:1;visibility:visible}
+#navigation a{justify-content:center;gap:0;padding-inline:12px;overflow:hidden}
+#navigation a>.nav-symbol{flex:0 0 28px}
+#navigation a>span:not(.nav-symbol){max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .18s ease,opacity .12s ease}
+.sidebar:is(:hover,:focus-within) #navigation a{justify-content:flex-start;gap:12px}
+.sidebar:is(:hover,:focus-within) #navigation a>span:not(.nav-symbol){max-width:180px;opacity:1;overflow:visible}
+.sidebar :is(.sidebar-edition,.sidebar-bottom){display:none}
+.sidebar:is(:hover,:focus-within) .sidebar-edition{display:flex}
+.sidebar:is(:hover,:focus-within) .sidebar-bottom{display:block}
+}
+@media screen and (min-width:761px) and (max-height:850px){.sidebar:is(:hover,:focus-within) .sidebar-bottom{display:none}}
