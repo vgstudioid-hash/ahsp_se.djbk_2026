@@ -364,6 +364,8 @@ Ikon aksi kini memakai artwork penuh 20 px tanpa border pembungkus sekunder; tom
 
 Setiap fungsi memakai satu aset ikon kanonik di seluruh aplikasi: next/previous, naik/turun, indent/outdent, tambah, edit, hapus, undo/redo, impor/ekspor, cetak, update/perbarui, serta roll up/down. Palet fungsi yang terkunci adalah burgundy `#843054` untuk indent/outdent WBS, teal `#8bccb9` untuk cetak, navy `#324e90` untuk next/previous, ungu-biru `#6061b6` dengan glyph putih untuk update/perbarui, serta biru muda `#a6c8e2` dengan glyph navy untuk roll up/down. Aset roll dipisahkan dari ikon pemindahan urutan dan mengikuti konsep jendela referensi: bidang rounded-square tanpa bingkai dalam, garis horizontal, dan chevron sesuai arah buka/tutup. Ikon-saja tidak memakai border pembungkus, mempunyai radius serta hover yang sama, dan tabel AHS menyediakan kolom AKSI terpisah agar nilai keuangan tetap rata kanan serta kontrol tetap rata tengah. Label tabel dan kalkulator membungkus secara aman agar satuan tidak menabrak judul atau garis ilustrasi.
 
+Pada desktop, sidebar beristirahat sebagai rail 72 px yang hanya menampilkan ikon dan melebar sementara sebagai overlay ketika di-hover atau menerima fokus keyboard; bidang kerja tidak bergeser. Pada layar sampai 760 px, sidebar tetap memakai drawer dan tombol menu seperti sebelumnya.
+
 Ikon Quantity memakai empat bidang operasi matematika koral, hijau, charcoal, dan emas, mengikuti skala 23,3333 px dan tetap sejajar dengan menu lain.
 
 ### Acuan final UX/UI — 14 November 2026

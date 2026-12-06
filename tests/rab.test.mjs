@@ -225,7 +225,7 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  for(const name of ['next','previous']){const jump=await icon(name);assert.match(jump,/#324e90/i);assert.match(jump,/stroke="#fff"/);}
  for(const name of ['indent','outdent']){const indent=await icon(name);assert.match(indent,/#843054/i);assert.match(indent,/stroke="#fff"/);}
  const print=await icon('print');assert.match(print,/#8bccb9/i);assert.match(print,/#324e90/i);
- const update=await icon('update');assert.match(update,/#6061b6/i);assert.match(update,/stroke="#fff"/);assert.equal((update.match(/<rect/g)||[]).length,1);assert.equal((update.match(/<path/g)||[]).length,1);
+ const update=await icon('update');assert.match(update,/#6061b6/i);assert.match(update,/stroke="#fff"/);assert.match(update,/stroke-width="3\.2"/);assert.equal((update.match(/<rect/g)||[]).length,1);assert.equal((update.match(/<path/g)||[]).length,2);
  const quantityUi=await readFile(new URL('../quantity-ui.js',import.meta.url),'utf8');assert.match(quantityUi,/data-quantity-apply[^>]*><span class="update-icon"[^>]*><\/span>Perbarui Volume/);
 });
 
@@ -238,6 +238,7 @@ test('global header is removed, edition moves to every footer, toolbars match an
  assert.match(css,/--ui-action-height:44px;--ui-action-radius:9px;--ui-action-border:1px;--ui-action-icon:20px;--ui-action-stroke:2\.4px/);assert.match(css,/#main \.rab-heading>\.action-row\{[^}]*justify-content:flex-end/);assert.match(css,/\.workspace\{box-sizing:border-box;min-width:0;max-width:calc\(100vw - var\(--sidebar\)\);overflow-x:clip\}/);assert.match(css,/project-entry-choice\[data-action="start-project"\].*icons\/add\.svg/);assert.match(css,/project-entry-choice\[data-action="import-project"\].*icons\/upload\.svg/);
  assert.match(navigation,/icon\.classList\.add\('action-symbol-icon',`action-symbol-\$\{kind\}`\)/);assert.match(navigation,/icon\.replaceChildren\(\)/);assert.match(navigation,/explicit==='none'/);assert.doesNotMatch(navigation,/action-symbol-surface|navigation-direction-surface/);
  assert.match(css,/--ui-control-font-size:13px;--ui-icon-button-size:28px;--ui-action-icon:20px;--ui-entry-icon-size:44px/);assert.match(css,/icon-only-control[^}]*border:0!important/);assert.match(css,/background-size:var\(--ui-entry-icon-size\) var\(--ui-entry-icon-size\)!important/);for(const name of ['add','upload','download','print','previous','next','up','down','indent','outdent','edit','delete','undo','redo'])assert.match(css,new RegExp(`icons/${name}\\.svg`));assert.match(css,/\.workbook-ahs \.ahs-action-column,\.workbook-ahs \.ahs-action-cell/);
+ assert.match(css,/--sidebar-rail:72px/);assert.match(css,/\.sidebar:is\(:hover,:focus-within\)\{width:var\(--sidebar\)/);assert.match(css,/\.workspace\{margin-left:var\(--sidebar-rail\);max-width:calc\(100vw - var\(--sidebar-rail\)\)\}/);
  assert.doesNotMatch(app,/references\.html#library" target="_blank"/);assert.match(references,/href="index\.html#rab" class="brand"/);assert.match(references,/>RAB<span class="brand-bold">Studio/);
  assert.match(server,/relative\.startsWith\('icons\/'\)/);
  assert.match(app,/const fmt = n => new Intl\.NumberFormat\('id-ID'/);assert.match(app,/const rp = n => 'Rp ' \+ fmt\(n\)/);
