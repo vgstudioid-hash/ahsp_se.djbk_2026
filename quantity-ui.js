@@ -1,5 +1,5 @@
-import { wbsStructure, ahsCode } from './rab-core.6c9bbcdc5e6b.js';
-import { quantityShapes, quantityCategoryNames, quantitySummary, quantityRowValue } from './quantity-core.6c9bbcdc5e6b.js';
+import { wbsStructure, ahsCode } from './rab-core.f5e64b18e146.js';
+import { quantityShapes, quantityCategoryNames, quantitySummary, quantityRowValue } from './quantity-core.f5e64b18e146.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:6}).format(n);
 export const quantityWorks=p=>{const structure=wbsStructure(p.items);return p.items.filter((i,n)=>!i.heading&&!structure[n].rollup);};
@@ -9,7 +9,7 @@ export function quantityOverview(p,selectedId){
  const item=quantityWork(p,selectedId);let summary;try{if(item)summary=quantitySummary(item.quantityRows||[],item.unit);}catch{}
  const create='<button class="button" data-action="calculate-volume"><svg class="add-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg> Hitung Volume</button>';
  if(!item)return `<div class="quantity-summary-actions">${create}<button class="button" data-action="return-rab">Kembali ke RAB</button></div>`;
- return `<div class="quantity-summary"><div><span>VOLUME PADA RAB</span><strong>${fmt(item.volume)} <small>${esc(item.unit)}</small></strong></div><div><span>HASIL QUANTITY</span><strong>${summary?fmt(summary.total):'—'} <small>${esc(item.unit)}</small></strong></div><div class="quantity-summary-actions">${create}<button class="button" data-quantity-apply ${summary?'':'disabled'}>Perbarui Volume</button><button class="button subtle" data-action="return-rab">Kembali ke RAB</button></div></div>`;
+ return `<div class="quantity-summary"><div><span>VOLUME PADA RAB</span><strong>${fmt(item.volume)} <small>${esc(item.unit)}</small></strong></div><div><span>HASIL QUANTITY</span><strong>${summary?fmt(summary.total):'—'} <small>${esc(item.unit)}</small></strong></div><div class="quantity-summary-actions">${create}<button class="button" data-quantity-apply ${summary?'':'disabled'}><span class="update-icon" aria-hidden="true"></span>Perbarui Volume</button><button class="button subtle" data-action="return-rab">Kembali ke RAB</button></div></div>`;
 }
 export function quantitySheet(p,selectedId) {
  const item=quantityWork(p,selectedId);
