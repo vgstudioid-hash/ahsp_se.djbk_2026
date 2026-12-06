@@ -1,13 +1,13 @@
-import {pageMenuIcons} from './menu-icons.cfbf9a2f90c4.js';
-import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.cfbf9a2f90c4.js';
-import { initButtonNavigation } from './button-navigation.cfbf9a2f90c4.js';
-import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.cfbf9a2f90c4.js';
-import { openQuantityCalculator } from './quantity-calculator.cfbf9a2f90c4.js';
-import { mountAssistant } from './ai-ui.cfbf9a2f90c4.js';
-import { quantityShapes, quantitySummary, quantityRowValue, quantityUnit, newQuantityRow, validateQuantityRows } from './quantity-core.cfbf9a2f90c4.js';
-import { quantityWorks, quantityWork, quantityOverview, quantitySheet, quantityReport, quantityExpression } from './quantity-ui.cfbf9a2f90c4.js';
-import { formHeader, ahsForm, tkdnForm, tkdnConclusion, tkdnDetailForm, tkdnRecapForm, hsdForm } from './workbook-forms.cfbf9a2f90c4.js';
-import { calculateProject, calculateItem, calculateTkdnReport, configureResourceCatalog, applyCatalogCorrections, applyCatalogTitles, prepareItemResources, resourceMetadata, setResourcePrice, setResourceMetadata, priceRegions, selectPriceRegion, snapshotPriceProfile, resources, rateKey, nonnegative, nextEmpiricalCode, toCsv, importRates, validateProject, groups, wbsNumbers, wbsTitle, wbsStructure, summarizeScopes, summarizeScopePackages, smkkScope, smkkRowResult, moneyRound, projectInformationErrors, ahsTitle, ahsCode } from './rab-core.cfbf9a2f90c4.js';
+import {pageMenuIcons} from './menu-icons.d5242d8b04e1.js';
+import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.d5242d8b04e1.js';
+import { initButtonNavigation } from './button-navigation.d5242d8b04e1.js';
+import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.d5242d8b04e1.js';
+import { openQuantityCalculator } from './quantity-calculator.d5242d8b04e1.js';
+import { mountAssistant } from './ai-ui.d5242d8b04e1.js';
+import { quantityShapes, quantitySummary, quantityRowValue, quantityUnit, newQuantityRow, validateQuantityRows } from './quantity-core.d5242d8b04e1.js';
+import { quantityWorks, quantityWork, quantityOverview, quantitySheet, quantityReport, quantityExpression } from './quantity-ui.d5242d8b04e1.js';
+import { formHeader, ahsForm, tkdnForm, tkdnConclusion, tkdnDetailForm, tkdnRecapForm, hsdForm } from './workbook-forms.d5242d8b04e1.js';
+import { calculateProject, calculateItem, calculateTkdnReport, configureResourceCatalog, applyCatalogCorrections, applyCatalogTitles, prepareItemResources, resourceMetadata, setResourcePrice, setResourceMetadata, priceRegions, selectPriceRegion, snapshotPriceProfile, resources, rateKey, nonnegative, nextEmpiricalCode, toCsv, importRates, validateProject, groups, wbsNumbers, wbsTitle, wbsStructure, summarizeScopes, summarizeScopePackages, smkkScope, smkkRowResult, moneyRound, projectInformationErrors, ahsTitle, ahsCode } from './rab-core.d5242d8b04e1.js';
 
 const smkkGroupNames={'1':'Penyiapan Dokumen Penerapan SMKK','2':'Sosialisasi, Promosi dan Pelatihan','3':'Alat Pelindung Kerja dan Alat Pelindung Diri','4':'Asuransi','5':'Personel Keselamatan Konstruksi','6':'Fasilitas Sarana, Prasarana dan Alat Kesehatan','7':'Rambu dan Perlengkapan Lalu Lintas','8':'Konsultasi dengan Ahli terkait Keselamatan Konstruksi','9':'Kegiatan dan Peralatan terkait Pengendalian Risiko Keselamatan Konstruksi'};
 const $ = s => document.querySelector(s);
@@ -495,7 +495,7 @@ function updateOtherFrozenHeaders(){
  for(const [table,overlay] of frozenTableHeaders){if(!main.contains(table)||!table.getClientRects().length){overlay.remove();frozenTableHeaders.delete(table);}}
  for(const table of main.querySelectorAll('#rab-table,.quantity-table,.scope-recap-table,.resource-sheet,.workbook-hsd,.smkk-analysis-table,.used-ahs-entry[open] .workbook-ahs')){
   const wrap=table.parentElement,head=table.tHead,first=head.rows[0].cells[0].getBoundingClientRect().width,rect=table.getBoundingClientRect(),h=head.getBoundingClientRect(),box=wrap.getBoundingClientRect();
-  table.style.setProperty('--freeze-first-col',first+'px');if(table.id==='rab-table')table.style.setProperty('--rab-first-col',first+'px');const controls=main.querySelector('.page-freeze-controls,.hsd-controls'),top=controls?controls.getBoundingClientRect().bottom:0,pinned=table.matches('.workbook-hsd,.resource-sheet')?0:2;
+  table.style.setProperty('--freeze-first-col',first+'px');if(table.id==='rab-table')table.style.setProperty('--rab-first-col',first+'px');const controls=main.querySelector('.page-freeze-controls,.hsd-controls'),top=controls?controls.getBoundingClientRect().bottom:0,pinned=table.matches('.workbook-hsd,.resource-sheet')?0:innerWidth<=760?1:2;
   let overlay=frozenTableHeaders.get(table);
   if(h.top>=top||rect.bottom<=top+h.height){if(overlay)overlay.hidden=true;continue;}
   if(!overlay){overlay=document.createElement('div');overlay.className='other-frozen-header';overlay.setAttribute('aria-hidden','true');document.body.append(overlay);frozenTableHeaders.set(table,overlay);}

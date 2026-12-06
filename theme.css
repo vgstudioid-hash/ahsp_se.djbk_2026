@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=cfbf9a2f90c4")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=cfbf9a2f90c4")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=cfbf9a2f90c4")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=d5242d8b04e1")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=d5242d8b04e1")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=d5242d8b04e1")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=cfbf9a2f90c4")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=d5242d8b04e1")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=cfbf9a2f90c4")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=d5242d8b04e1")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -848,3 +848,61 @@ button.project-entry-choice.symbol-direction[data-action="import-project"] .entr
 .sidebar:is(:hover,:focus-within) .sidebar-bottom{display:block}
 }
 @media screen and (min-width:761px) and (max-height:850px){.sidebar:is(:hover,:focus-within) .sidebar-bottom{display:none}}
+
+/* Approved white-led palette and measured sidebar/scroll corrections. */
+@media screen {
+:root{
+ --white:#fff;--gray:#f4f4f4;--yellow:#ffde68;--orange:#ffb018;--teal:#00beaa;--dark-teal:#007f78;--forest:#203233;
+ --ivory:var(--white);--surface:var(--white);--paper:var(--white);--cream:var(--gray);--sage:var(--dark-teal);--sand:var(--yellow);
+ --ink:var(--forest);--green:var(--dark-teal);--muted:#526263;--line:#d9dede;
+ --control-bg:var(--white);--control-line:#c7d2d2;--control-text:var(--forest);--control-hover:var(--gray);
+ --ui-action-hover:var(--gray);--ui-action-hover-line:var(--teal);--ui-action-hover-ring:#00beaa33;
+}
+html,body,.workspace,.workspace>main,footer{background:var(--white);color:var(--forest)}
+::selection{background:var(--yellow);color:var(--forest)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--teal);box-shadow:0 0 0 5px #ffde6873}
+.topbar,.page-freeze-controls,.hsd-controls{background:var(--white)}
+.sidebar{background:var(--forest);color:var(--white)}
+.sidebar .brand,.sidebar .brand-bold{color:var(--white)}
+.sidebar .brand-mark{background:var(--white);color:var(--forest)}
+.sidebar-caption,.nav-label,.tiny-label,.sidebar nav a{color:var(--white)}
+.sidebar nav a.active{background:var(--yellow);color:var(--forest);box-shadow:inset 3px 0 0 var(--white)}
+.sidebar nav a:hover:not(.active){background:var(--dark-teal);color:var(--white)}
+.button,.search-form button{background:var(--dark-teal);border-color:var(--dark-teal);color:var(--white)}
+.button:hover:not(:disabled),.search-form button:hover{background:var(--teal);border-color:var(--teal);color:var(--forest)}
+.button.subtle,.balloon-control{background:var(--white)!important;border-color:var(--control-line)!important;color:var(--forest)!important}
+.button.subtle:hover:not(:disabled),
+#main :is(.balloon-control,#rab-table .balloon-control):hover:not(:disabled),
+#analysis-dialog .balloon-control:hover:not(:disabled),#reader .balloon-control:hover:not(:disabled),
+body>:is(button.balloon-control,a.balloon-control):hover:not(:disabled){background:var(--gray)!important;border-color:var(--teal)!important;color:var(--forest)!important;box-shadow:0 0 0 3px #00beaa33!important}
+.project-identity-form,.ahs-card,.ai-card,.catalog-coverage,.manual-component-group,.quantity-summary,.budget-summary,.smkk-panel,.project-entry-choice,.document-card,
+.table-wrap,.quantity-calculation,.rab-table,.workbook-ahs,.workbook-hsd,dialog{background:var(--white)}
+.settings-grid input,.settings-grid select,.calculator-label input,.calculator-label select,.project-name-label input,.saved-information-label select,.saved-project-section select,.catalog-tools input,.catalog-tools select,.title-filter input,.quantity-work-bar select,.quantity-table input,.quantity-table select,.quantity-table textarea,.ai-card input,.ai-card textarea,.manual-row input,.manual-row select,.manual-note textarea,.component-fields input,.component-fields select,.smkk-table input,.workbook-hsd input,.workbook-ahs input,.wbs-table input,.wbs-table textarea,#calculator-table input,.title-filter,.search-form{background:var(--white)}
+.quantity-calculation-heading,.quantity-work-bar,.workbook-ahs-title,.workbook-subtotal td,.workbook-group td,.ai-messages article,.empty-state{background:var(--gray)}
+.rab-alert{background:#ffb01824;border-color:var(--orange);color:var(--forest)}
+.rab-table tbody tr:not(.quantity-calculation-heading):hover td{background:#00beaa0d}
+#navigation .nav-symbol:has(.sidebar-menu-icon){box-sizing:border-box;width:28px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;line-height:0}
+#navigation .sidebar-menu-icon,#navigation .tkdn-sidebar-menu-icon{box-sizing:border-box;width:24px;height:24px;min-width:24px;max-width:24px;aspect-ratio:1;display:block;flex:0 0 24px;overflow:visible;transform:none}
+}
+
+@media screen and (min-width:761px){
+:root{--sidebar-expanded:280px}
+.sidebar:is(:hover,:focus-within){width:var(--sidebar-expanded)}
+.sidebar:is(:hover,:focus-within) .brand>span:last-child{max-width:190px}
+#navigation a{position:relative}
+.sidebar:not(:hover):not(:focus-within) #navigation a>span:not(.nav-symbol){box-sizing:border-box;width:0!important;min-width:0!important;max-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;border:0!important}
+.sidebar:is(:hover,:focus-within) #navigation a>.nav-symbol+span{box-sizing:border-box;flex:1 1 auto;max-width:none;min-width:0;white-space:normal;overflow-wrap:anywhere;overflow:visible;opacity:1}
+.sidebar:is(:hover,:focus-within) #navigation a>.nav-count{box-sizing:border-box;flex:0 0 auto;max-width:32px;min-width:20px;margin-left:auto;padding:2px 5px;opacity:1;overflow:visible}
+.sidebar:is(:hover,:focus-within) #navigation a>.nav-lock{box-sizing:border-box;flex:0 0 20px;max-width:20px;min-width:20px;margin-left:auto;opacity:1;overflow:visible}
+}
+
+@media screen and (max-width:760px){
+.page-freeze-controls,.hsd-controls{top:60px}
+#main #rab-table>thead th:nth-child(2),
+#main #rab-table>tbody>tr:not(.smkk-scope-row)>td:nth-child(2),
+#main #rab-table>tbody>tr.smkk-scope-row>td:nth-child(2),
+.quantity-table>thead th:nth-child(2),.quantity-table>tbody td:nth-child(2),
+.scope-recap-table>thead th:nth-child(2),.scope-recap-table>tbody td:nth-child(2),
+.used-ahs-entry .workbook-ahs>thead th:nth-child(2),.used-ahs-entry .ahs-component-row>td:nth-child(2),
+.smkk-analysis-table>thead th:nth-child(2),.smkk-analysis-table>tbody>tr>td:nth-child(2):not([colspan]){position:static!important;left:auto!important;z-index:auto!important;box-shadow:none!important}
+}
