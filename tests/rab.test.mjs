@@ -218,7 +218,7 @@ test('print workbook follows the requested A4 sequence, orientation, margins and
 test('AHS action and transfer icons use the requested palette and cloud concept',async()=>{
  const icon=async name=>readFile(new URL(`../public/icons/${name}.svg`,import.meta.url),'utf8');
  for(const name of ['up','down']){const move=await icon(name);assert.match(move,/#cfd661/i);assert.match(move,/#324e90/i);assert.doesNotMatch(move,/x="3\.5"/);}
- for(const name of ['roll-up','roll-down']){const roll=await icon(name);assert.match(roll,/#cfd661/i);assert.match(roll,/#324e90/i);assert.match(roll,/<rect x="3\.5" y="3\.5" width="17" height="17" rx="4\.75"/);assert.equal((roll.match(/<path/g)||[]).length,1);}
+ for(const name of ['roll-up','roll-down']){const roll=await icon(name);assert.match(roll,/#a6c8e2/i);assert.match(roll,/#324e90/i);assert.doesNotMatch(roll,/x="3\.5"/);assert.equal((roll.match(/<rect/g)||[]).length,1);assert.equal((roll.match(/<path/g)||[]).length,1);}
  assert.match(await icon('undo'),/#aa5e7a/);assert.match(await icon('redo'),/#aa5e7a/);
  const edit=await icon('edit');assert.match(edit,/#3572EF/);assert.equal((edit.match(/<path/g)||[]).length,1);assert.match(edit,/fill="#fff"/);
  for(const name of ['upload','download']){const transfer=await icon(name);assert.match(transfer,/fill="#fff"/);assert.match(transfer,/A6 6/);assert.match(transfer,/<rect x="1" y="1" width="22" height="22" rx="4"/);}
