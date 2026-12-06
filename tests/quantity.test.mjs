@@ -1,5 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
+import {quantityWorks} from '../quantity-ui.js';
 import {validateProject,calculateProject,rateKey} from '../rab-core.js';
 import {shapeIllustration} from '../quantity-illustration.js';
 const row=(shape,dimensions,extra={})=>({...newQuantityRow(shape),dimensions,...extra});
@@ -47,4 +48,10 @@ test('Quantity illustrations label every requested dimension with the selected u
  const count=shapeIllustration('count','cm','buah');assert.match(count,/satuan pekerjaan buah/);assert.match(count,/n \(buah\)/);
  assert(shapeIllustration('rectangle','unsafe').includes('p (m)'));
  assert.match(shapeIllustration('trapezoidalPrism','m'),/<text x="228" y="151"[^>]*>p \(m\)<\/text>/);
+});
+test('Quantity work list follows every billable RAB work in WBS order',()=>{
+ const heading={id:'h',heading:true,wbsLevel:1,title:'Lingkup',components:[]};
+ const first={id:'a',heading:false,wbsLevel:2,title:'Pekerjaan A',components:[]};
+ const second={id:'b',heading:false,wbsLevel:2,title:'Pekerjaan B',components:[]};
+ assert.deepEqual(quantityWorks({items:[heading,first,second]}).map(item=>item.id),['a','b']);
 });
