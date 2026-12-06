@@ -1,8 +1,18 @@
-# Acuan UX/UI yang dikunci pengguna
+# Versi aplikasi dikunci pengguna
+
+Instruksi eksplisit pengguna, ditegaskan 6 Desember 2026: versi aplikasi saat ini **dikunci**. Baseline terkunci adalah build **c5d8e78e62db**, commit sumber **379f500**, dan commit deployment **9200e36**.
+
+- Jangan mengubah kode, data, UX/UI, aset, konfigurasi, dokumentasi produk, maupun deployment tanpa instruksi pengguna yang memuat kode persis **`[UNLOCK]`**.
+- Permintaan yang tidak memuat `[UNLOCK]` hanya mengizinkan jawaban, diskusi, atau pemeriksaan read-only. Jangan membuat commit atau deployment.
+- Instruksi dengan `[UNLOCK]` hanya membuka perubahan yang disebutkan secara eksplisit dalam permintaan tersebut. Jangan memperluas lingkup, merancang ulang bagian lain, atau melakukan perbaikan tambahan atas inisiatif sendiri.
+- Setelah perubahan berizin selesai, diuji, di-commit, dan dideploy, aplikasi otomatis kembali ke keadaan terkunci. `[UNLOCK]` tidak berlaku untuk giliran berikutnya kecuali ditulis ulang oleh pengguna.
+- Bila pekerjaan berizin membutuhkan perubahan tambahan di luar lingkup, hentikan bagian tersebut dan minta persetujuan baru; jangan menganggap `[UNLOCK]` sebagai izin umum.
+
+## Acuan UX/UI yang dikunci pengguna
 
 Instruksi eksplisit pengguna, ditegaskan 14 November 2026: **jangan pernah mengubah UX/UI kecuali pengguna meminta penyesuaian atau koreksi tersebut.**
 
-Acuan terkunci adalah build **d26ee01e41a9**, implementasi pada commit **1f7098e**. Berlaku untuk seluruh halaman, sidebar, dialog, tabel, hasil responsif, dan interaksi aplikasi.
+Acuan terkunci adalah build **c5d8e78e62db**, implementasi pada commit **379f500**. Berlaku untuk seluruh halaman, sidebar, dialog, tabel, hasil responsif, dan interaksi aplikasi.
 
 - Pertahankan tata letak, hierarki, font, ukuran, warna, ikon, jarak, posisi, bentuk tombol, teks kontrol, efek interaksi, navigasi, dan perilaku freeze yang sudah disetujui.
 - Ketika pengguna meminta perubahan UX/UI, ubah hanya elemen dan perilaku yang termasuk permintaan itu. Permintaan koreksi satu bagian tidak membuka izin untuk merancang ulang atau menyeragamkan bagian lain.
