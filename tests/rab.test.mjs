@@ -225,6 +225,8 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  for(const name of ['next','previous']){const jump=await icon(name);assert.match(jump,/#324e90/i);assert.match(jump,/stroke="#fff"/);}
  for(const name of ['indent','outdent']){const indent=await icon(name);assert.match(indent,/#843054/i);assert.match(indent,/stroke="#fff"/);}
  const print=await icon('print');assert.match(print,/#8bccb9/i);assert.match(print,/#324e90/i);
+ const update=await icon('update');assert.match(update,/#6061b6/i);assert.match(update,/stroke="#fff"/);assert.equal((update.match(/<rect/g)||[]).length,1);assert.equal((update.match(/<path/g)||[]).length,1);
+ const quantityUi=await readFile(new URL('../quantity-ui.js',import.meta.url),'utf8');assert.match(quantityUi,/data-quantity-apply[^>]*><span class="update-icon"[^>]*><\/span>Perbarui Volume/);
 });
 
 test('global header is removed, edition moves to every footer, toolbars match and money uses Indonesian separators',async()=>{
