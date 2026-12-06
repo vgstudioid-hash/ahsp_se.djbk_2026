@@ -495,7 +495,7 @@ function updateOtherFrozenHeaders(){
  for(const [table,overlay] of frozenTableHeaders){if(!main.contains(table)||!table.getClientRects().length){overlay.remove();frozenTableHeaders.delete(table);}}
  for(const table of main.querySelectorAll('#rab-table,.quantity-table,.scope-recap-table,.resource-sheet,.workbook-hsd,.smkk-analysis-table,.used-ahs-entry[open] .workbook-ahs')){
   const wrap=table.parentElement,head=table.tHead,first=head.rows[0].cells[0].getBoundingClientRect().width,rect=table.getBoundingClientRect(),h=head.getBoundingClientRect(),box=wrap.getBoundingClientRect();
-  table.style.setProperty('--freeze-first-col',first+'px');if(table.id==='rab-table')table.style.setProperty('--rab-first-col',first+'px');const controls=main.querySelector('.page-freeze-controls,.hsd-controls'),top=controls?controls.getBoundingClientRect().bottom:0,pinned=table.matches('.workbook-hsd,.resource-sheet')?0:2;
+  table.style.setProperty('--freeze-first-col',first+'px');if(table.id==='rab-table')table.style.setProperty('--rab-first-col',first+'px');const controls=main.querySelector('.page-freeze-controls,.hsd-controls'),top=controls?controls.getBoundingClientRect().bottom:0,pinned=table.matches('.workbook-hsd,.resource-sheet')?0:innerWidth<=760?1:2;
   let overlay=frozenTableHeaders.get(table);
   if(h.top>=top||rect.bottom<=top+h.height){if(overlay)overlay.hidden=true;continue;}
   if(!overlay){overlay=document.createElement('div');overlay.className='other-frozen-header';overlay.setAttribute('aria-hidden','true');document.body.append(overlay);frozenTableHeaders.set(table,overlay);}

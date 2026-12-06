@@ -366,6 +366,8 @@ Setiap fungsi memakai satu aset ikon kanonik di seluruh aplikasi: next/previous,
 
 Pada desktop, sidebar beristirahat sebagai rail 72 px yang hanya menampilkan ikon dan melebar sementara sebagai overlay ketika di-hover atau menerima fokus keyboard; bidang kerja tidak bergeser. Pada layar sampai 760 px, sidebar tetap memakai drawer dan tombol menu seperti sebelumnya.
 
+Rail memakai ikon 24 px dengan pusat yang sama dan membuka panel 280 px agar seluruh label terbaca. Pada layar sampai 760 px, tabel mempertahankan hanya kolom pertama sebagai kolom beku sehingga scroll horizontal benar-benar membuka kolom berikutnya; header sticky berhenti di bawah tombol menu. Tampilan layar memakai putih `#ffffff` sebagai warna dominan, didampingi Gray `#f4f4f4`, Yellow `#ffde68`, Orange `#ffb018`, Teal `#00beaa`, Dark Teal `#007f78`, dan Dark Forest `#203233`; warna merah tetap khusus tindakan destruktif dan status kesalahan.
+
 Ikon Quantity memakai empat bidang operasi matematika koral, hijau, charcoal, dan emas, mengikuti skala 23,3333 px dan tetap sejajar dengan menu lain.
 
 ### Acuan final UX/UI — 14 November 2026

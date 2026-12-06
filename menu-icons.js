@@ -1,8 +1,8 @@
 // Shared page artwork: solid colour fields like the approved AHS pie chart.
 // Each shape keeps its own fill; do not flatten descendants with a CSS fill rule.
-export const ahsMenuIcon='<svg class="sidebar-menu-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M15 0A15 15 0 0 0 4.4 25.6L15 15Z" fill="#919fc2"/><path d="M17 0a15 15 0 0 1 15 15H17Z" fill="#8cdd81"/><path d="M32 17A15 15 0 0 1 5.7 27.6L16.3 17Z" fill="#8bcaf0"/></svg>';
+export const ahsMenuIcon='<svg class="sidebar-menu-icon" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true" focusable="false"><path d="M15 0A15 15 0 0 0 4.4 25.6L15 15Z" fill="#919fc2"/><path d="M17 0a15 15 0 0 1 15 15H17Z" fill="#8cdd81"/><path d="M32 17A15 15 0 0 1 6.393 27.607L17 17Z" fill="#8bcaf0"/></svg>';
 
-const pageIcon = body => `<svg class="sidebar-menu-icon" viewBox="0 0 32 32" fill="none" stroke="none" aria-hidden="true" focusable="false">${body}</svg>`;
+const pageIcon = body => `<svg class="sidebar-menu-icon" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet" fill="none" stroke="none" aria-hidden="true" focusable="false">${body}</svg>`;
 const tkdnPageIcon = body => pageIcon(body).replace('class="sidebar-menu-icon"','class="sidebar-menu-icon tkdn-sidebar-menu-icon"');
 const tkdnAnalysisIcon = tkdnPageIcon('<path d="M1.5 4.5a3 3 0 0 1 3-3h9v12h-9a3 3 0 0 1-3-3Z" fill="#5686df"/><path d="M7.5 1.5h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-3Z" fill="#6395f2"/><path d="M18.5 4.5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-9Z" fill="#ea7a43"/><path d="M24.5 1.5h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-3Z" fill="#ff8750"/><path d="M1.5 21.5a3 3 0 0 1 3-3h9v12h-9a3 3 0 0 1-3-3Z" fill="#ffc34d"/><path d="M7.5 18.5h6v9a3 3 0 0 1-3 3h-3Z" fill="#ffd06a"/><path d="M18.5 18.5h12v9a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3Z" fill="#7ebc42"/><path d="M24.5 18.5h6v9a3 3 0 0 1-3 3h-3Z" fill="#8dcc49"/><rect x="11" y="11" width="10" height="10" rx="2.5" fill="#ed464d"/>');
 export const pageMenuIcons = Object.freeze({
