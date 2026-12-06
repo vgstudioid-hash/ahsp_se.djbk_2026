@@ -616,6 +616,36 @@ button.component-move:disabled{opacity:.35}
 @media(prefers-reduced-motion:reduce){.ahs-disclosure-toggle::before{transition:none}}
 @media screen and (max-width:760px){.component-editor-row .component-fields{grid-template-columns:1fr 1fr}.component-editor-row .component-fields label:first-child{grid-column:1/-1}}
 
+/* Functional palette, collision-safe labels, and the single TKDN preview flow. */
+@media screen {
+:root{--icon-indent:#843054;--icon-print:#8bccb9;--icon-jump:#324e90;--icon-roll:#cfd661}
+
+#main .tkdn-preview-controls .action-row{align-items:center;gap:8px}
+#main .tkdn-preview-progress{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:48px;height:var(--ui-action-height);padding:0 8px;color:var(--muted);font-size:var(--ui-control-font-size);font-weight:650;line-height:1;white-space:nowrap}
+#main .tkdn-preview-page{box-sizing:border-box;min-width:0;max-width:100%}
+#main .tkdn-preview-page>.tkdn-report,#main .tkdn-preview-page>.used-ahs-section{min-width:0;max-width:100%}
+
+:is(#main,#analysis-dialog,#reader) .rab-table :is(th,td){box-sizing:border-box;vertical-align:middle}
+:is(#main,#analysis-dialog,#reader) .rab-table th{white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.35}
+:is(#main,#analysis-dialog,#reader) .rab-table td{overflow-wrap:break-word;word-break:normal;line-height:1.45}
+:is(#main,#analysis-dialog,#reader) .rab-table :is(.numeric,[class*="price"],[class*="amount"]){overflow-wrap:normal;word-break:normal}
+#main .rab-heading>.action-row :is(button,a.button,summary.balloon-control){align-items:center;justify-content:center;text-align:center}
+
+#calculator-table{max-width:100%;overflow:auto}
+#calculator-table>.rab-table{width:100%;min-width:600px;table-layout:fixed}
+#calculator-table>.rab-table th{min-width:0;padding-inline:10px;text-align:left;vertical-align:middle}
+#calculator-table>.rab-table th:last-child{min-width:0}
+#calculator-table .calculator-field-label{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#calculator-table th small[data-calculator-unit-label]{display:block;margin-top:3px;white-space:nowrap;color:#d6ddca;font-size:10px;line-height:1.2}
+#calculator-table td,#calculator-table td:last-child{min-width:0}
+#calculator-table td input{box-sizing:border-box;width:100%;min-width:0}
+}
+
+@media screen and (max-width:760px){
+#main .tkdn-preview-controls .action-row{justify-content:flex-start}
+#main .tkdn-preview-progress{height:36px;min-width:40px}
+}
+
 /* Header global dihilangkan; edisi dipindah ke footer dan toolbar halaman diseragamkan. */
 @media screen {
 .workspace{display:flex;min-height:100vh;flex-direction:column}

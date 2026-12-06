@@ -46,4 +46,5 @@ test('Quantity illustrations label every requested dimension with the selected u
  }
  const count=shapeIllustration('count','cm','buah');assert.match(count,/satuan pekerjaan buah/);assert.match(count,/n \(buah\)/);
  assert(shapeIllustration('rectangle','unsafe').includes('p (m)'));
+ assert.match(shapeIllustration('trapezoidalPrism','m'),/<text x="228" y="151"[^>]*>p \(m\)<\/text>/);
 });

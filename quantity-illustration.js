@@ -22,7 +22,7 @@ export function shapeIllustration(key,unit='m',workUnit='satuan'){
   cone:`<ellipse cx="140" cy="135" rx="75" ry="20"/><path d="m65 135 75-120 75 120M140 15v120h75"/>${label(177,128,d('r'))}${label(147,80,d('t'),'start')}`,
   sphere:`<circle cx="140" cy="85" r="65"/><ellipse cx="140" cy="85" rx="65" ry="20"/><path d="M140 85h65"/>${label(171,78,d('r'))}`,
   triangularPrism:`<path d="m40 130 50-100 50 100zm50-100 95-15 55 100-100 15M40 130l95-15M185 15l-50 100h105M90 30v100"/>${label(90,151,d('alas'))}${label(96,83,d('t'))}${label(189,143,d('p'))}`,
-  trapezoidalPrism:`<path d="m35 130 35-75h90l35 75zm35-75 65-40h90l35 75-65 40M160 55l65-40M195 130l65-40M115 55v75"/>${label(115,48,d('a'))}${label(115,151,d('b'))}${label(122,94,d('t'),'start')}${label(226,118,d('p'))}`
+  trapezoidalPrism:`<path d="m35 130 35-75h90l35 75zm35-75 65-40h90l35 75-65 40M160 55l65-40M195 130l65-40M115 55v75"/>${label(115,48,d('a'))}${label(115,151,d('b'))}${label(122,94,d('t'),'start')}${label(228,151,d('p'))}`
  };
  const aria=key==='count'?`Ilustrasi jumlah; satuan pekerjaan ${countUnit(workUnit)}`:`Ilustrasi bentuk ${key}; satuan dimensi ${u}`;
  return `<svg viewBox="0 0 280 175" role="img" aria-label="${aria}" fill="none" stroke="#527b66" stroke-width="2"><g>${drawings[key]||drawings.rectangle}</g><style>text{fill:#174b41;stroke:none;font:11px Inter,"Segoe UI",Arial,sans-serif;font-weight:600}</style></svg>`;

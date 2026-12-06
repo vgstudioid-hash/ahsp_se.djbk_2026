@@ -217,12 +217,13 @@ test('print workbook follows the requested A4 sequence, orientation, margins and
 
 test('AHS action and transfer icons use the requested palette and cloud concept',async()=>{
  const icon=async name=>readFile(new URL(`../public/icons/${name}.svg`,import.meta.url),'utf8');
- assert.match(await icon('up'),/#35858E/);assert.match(await icon('down'),/#35858E/);
+ for(const name of ['up','down']){const roll=await icon(name);assert.match(roll,/#cfd661/i);assert.match(roll,/#324e90/i);}
  assert.match(await icon('undo'),/#aa5e7a/);assert.match(await icon('redo'),/#aa5e7a/);
  const edit=await icon('edit');assert.match(edit,/#3572EF/);assert.equal((edit.match(/<path/g)||[]).length,1);assert.match(edit,/fill="#fff"/);
  for(const name of ['upload','download']){const transfer=await icon(name);assert.match(transfer,/fill="#fff"/);assert.match(transfer,/A6 6/);assert.match(transfer,/<rect x="1" y="1" width="22" height="22" rx="4"/);}
- for(const name of ['next','previous','indent','outdent']){const direction=await icon(name);assert.match(direction,/#2e91e8/);assert.match(direction,/stroke="#fff"/);}
- assert.match(await icon('print'),/#125650/);
+ for(const name of ['next','previous']){const jump=await icon(name);assert.match(jump,/#324e90/i);assert.match(jump,/stroke="#fff"/);}
+ for(const name of ['indent','outdent']){const indent=await icon(name);assert.match(indent,/#843054/i);assert.match(indent,/stroke="#fff"/);}
+ const print=await icon('print');assert.match(print,/#8bccb9/i);assert.match(print,/#324e90/i);
 });
 
 test('global header is removed, edition moves to every footer, toolbars match and money uses Indonesian separators',async()=>{
@@ -237,16 +238,18 @@ test('global header is removed, edition moves to every footer, toolbars match an
  assert.doesNotMatch(app,/references\.html#library" target="_blank"/);assert.match(references,/href="index\.html#rab" class="brand"/);assert.match(references,/>RAB<span class="brand-bold">Studio/);
  assert.match(server,/relative\.startsWith\('icons\/'\)/);
  assert.match(app,/const fmt = n => new Intl\.NumberFormat\('id-ID'/);assert.match(app,/const rp = n => 'Rp ' \+ fmt\(n\)/);
+ assert.match(app,/const sidebarRoutes=\['project','quantity','recap','rab','catalog','prices','tkdn','assistant'\]/);assert.match(app,/function tkdnPreviewNavigation\(index,total\)/);assert.match(app,/data-action="tkdn-preview-prev"/);assert.match(app,/data-action="tkdn-preview-next"/);assert.doesNotMatch(app,/function tkdnDetailView|function tkdnRecapView/);
+ assert.match(css,/#calculator-table \.calculator-field-label/);assert.match(css,/\.tkdn-preview-progress/);
 });
 
 test('sidebar artwork uses five-sixths scale and the requested distinct reference concepts',async()=>{
  const css=await readFile(new URL('../theme.css',import.meta.url),'utf8'),icons=await readFile(new URL('../menu-icons.js',import.meta.url),'utf8');
  assert.match(css,/#navigation \.sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);assert.match(css,/#navigation \.tkdn-sidebar-menu-icon\{width:23\.3333px;height:23\.3333px/);
  assert.match(icons,/const tkdnPageIcon = body => pageIcon\(body\)\.replace\('class="sidebar-menu-icon"','class="sidebar-menu-icon tkdn-sidebar-menu-icon"'\)/);
- assert.match(icons,/tkdn: tkdnAnalysisIcon/);assert.match(icons,/'tkdn-detail': tkdnDetailIcon/);assert.match(icons,/'tkdn-recap': tkdnRecapIcon/);
- for(const name of ['tkdnAnalysisIcon','tkdnDetailIcon','tkdnRecapIcon'])assert.equal((icons.match(new RegExp(`const ${name} =`,'g'))||[]).length,1);
- const tkdnAnalysis=icons.match(/const tkdnAnalysisIcon = tkdnPageIcon\('([^']+)'\)/)?.[1],tkdnDetail=icons.match(/const tkdnDetailIcon = tkdnPageIcon\('([^']+)'\)/)?.[1],tkdnRecap=icons.match(/const tkdnRecapIcon = tkdnPageIcon\('([^']+)'\)/)?.[1];
- for(const color of ['#5686df','#ed464d'])assert.match(tkdnAnalysis,new RegExp(color,'i'));for(const color of ['#1394d1','#0f7fbd'])assert.match(tkdnDetail,new RegExp(color,'i'));for(const color of ['#7a687e','#ff4b32','#00bf2f','#ffbc12'])assert.match(tkdnRecap,new RegExp(color,'i'));
+ assert.match(icons,/tkdn: tkdnAnalysisIcon/);assert.doesNotMatch(icons,/'tkdn-detail'|'tkdn-recap'|tkdnDetailIcon|tkdnRecapIcon/);
+ assert.equal((icons.match(/const tkdnAnalysisIcon =/g)||[]).length,1);
+ const tkdnAnalysis=icons.match(/const tkdnAnalysisIcon = tkdnPageIcon\('([^']+)'\)/)?.[1];
+ for(const color of ['#5686df','#ed464d'])assert.match(tkdnAnalysis,new RegExp(color,'i'));
  for(const old of ['#d2a05f','#6d9fc5','#d96f7a','#c9787d','#8ea675','#d9b469'])assert.doesNotMatch(icons,new RegExp(old,'i'));
  for(const project of ['#ff4b50','#f2385a','fill="#fff"'])assert.match(icons,new RegExp(project,'i'));
  for(const quantity of ['#e95c61','#85b53b','#3c4857','#e5ad21'])assert.match(icons,new RegExp(quantity,'i'));
