@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=d5242d8b04e1")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=d5242d8b04e1")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=d5242d8b04e1")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=095689cd9c25")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=095689cd9c25")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=095689cd9c25")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=d5242d8b04e1")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=095689cd9c25")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=d5242d8b04e1")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=095689cd9c25")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -826,11 +826,11 @@ button.project-entry-choice.symbol-direction[data-action="import-project"] .entr
 }
 }
 
-/* Desktop sidebar rests as an icon rail and expands over the page on hover/focus. */
+/* Desktop sidebar rests as an icon rail and expands beside the page on hover/focus. */
 @media screen and (min-width:761px){
 :root{--sidebar-rail:72px}
 .sidebar{width:var(--sidebar-rail);padding:30px 10px 20px;overflow-x:hidden;transition:width .18s ease,box-shadow .18s ease;box-shadow:1px 0 0 #52624e}
-.workspace{margin-left:var(--sidebar-rail);max-width:calc(100vw - var(--sidebar-rail))}
+.workspace{margin-left:var(--sidebar-rail);max-width:calc(100vw - var(--sidebar-rail));transition:margin-left .18s ease,max-width .18s ease}
 .sidebar:is(:hover,:focus-within){width:var(--sidebar);box-shadow:8px 0 24px #14271f2e}
 .sidebar .brand{width:max-content;min-height:48px;justify-content:flex-start;gap:0}
 .sidebar .brand-mark{flex:0 0 43px;margin-left:4px}
@@ -888,12 +888,17 @@ body>:is(button.balloon-control,a.balloon-control):hover:not(:disabled){backgrou
 @media screen and (min-width:761px){
 :root{--sidebar-expanded:280px}
 .sidebar:is(:hover,:focus-within){width:var(--sidebar-expanded)}
+.sidebar:is(:hover,:focus-within)~.workspace{margin-left:var(--sidebar-expanded);max-width:calc(100vw - var(--sidebar-expanded))}
 .sidebar:is(:hover,:focus-within) .brand>span:last-child{max-width:190px}
 #navigation a{position:relative}
 .sidebar:not(:hover):not(:focus-within) #navigation a>span:not(.nav-symbol){box-sizing:border-box;width:0!important;min-width:0!important;max-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;border:0!important}
 .sidebar:is(:hover,:focus-within) #navigation a>.nav-symbol+span{box-sizing:border-box;flex:1 1 auto;max-width:none;min-width:0;white-space:normal;overflow-wrap:anywhere;overflow:visible;opacity:1}
 .sidebar:is(:hover,:focus-within) #navigation a>.nav-count{box-sizing:border-box;flex:0 0 auto;max-width:32px;min-width:20px;margin-left:auto;padding:2px 5px;opacity:1;overflow:visible}
 .sidebar:is(:hover,:focus-within) #navigation a>.nav-lock{box-sizing:border-box;flex:0 0 20px;max-width:20px;min-width:20px;margin-left:auto;opacity:1;overflow:visible}
+}
+
+@media screen and (min-width:761px) and (max-width:1000px){
+.sidebar:is(:hover,:focus-within)~.workspace .ahs-grid{grid-template-columns:1fr}
 }
 
 @media screen and (max-width:760px){
