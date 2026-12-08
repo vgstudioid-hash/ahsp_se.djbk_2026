@@ -1,5 +1,6 @@
 import {pageMenuIcons} from './menu-icons.js';
 import { initButtonNavigation } from './button-navigation.js';
+import { initPersistentSidebar } from './sidebar-toggle.js';
 import { normalize } from './search-core.js';
 
 const icons = {
@@ -141,6 +142,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='title-filter'){titleQuery=e.target.value;renderCards();}});
 document.addEventListener('submit',e=>{if(e.target.id==='search-form'){e.preventDefault();const q=new FormData(e.target).get('q').trim();if(q.length<2){toast('Masukkan minimal dua karakter.');return;}const hash=`#search?q=${encodeURIComponent(q)}`;if(location.hash===hash)runSearch(q);else location.hash=hash;}});
+initPersistentSidebar();
 $('#menu-button').innerHTML=icon('menu');const quickSearchIcon=$('#quick-search-icon');if(quickSearchIcon)quickSearchIcon.innerHTML=icon('search');$('#close-reader').innerHTML=icon('close');$('#bookmark-page').innerHTML=icon('bookmark');$('#reader-download').innerHTML=icon('download');$('#reader-external').innerHTML=icon('external');
 $('#menu-button').onclick=()=>{const open=$('#sidebar').classList.toggle('open');$('#nav-overlay').hidden=!open;$('#menu-button').setAttribute('aria-expanded',open);};$('#nav-overlay').onclick=closeMenu;
 const openQuickSearch=()=>{if(route()!=='search')location.hash='#search';setTimeout(()=>$('#search-input')?.focus(),0);};const quickSearch=$('#quick-search');if(quickSearch)quickSearch.onclick=openQuickSearch;
