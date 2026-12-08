@@ -1,6 +1,6 @@
 # Versi aplikasi dikunci pengguna
 
-Instruksi eksplisit pengguna, ditegaskan 6 Desember 2026: versi aplikasi saat ini **dikunci**. Baseline terkunci adalah build **095689cd9c25**, commit sumber **0f60262**, dan commit deployment **06b20a8**.
+Instruksi eksplisit pengguna, ditegaskan 8 Desember 2026: versi aplikasi saat ini **dikunci**. Baseline terkunci adalah build **c6c6711524d3**, commit sumber **0a5a474**, dan commit deployment **4781545**.
 
 - Jangan mengubah kode, data, UX/UI, aset, konfigurasi, dokumentasi produk, maupun deployment tanpa instruksi pengguna yang memuat kode persis **`[UNLOCK]`**, atau **`[ACCEPT]`** untuk menyetujui usulan konkret yang sebelumnya sudah dibahas.
 - Permintaan yang tidak memuat `[UNLOCK]` atau `[ACCEPT]` hanya mengizinkan jawaban, diskusi, usulan, atau pemeriksaan read-only. Jangan membuat commit atau deployment.
@@ -13,7 +13,7 @@ Instruksi eksplisit pengguna, ditegaskan 6 Desember 2026: versi aplikasi saat in
 
 Instruksi eksplisit pengguna, ditegaskan 14 November 2026: **jangan pernah mengubah UX/UI kecuali pengguna meminta penyesuaian atau koreksi tersebut.**
 
-Acuan terkunci adalah build **095689cd9c25**, implementasi pada commit **0f60262**. Berlaku untuk seluruh halaman, sidebar, dialog, tabel, hasil responsif, dan interaksi aplikasi.
+Acuan terkunci adalah build **c6c6711524d3**, implementasi pada commit **0a5a474**. Berlaku untuk seluruh halaman, sidebar, dialog, tabel, hasil responsif, dan interaksi aplikasi.
 
 - Pertahankan tata letak, hierarki, font, ukuran, warna, ikon, jarak, posisi, bentuk tombol, teks kontrol, efek interaksi, navigasi, dan perilaku freeze yang sudah disetujui.
 - Ketika pengguna meminta perubahan UX/UI, ubah hanya elemen dan perilaku yang termasuk permintaan itu. Permintaan koreksi satu bagian tidak membuka izin untuk merancang ulang atau menyeragamkan bagian lain.
