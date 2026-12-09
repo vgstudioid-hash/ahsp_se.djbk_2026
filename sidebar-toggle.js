@@ -1,4 +1,5 @@
 export const sidebarStateKey = 'rab-studio-sidebar-expanded';
+let applySidebarState;
 
 function storedSidebarState() {
   try {
@@ -30,8 +31,14 @@ export function initPersistentSidebar() {
     if (persist) persistSidebarState(expanded);
   };
 
+  applySidebarState = apply;
+
   apply(storedSidebarState());
   toggle.addEventListener('click', () => {
     apply(!sidebar.classList.contains('sidebar-pinned'), true);
   });
+}
+
+export function setSidebarExpanded(expanded, persist = false) {
+  applySidebarState?.(Boolean(expanded), persist);
 }
