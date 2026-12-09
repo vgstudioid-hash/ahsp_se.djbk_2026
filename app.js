@@ -1,7 +1,7 @@
-import {pageMenuIcons} from './menu-icons.c6c6711524d3.js';
-import { initButtonNavigation } from './button-navigation.c6c6711524d3.js';
-import { initPersistentSidebar } from './sidebar-toggle.c6c6711524d3.js';
-import { normalize } from './search-core.c6c6711524d3.js';
+import {pageMenuIcons} from './menu-icons.a3f3bd4902bf.js';
+import { initButtonNavigation } from './button-navigation.a3f3bd4902bf.js';
+import { initPersistentSidebar } from './sidebar-toggle.a3f3bd4902bf.js';
+import { normalize } from './search-core.a3f3bd4902bf.js';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
@@ -49,10 +49,13 @@ function toggleSaved(id, page=1) {
   if (readerDoc) updateReaderBookmark();
   if (location.hash.startsWith('#saved')) render();
 }
-function route() { return (location.hash.slice(1).split('?')[0] || 'home'); }
+function route() {
+  const value = location.hash.slice(1).split('?')[0] || 'home';
+  return ['home','library','fields','saved','search'].includes(value) ? value : 'home';
+}
 const names = { home: 'Ikhtisar', library: 'Pustaka Dokumen', fields: 'Bidang Pekerjaan', saved: 'Tersimpan', search: 'Pencarian' };
 function updateNav() {
-  $('#navigation').innerHTML = [['project','Informasi Umum'],['quantity','Quantity Pekerjaan'],['recap','Rekapitulasi RAB'],['rab','Rencana Anggaran Biaya (RAB)'],['catalog','Analisa Harga Satuan (AHS)'],['prices','Harga Satuan Dasar (HSD)']].map(([r,label])=>`<a href="index.html#${r}"><span class="nav-symbol">${pageMenuIcons[r]}</span><span>${label}</span></a>`).join('')+`<a href="#library" class="active" aria-current="page"><span class="nav-symbol">${pageMenuIcons.pustaka}</span><span>Dasar-dasar Perhitungan (Pustaka)</span></a>`;
+  $('#navigation').innerHTML = [['project','Informasi Umum'],['quantity','Quantity Pekerjaan'],['recap','Rekapitulasi RAB'],['rab','Rencana Anggaran Biaya (RAB)'],['catalog','Analisa Harga Satuan (AHS)'],['prices','Harga Satuan Dasar (HSD)']].map(([r,label])=>`<a href="index.html#${r}"><span class="nav-symbol">${pageMenuIcons[r]}</span><span>${label}</span></a>`).join('')+`<a href="#home" class="active" aria-current="page"><span class="nav-symbol">${pageMenuIcons.pustaka}</span><span>Dasar-dasar Perhitungan (Pustaka)</span></a>`;
   const breadcrumb=$('#breadcrumb-current');if(breadcrumb)breadcrumb.textContent = names[route()] || names.home;
 }
 function blueprint() {
@@ -81,7 +84,7 @@ function runSearch(q) {
   $('#search-input').value=q;
   if (q.trim().length<2) { $('#search-results').innerHTML='<div class="empty-state">Masukkan minimal dua karakter untuk mulai mencari.</div>'; return; }
   if (!worker) {
-    worker=new Worker(new URL('./search-worker.c6c6711524d3.js', import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./search-worker.a3f3bd4902bf.js', import.meta.url),{type:'module'});
     worker.onmessage=({data})=>{
       if(data.id!==searchId || route()!=='search') return;
       const total=data.groups.reduce((n,g)=>n+g.total,0); const query=new URLSearchParams(location.hash.split('?')[1]).get('q')||'';
