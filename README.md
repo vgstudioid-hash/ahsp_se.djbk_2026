@@ -2,7 +2,7 @@
 
 **UX/UI DIKUNCI — ditegaskan pengguna pada 14 November 2026. Acuan: build d26ee01e41a9 (commit 1f7098e). Jangan mengubah UX/UI kecuali pengguna secara eksplisit meminta penyesuaian atau koreksi. Batasi perubahan hanya pada bagian yang diminta; bagian lainnya tetap dipertahankan. Aturan lintas tugas tercatat di [AGENTS.md](AGENTS.md).**
 
-Aplikasi penyusunan Rencana Anggaran Biaya (RAB) berbahasa Indonesia berdasarkan analisis dalam PDF SE DJBK No. 47 Tahun 2026 yang diunggah pengguna. Halaman utama adalah lembar perhitungan proyek. Pustaka PDF dipertahankan sebagai fitur pendukung pada `references.html`.
+Aplikasi penyusunan Rencana Anggaran Biaya (RAB) berbahasa Indonesia berdasarkan analisis dalam PDF SE DJBK No. 47 Tahun 2026 yang diunggah pengguna. Halaman utama adalah beranda pengantar alur kerja; lembar perhitungan dibuka setelah pengguna memilih atau membuat proyek. Pustaka PDF dipertahankan sebagai fitur pendukung pada `references.html`, dengan Ikhtisar sebagai halaman awalnya.
 
 ## Menjalankan
 
@@ -19,7 +19,7 @@ Gunakan checkout yang ada; tugas cloud sudah terisolasi sehingga tidak perlu Git
 
 ## Alur penyusunan RAB
 
-1. Buka Informasi Umum, pilih Project Baru atau Impor Project, lalu lengkapi Nama Pekerjaan, MA, Sub MA, Unit Kerja, Tahun, dan Pagu Anggaran. Tombol Lanjut terkunci sampai seluruh isian valid.
+1. Dari Beranda pilih **Mulai pekerjaan**, lalu pada Informasi Umum pilih Project Baru atau Impor Project dan lengkapi Nama Pekerjaan, MA, Sub MA, Unit Kerja, Tahun, serta Pagu Anggaran. Tombol Lanjut terkunci sampai seluruh isian valid.
 2. Tambah lingkup pekerjaan atau klik **+ Tambah uraian pekerjaan**. Ketik uraian langsung, pilih AHS pada barisnya, lalu isi volume hasil pengukuran. Tingkat WBS A → 1 → a → • dapat dipilih pada kolom NO; nomor diperbarui mengikuti urutan baris.
 3. Isi harga dasar upah, bahan, dan peralatan di menu Harga Dasar atau impor CSV. Daftar harga daerah/proyek pengguna masih menunggu unggahan; tidak ada harga contoh PDF yang dipakai otomatis.
 4. Periksa rincian analisis dan sumber PDF. Kelola biaya penerapan SMKK pada bagian terakhir halaman AHS; nilainya tersambung ke lingkup level 1 di RAB.
@@ -280,7 +280,9 @@ Deploy mempertahankan berkas JS/CSS berpenanda versi, sehingga HTML atau modul y
 
 ### Kunci ruang kerja sebelum memilih proyek
 
-Setiap sesi halaman dimulai di **Informasi Umum Pekerjaan**. Pilih Project Baru, Impor Project, atau proyek tersimpan. Menu kerja (termasuk Pustaka) baru aktif setelah ketujuh isian wajib valid. Membuka hash halaman kerja langsung juga kembali ke pilihan/formulir informasi; menu terkunci diberi `aria-disabled`, penanda gembok dan dikeluarkan dari urutan Tab. Tombol mulai/impor serta formulir tetap dapat digunakan. Mengosongkan informasi wajib atau membuat proyek baru mengunci kembali ruang kerja; tidak menghapus data proyek lama. Pembukaan ulang halaman meminta pemilihan proyek kembali.
+Setiap sesi halaman dimulai di **Beranda RAB Studio**. Tombol Mulai pekerjaan membuka **Informasi Umum Pekerjaan** untuk memilih Project Baru, Impor Project, atau proyek tersimpan; tombol Ikhtisar Pustaka membuka beranda referensi. Menu kerja baru aktif setelah ketujuh isian wajib valid. Membuka hash halaman kerja langsung juga kembali ke pilihan/formulir informasi; menu terkunci diberi `aria-disabled`, penanda gembok dan dikeluarkan dari urutan Tab. Tombol mulai/impor serta formulir tetap dapat digunakan. Mengosongkan informasi wajib atau membuat proyek baru mengunci kembali ruang kerja; tidak menghapus data proyek lama. Pembukaan ulang halaman meminta pemilihan proyek kembali.
+
+Tipografi layar memakai skala bersama 11–32 px untuk keterangan, isi, judul kartu, judul bagian, dan judul halaman; judul utama Beranda dibatasi 36 px. Pustaka mengikuti skala yang sama pada seluruh breakpoint agar label, kartu, metadata, dan hasil pencarian tetap terbaca. Pada ponsel, drawer navigasi dan lapisan redup berada di atas judul sticky serta tabel, sehingga konten halaman tidak menembus drawer saat menggulir.
 
 HTML hasil build menyertakan pemuat inline yang mengambil `build-info.json` tanpa cache sebelum memuat CSS dan modul utama. Manifest divalidasi terhadap nama aset yang diizinkan; bila manifest tidak tersedia, aset bawaan HTML digunakan. Nomor versi yang benar-benar dimuat ditampilkan di footer. Ini membantu pemeriksaan versi publik tanpa menghapus penyimpanan proyek pengguna.
 

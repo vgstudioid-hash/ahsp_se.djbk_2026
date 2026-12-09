@@ -243,11 +243,21 @@ test('global header is removed, edition moves to every footer, toolbars match an
  for(const script of [app,library]){assert.match(script,/import \{ initPersistentSidebar \} from '\.\/sidebar-toggle\.js'/);assert.match(script,/initPersistentSidebar\(\)/);}
  assert.match(sidebarToggle,/rab-studio-sidebar-expanded/);assert.match(sidebarToggle,/localStorage\.getItem\(sidebarStateKey\)/);assert.match(sidebarToggle,/localStorage\.setItem\(sidebarStateKey, String\(expanded\)\)/);assert.match(sidebarToggle,/classList\.toggle\('sidebar-pinned', expanded\)/);assert.match(sidebarToggle,/aria-expanded/);
  assert.match(app,/pinned=table\.matches\('\.workbook-hsd,\.resource-sheet'\)\?0:innerWidth<=760\?1:2/);assert.match(menu,/preserveAspectRatio="xMidYMid meet"/);
- assert.doesNotMatch(app,/references\.html#library" target="_blank"/);assert.match(references,/href="index\.html#rab" class="brand"/);assert.match(references,/>RAB<span class="brand-bold">Studio/);
+ assert.doesNotMatch(app,/references\.html#library" target="_blank"/);assert.match(references,/href="index\.html#home" class="brand"/);assert.match(references,/>RAB<span class="brand-bold">Studio/);
  assert.match(server,/relative\.startsWith\('icons\/'\)/);assert.match(server,/'sidebar-toggle\.js'/);
  assert.match(app,/const fmt = n => new Intl\.NumberFormat\('id-ID'/);assert.match(app,/const rp = n => 'Rp ' \+ fmt\(n\)/);
  assert.match(app,/const sidebarRoutes=\['project','quantity','recap','rab','catalog','prices','tkdn','assistant'\]/);assert.match(app,/function tkdnPreviewNavigation\(index,pages\)/);for(const page of ['analysis','detail','recap'])assert.match(app,new RegExp(`tkdn-preview-${page}`));assert.match(app,/data-action="tkdn-preview-\$\{page\.key\}"/);assert.doesNotMatch(app,/function tkdnDetailView|function tkdnRecapView/);
  assert.match(app,/function quantityWorkList\(p\)/);assert.match(app,/data-quantity-work=/);assert.match(css,/#calculator-table \.calculator-field-label/);assert.match(css,/\.tkdn-preview-tab\[aria-current="page"\]/);assert.doesNotMatch(css,/\.tkdn-preview-progress/);
+});
+
+test('home routes, Pustaka Ikhtisar entry, mobile drawer layering and shared type scale stay connected',async()=>{
+ const index=await readFile(new URL('../index.html',import.meta.url),'utf8'),references=await readFile(new URL('../references.html',import.meta.url),'utf8'),app=await readFile(new URL('../rab-app.js',import.meta.url),'utf8'),library=await readFile(new URL('../app.js',import.meta.url),'utf8'),css=await readFile(new URL('../theme.css',import.meta.url),'utf8');
+ assert.match(index,/href="#home" class="brand"/);assert.match(references,/href="index\.html#home" class="brand"/);
+ assert.match(app,/function view\(\).*\['home','project','quantity','recap','rab','catalog','prices','tkdn','assistant'\].*\?route:'home'/);
+ assert.match(app,/function homeView\(\)/);assert.match(app,/Rencanakan\. Hitung\. Wujudkan\./);assert.match(app,/href="#project"/);assert.match(app,/href="references\.html#home"/);
+ assert.match(app,/!\['home','project'\]\.includes\(requested\)/);assert.match(app,/main\.classList\.toggle\('home-page',v==='home'\)/);assert.match(app,/v==='home'\?homeView\(\)/);
+ assert.match(library,/\['home','library','fields','saved','search'\]\.includes\(value\) \? value : 'home'/);assert.match(library,/href="#home" class="active"/);
+ assert.match(css,/--type-caption:11px/);assert.match(css,/--type-page:32px/);assert.match(css,/\.app-home\{/);assert.match(css,/\.sidebar\{z-index:80\}/);assert.match(css,/\.nav-overlay\{z-index:79\}/);assert.match(css,/\.floating-mobile-menu\{z-index:82\}/);
 });
 
 test('sidebar artwork uses five-sixths scale and the requested distinct reference concepts',async()=>{
