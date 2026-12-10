@@ -19,7 +19,7 @@ Gunakan checkout yang ada; tugas cloud sudah terisolasi sehingga tidak perlu Git
 
 ## Alur penyusunan RAB
 
-1. Dari Beranda pilih **Mulai pekerjaan**, lalu pada Informasi Umum pilih Project Baru atau Impor Project dan lengkapi Nama Pekerjaan, MA, Sub MA, Unit Kerja, Tahun, serta Pagu Anggaran. Tombol Lanjut terkunci sampai seluruh isian valid.
+1. Dari Beranda pilih **Mulai Rencanakan**, lalu pada Informasi Umum pilih Project Baru atau Impor Project dan lengkapi Nama Pekerjaan, MA, Sub MA, Unit Kerja, Tahun, serta Pagu Anggaran. Tombol Lanjut terkunci sampai seluruh isian valid.
 2. Tambah lingkup pekerjaan atau klik **+ Tambah uraian pekerjaan**. Ketik uraian langsung, pilih AHS pada barisnya, lalu isi volume hasil pengukuran. Tingkat WBS A → 1 → a → • dapat dipilih pada kolom NO; nomor diperbarui mengikuti urutan baris.
 3. Isi harga dasar upah, bahan, dan peralatan di menu Harga Dasar atau impor CSV. Daftar harga daerah/proyek pengguna masih menunggu unggahan; tidak ada harga contoh PDF yang dipakai otomatis.
 4. Periksa rincian analisis dan sumber PDF. Kelola biaya penerapan SMKK pada bagian terakhir halaman AHS; nilainya tersambung ke lingkup level 1 di RAB.
@@ -280,7 +280,7 @@ Deploy mempertahankan berkas JS/CSS berpenanda versi, sehingga HTML atau modul y
 
 ### Kunci ruang kerja sebelum memilih proyek
 
-Setiap sesi halaman dimulai di **Beranda RAB Studio**. Tombol Mulai pekerjaan membuka **Informasi Umum Pekerjaan** untuk memilih Project Baru, Impor Project, atau proyek tersimpan; tombol Ikhtisar Pustaka membuka beranda referensi. Menu kerja baru aktif setelah ketujuh isian wajib valid. Membuka hash halaman kerja langsung juga kembali ke pilihan/formulir informasi; menu terkunci diberi `aria-disabled`, penanda gembok dan dikeluarkan dari urutan Tab. Tombol mulai/impor serta formulir tetap dapat digunakan. Mengosongkan informasi wajib atau membuat proyek baru mengunci kembali ruang kerja; tidak menghapus data proyek lama. Pembukaan ulang halaman meminta pemilihan proyek kembali.
+Setiap sesi halaman dimulai di **Beranda RAB Studio**. Tombol Mulai Rencanakan membuka **Informasi Umum Pekerjaan** untuk memilih Project Baru, Impor Project, atau proyek tersimpan. Akses Pustaka tetap tersedia melalui sidebar setelah informasi wajib lengkap. Menu kerja baru aktif setelah ketujuh isian wajib valid. Membuka hash halaman kerja langsung juga kembali ke pilihan/formulir informasi; menu terkunci diberi `aria-disabled`, penanda gembok dan dikeluarkan dari urutan Tab. Tombol mulai/impor serta formulir tetap dapat digunakan. Mengosongkan informasi wajib atau membuat proyek baru mengunci kembali ruang kerja; tidak menghapus data proyek lama. Pembukaan ulang halaman meminta pemilihan proyek kembali.
 
 Tipografi layar memakai skala bersama 11–32 px untuk keterangan, isi, judul kartu, judul bagian, dan judul halaman; judul utama Beranda dibatasi 36 px. Pustaka mengikuti skala yang sama pada seluruh breakpoint agar label, kartu, metadata, dan hasil pencarian tetap terbaca. Pada ponsel, drawer navigasi dan lapisan redup berada di atas judul sticky serta tabel, sehingga konten halaman tidak menembus drawer saat menggulir.
 
@@ -368,7 +368,7 @@ Setiap fungsi memakai satu aset ikon kanonik di seluruh aplikasi: next/previous,
 
 Pada desktop, sidebar beristirahat sebagai rail 72 px yang hanya menampilkan ikon. Beranda selalu dimulai dengan rail tertutup. Tombol transparan berada sepenuhnya di tengah rail ketika tertutup dan tetap di dalam sisi kanan panel ketika terbuka; arah panah beranimasi mengikuti statusnya. Pilihan pengguna pada halaman kerja disimpan di browser dan bidang kerja ikut bergeser agar tidak tertutup sidebar. Pada layar sampai 760 px, sidebar tetap memakai drawer dan tombol menu seperti sebelumnya.
 
-Splash RAB Studio memakai identitas logo berukuran besar di bagian atas. Keterangan, judul, deskripsi, dan tombol masuk memakai ukuran teks ringkas serta diletakkan proporsional di bagian bawah bidang kiri, sementara ringkasan tiga tahap tetap berada di bidang kanan.
+Splash RAB Studio memakai identitas logo berukuran besar di bagian atas dengan wordmark yang hampir setinggi simbol. Blok “Rencanakan | Hitung | Wujudkan” dinaikkan sejajar dengan kartu Informasi, dan hanya menyediakan tombol Mulai Rencanakan. Kredit aplikasi ditempatkan di tengah bagian bawah dalam box splash. Saat rail tertutup, susunan ikon sidebar dimulai lebih tinggi tanpa mengubah tata letak panel terbuka.
 
 Rail memakai ikon 24 px dengan pusat yang sama dan membuka panel 280 px agar seluruh label terbaca. Pada layar sampai 760 px, tabel mempertahankan hanya kolom pertama sebagai kolom beku sehingga scroll horizontal benar-benar membuka kolom berikutnya; header sticky berhenti di bawah tombol menu. Tampilan layar memakai putih `#ffffff` sebagai warna dominan, didampingi Gray `#f4f4f4`, Yellow `#ffde68`, Orange `#ffb018`, Teal `#00beaa`, Dark Teal `#007f78`, dan Dark Forest `#203233`; warna merah tetap khusus tindakan destruktif dan status kesalahan.
 

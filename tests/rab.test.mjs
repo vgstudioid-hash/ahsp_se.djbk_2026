@@ -250,14 +250,15 @@ test('global header is removed, edition moves to every footer, toolbars match an
  assert.match(app,/function quantityWorkList\(p\)/);assert.match(app,/data-quantity-work=/);assert.match(css,/#calculator-table \.calculator-field-label/);assert.match(css,/\.tkdn-preview-tab\[aria-current="page"\]/);assert.doesNotMatch(css,/\.tkdn-preview-progress/);
 });
 
-test('home routes, Pustaka Ikhtisar entry, mobile drawer layering and shared type scale stay connected',async()=>{
+test('home routes, compact splash content, mobile drawer layering and shared type scale stay connected',async()=>{
  const index=await readFile(new URL('../index.html',import.meta.url),'utf8'),references=await readFile(new URL('../references.html',import.meta.url),'utf8'),app=await readFile(new URL('../rab-app.js',import.meta.url),'utf8'),library=await readFile(new URL('../app.js',import.meta.url),'utf8'),css=await readFile(new URL('../theme.css',import.meta.url),'utf8');
+ const home=app.slice(app.indexOf('function homeFooter'),app.indexOf('function header'));
  assert.match(index,/href="#home" class="brand"/);assert.match(references,/href="index\.html#home" class="brand"/);
  assert.match(app,/function view\(\).*\['home','project','quantity','recap','rab','catalog','prices','tkdn','assistant'\].*\?route:'home'/);
- assert.match(app,/function homeView\(\)/);assert.match(app,/Rencanakan\. Hitung\. Wujudkan\./);assert.match(app,/href="#project"/);assert.match(app,/href="references\.html#home"/);assert.match(app,/class="app-home-brand"/);assert.match(app,/class="app-home-message"/);assert.match(app,/if\(v==='home'\)setSidebarExpanded\(false,true\)/);
+ assert.match(home,/function homeView\(\)/);assert.match(home,/Rencanakan .*\|.* Hitung .*\|.* Wujudkan/);assert.match(home,/href="#project"[^>]*>Mulai Rencanakan</);assert.doesNotMatch(home,/references\.html#home|Ikhtisar Pustaka/);assert.match(home,/class="app-home-brand"/);assert.match(home,/class="app-home-message"/);assert.match(home,/class="app-home-footer"/);assert.match(app,/if\(v==='home'\)setSidebarExpanded\(false,true\)/);
  assert.match(app,/!\['home','project'\]\.includes\(requested\)/);assert.match(app,/main\.classList\.toggle\('home-page',v==='home'\)/);assert.match(app,/v==='home'\?homeView\(\)/);
  assert.match(library,/\['home','library','fields','saved','search'\]\.includes\(value\) \? value : 'home'/);assert.match(library,/href="#home" class="active"/);
- assert.match(css,/--type-caption:11px/);assert.match(css,/--type-page:32px/);assert.match(css,/\.app-home\{/);assert.match(css,/\.app-home-brand-mark\{[^}]*width:88px;height:92px/);assert.match(css,/\.app-home-message\{[^}]*margin-top:auto/);assert.match(css,/\.app-home h1\{[^}]*font-size:clamp\(27px,2\.4vw,30px\)/);assert.match(css,/\.sidebar\{z-index:80\}/);assert.match(css,/\.nav-overlay\{z-index:79\}/);assert.match(css,/\.floating-mobile-menu\{z-index:82\}/);
+ assert.match(css,/--type-caption:11px/);assert.match(css,/--type-page:32px/);assert.match(css,/\.app-home\{/);assert.match(css,/\.app-home-brand-mark\{[^}]*width:88px;height:92px/);assert.match(css,/\.app-home-brand-name\{[^}]*font-size:27px/);assert.match(css,/\.app-home-message\{[^}]*margin-top:44px/);assert.match(css,/\.app-home-flow\{[^}]*margin-top:136px/);assert.match(css,/\.app-home-footer\{[^}]*grid-column:1\/-1/);assert.match(css,/\.sidebar:not\(\.sidebar-pinned\) #navigation\{margin-top:54px\}/);assert.match(css,/\.app-home h1\{[^}]*font-size:clamp\(27px,2\.4vw,30px\)/);assert.match(css,/\.sidebar\{z-index:80\}/);assert.match(css,/\.nav-overlay\{z-index:79\}/);assert.match(css,/\.floating-mobile-menu\{z-index:82\}/);
 });
 
 test('sidebar artwork uses five-sixths scale and the requested distinct reference concepts',async()=>{
