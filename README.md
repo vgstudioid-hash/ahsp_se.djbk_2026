@@ -19,7 +19,7 @@ Gunakan checkout yang ada; tugas cloud sudah terisolasi sehingga tidak perlu Git
 
 ## Alur penyusunan RAB
 
-1. Dari Beranda pilih **Mulai Rencanakan**, lalu pada Informasi Umum pilih Project Baru atau Impor Project dan lengkapi Nama Pekerjaan, MA, Sub MA, Unit Kerja, Tahun, serta Pagu Anggaran. Tombol Lanjut terkunci sampai seluruh isian valid.
+1. Dari Beranda pilih **Mulai Rencanakan**, lalu pada Informasi Umum pilih Proyek Baru atau Impor Cadangan dan lengkapi Nama Pekerjaan, MA, Sub MA, Unit Kerja, Tahun, serta Pagu Anggaran. Tombol Lanjut terkunci sampai seluruh isian valid.
 2. Tambah lingkup pekerjaan atau klik **+ Tambah uraian pekerjaan**. Ketik uraian langsung, pilih AHS pada barisnya, lalu isi volume hasil pengukuran. Tingkat WBS A → 1 → a → • dapat dipilih pada kolom NO; nomor diperbarui mengikuti urutan baris.
 3. Isi harga dasar upah, bahan, dan peralatan di menu Harga Dasar atau impor CSV. Daftar harga daerah/proyek pengguna masih menunggu unggahan; tidak ada harga contoh PDF yang dipakai otomatis.
 4. Periksa rincian analisis dan sumber PDF. Kelola biaya penerapan SMKK pada bagian terakhir halaman AHS; nilainya tersambung ke lingkup level 1 di RAB.
@@ -197,11 +197,11 @@ Pada Informasi Umum, satu tombol **Lanjut → Rencana Anggaran Biaya (RAB)** ber
 Build statis memberi penanda versi deterministik pada nama CSS dan seluruh modul JavaScript, termasuk dependensi dan worker pencarian. HTML menunjuk ke aset ber-versi; `dist/build-info.json` mencatat ID build dan pemetaan nama file. Jalur aset lama tetap tersedia selama perpindahan publikasi. Jika browser masih menampilkan HTML sebelumnya, buka `/?v=<buildId>#project` pada situs untuk mengambil HTML terbaru. Jangan menghapus data situs/localStorage karena proyek disimpan di sana.
 
 
-## Informasi Umum — pilihan Project dan blangko wajib
+## Informasi Umum — pilihan proyek dan blangko wajib
 
-Saat membuka **Informasi Umum**, pengguna melihat dua pilihan **Project Baru** dan **Impor Project**. Project tersimpan yang sudah diberi nama tetap dapat dibuka dari pilihan project tersimpan. Ikon Project Baru dan Impor memakai gaya garis hijau seperti ikon sidebar, tanpa latar gradasi.
+Saat membuka **Informasi Umum**, pengguna melihat dua pilihan **Proyek Baru** dan **Impor Cadangan**. Proyek tersimpan yang sudah diberi nama tetap dapat dibuka dari pilihan proyek tersimpan. Ikon Proyek Baru dan Impor memakai gaya garis hijau seperti ikon sidebar, tanpa latar gradasi.
 
-Project Baru membuka blangko kosong tanpa mengisi nama atau tahun otomatis. Form memiliki tujuh isian wajib:
+Proyek Baru membuka blangko kosong tanpa mengisi nama atau tahun otomatis. Form memiliki tujuh isian wajib:
 
 1. Nama Pekerjaan
 2. MA (tepat 4 angka, mempertahankan nol di depan)
@@ -217,11 +217,11 @@ Tombol **Lanjut → Rencana Anggaran Biaya (RAB)** berada di kanan bawah dan ben
 
 Impor cadangan JSON membuka form dengan data impor. Data baru ini disimpan pada kolom `ma`, `subMa`, `workUnit`, dan `budget` bersama nama/tahun, serta ikut pada backup dan keluaran RAB/rekap. Cadangan lama tetap dapat diimpor; isian tambahan yang belum ada dibiarkan kosong sehingga Lanjut terkunci sampai pengguna melengkapinya. Data lama seperti AHS, Quantity, harga, lokasi, dan pajak tetap dipertahankan. Pagu adalah informasi anggaran dan tidak otomatis mengubah nilai pekerjaan.
 
-Unit Kerja menggunakan dropdown dari `public/data/work-units.json`: Unit Wilayah I, II, III, IV, V, VI, VII; Divisi Pengendalian Mutu Teknik; dan Divisi Operasi dan Pemerliharaan Sumber Daya Air / Listrik (mengikuti penulisan yang diberikan pengguna). Daftar dapat ditambah pada file tersebut dan dibuild ulang. Tidak ada pilihan bebas pada dropdown; Unit Kerja dari berkas lama yang belum terdaftar tetap ditampilkan sebagai data tersimpan tetapi harus dipilih ulang sebelum Lanjut aktif. Versi build dan permintaan daftar memperhitungkan perubahan file Unit Kerja untuk menghindari daftar lama dari cache.
+Unit Kerja menggunakan dropdown dari `public/data/work-units.json`: Unit Wilayah I, II, III, IV, V, VI, VII; Divisi Pengendalian Mutu Teknik; dan Divisi Operasi dan Pemerliharaan Sumber Daya Air / Listrik (mengikuti penulisan yang diberikan pengguna). Nama pilihan yang sangat panjang diringkas hanya pada tampilan dropdown agar tidak melewati batas kolom; nilai lengkap tetap disimpan, diekspor, dicadangkan, dan tersedia pada atribut judul. Daftar dapat ditambah pada file tersebut dan dibuild ulang. Tidak ada pilihan bebas pada dropdown; Unit Kerja dari berkas lama yang belum terdaftar tetap ditampilkan sebagai data tersimpan tetapi harus dipilih ulang sebelum Lanjut aktif. Versi build dan permintaan daftar memperhitungkan perubahan file Unit Kerja untuk menghindari daftar lama dari cache.
 
-Kategori Program disimpan pada `programCategory` dan ikut pada cadangan, CSV RAB/rekap, serta kepala dokumen cetak. Project lama yang belum memiliki kategori tetap dapat dibuka, tetapi Lanjut menunggu kategori dipilih. MA/Sub MA berbentuk input teks numerik maksimal 4 karakter, tetap mempertahankan nol depan dan berdampingan dalam setengah kolom, termasuk pada ponsel.
+Kategori Program disimpan pada `programCategory` dan ikut pada cadangan, CSV RAB/rekap, serta kepala dokumen cetak. Proyek lama yang belum memiliki kategori tetap dapat dibuka, tetapi Lanjut menunggu kategori dipilih. MA/Sub MA berbentuk input teks numerik maksimal 4 karakter, tetap mempertahankan nol depan dan berdampingan dalam setengah kolom, termasuk pada ponsel.
 
-Navigasi kembali ke Informasi Umum menampilkan pilihan awal; membuka project tersimpan tidak menghapus atau mengosongkan isinya. Menekan Project Baru membuat blangko baru dan mempertahankan project yang telah diisi.
+Navigasi kembali ke Informasi Umum menampilkan pilihan awal; membuka proyek tersimpan tidak menghapus atau mengosongkan isinya. Menekan Proyek Baru membuat blangko baru dan mempertahankan proyek yang telah diisi.
 
 ## Asisten AI dalam aplikasi
 
@@ -280,7 +280,7 @@ Deploy mempertahankan berkas JS/CSS berpenanda versi, sehingga HTML atau modul y
 
 ### Kunci ruang kerja sebelum memilih proyek
 
-Setiap sesi halaman dimulai di **Beranda RAB Studio**. Tombol Mulai Rencanakan membuka **Informasi Umum Pekerjaan** untuk memilih Project Baru, Impor Project, atau proyek tersimpan. Akses Pustaka tetap tersedia melalui sidebar setelah informasi wajib lengkap. Menu kerja baru aktif setelah ketujuh isian wajib valid. Membuka hash halaman kerja langsung juga kembali ke pilihan/formulir informasi; menu terkunci diberi `aria-disabled`, penanda gembok dan dikeluarkan dari urutan Tab. Tombol mulai/impor serta formulir tetap dapat digunakan. Mengosongkan informasi wajib atau membuat proyek baru mengunci kembali ruang kerja; tidak menghapus data proyek lama. Pembukaan ulang halaman meminta pemilihan proyek kembali.
+Setiap sesi halaman dimulai di **Beranda RAB Studio**. Tombol Mulai Rencanakan membuka **Informasi Umum Pekerjaan** untuk memilih Proyek Baru, Impor Cadangan, atau proyek tersimpan. Akses Pustaka tetap tersedia melalui sidebar setelah informasi wajib lengkap. Menu kerja baru aktif setelah ketujuh isian wajib valid. Membuka hash halaman kerja langsung juga kembali ke pilihan/formulir informasi; menu terkunci diberi `aria-disabled`, penanda gembok dan dikeluarkan dari urutan Tab. Tombol mulai/impor serta formulir tetap dapat digunakan. Mengosongkan informasi wajib atau membuat proyek baru mengunci kembali ruang kerja; tidak menghapus data proyek lama. Pembukaan ulang halaman meminta pemilihan proyek kembali.
 
 Tipografi layar memakai skala bersama 11–32 px untuk keterangan, isi, judul kartu, judul bagian, dan judul halaman; judul utama Beranda dibatasi 36 px. Pustaka mengikuti skala yang sama pada seluruh breakpoint agar label, kartu, metadata, dan hasil pencarian tetap terbaca. Pada ponsel, drawer navigasi dan lapisan redup berada di atas judul sticky serta tabel, sehingga konten halaman tidak menembus drawer saat menggulir.
 
@@ -362,7 +362,9 @@ Ikon menu AHS mengikuti konsep diagram lingkaran tiga sektor dengan celah tegas;
 
 Kontrol aksi memakai geometri bersama: tinggi 44 px untuk action row, radius 9 px, garis 1 px, ikon arah/aksi 20 px dengan stroke 2,4 px, serta hover hijau yang sama. Posisi judul dan action row diseragamkan pada seluruh halaman; ikon fungsi tambah, impor, ekspor, cetak, dan navigasi memakai satu artwork per fungsi. Area kerja dibatasi pada sisi kanan sidebar dan tabel tetap bergeser di dalam pembungkusnya agar latar halaman tidak menabrak sidebar.
 
-Ikon aksi kini memakai artwork penuh 20 px tanpa border pembungkus sekunder; tombol ikon-saja mempunyai area interaksi 28 px dan semua teks kontrol memakai 13 px pada desktop. Khusus kartu Informasi Umum Pekerjaan, ikon Project Baru dan Impor Project memakai skala 44 px agar seimbang dengan bidang kartunya. Pustaka dibuka pada tab yang sama dengan identitas RAB Studio. Ilustrasi Quantity menampilkan keterangan satuan pada setiap dimensi, termasuk satuan pekerjaan untuk bentuk jumlah.
+Ikon aksi kini memakai artwork penuh 20 px tanpa border pembungkus sekunder; tombol ikon-saja mempunyai area interaksi 28 px dan semua teks kontrol memakai 13 px pada desktop. Khusus kartu Informasi Umum Pekerjaan, ikon Proyek Baru dan Impor Cadangan memakai skala 44 px agar seimbang dengan bidang kartunya. Pustaka dibuka pada tab yang sama dengan identitas RAB Studio. Ilustrasi Quantity menampilkan keterangan satuan pada setiap dimensi, termasuk satuan pekerjaan untuk bentuk jumlah.
+
+Panel Proyek Aktif dan kartu Rekapitulasi Biaya memakai komponen layar yang sama pada RAB dan Rekapitulasi. Pengelolaan proyek hanya tersedia di dalam panel Proyek Aktif agar aksi tidak terduplikasi; tampilan cetak Rekapitulasi tetap memakai susunan laporan khusus dokumen.
 
 Setiap fungsi memakai satu aset ikon kanonik di seluruh aplikasi: next/previous, naik/turun, indent/outdent, tambah, edit, hapus, undo/redo, impor/ekspor, cetak, update/perbarui, serta roll up/down. Palet fungsi yang terkunci adalah burgundy `#843054` untuk indent/outdent WBS, teal `#8bccb9` untuk cetak, navy `#324e90` untuk next/previous, ungu-biru `#6061b6` dengan glyph putih untuk update/perbarui, serta biru muda `#a6c8e2` dengan glyph navy untuk roll up/down. Aset roll dipisahkan dari ikon pemindahan urutan dan mengikuti konsep jendela referensi: bidang rounded-square tanpa bingkai dalam, garis horizontal, dan chevron sesuai arah buka/tutup. Ikon-saja tidak memakai border pembungkus, mempunyai radius serta hover yang sama, dan tabel AHS menyediakan kolom AKSI terpisah agar nilai keuangan tetap rata kanan serta kontrol tetap rata tengah. Label tabel dan kalkulator membungkus secara aman agar satuan tidak menabrak judul atau garis ilustrasi.
 
