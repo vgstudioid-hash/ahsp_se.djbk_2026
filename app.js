@@ -1,7 +1,7 @@
-import {pageMenuIcons} from './menu-icons.bc12886eda0a.js';
-import { initButtonNavigation } from './button-navigation.bc12886eda0a.js';
-import { initPersistentSidebar } from './sidebar-toggle.bc12886eda0a.js';
-import { normalize } from './search-core.bc12886eda0a.js';
+import {pageMenuIcons} from './menu-icons.fa51b4b7f64d.js';
+import { initButtonNavigation } from './button-navigation.fa51b4b7f64d.js';
+import { initPersistentSidebar } from './sidebar-toggle.fa51b4b7f64d.js';
+import { normalize } from './search-core.fa51b4b7f64d.js';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
@@ -55,7 +55,7 @@ function route() {
 }
 const names = { home: 'Ikhtisar', library: 'Pustaka Dokumen', fields: 'Bidang Pekerjaan', saved: 'Tersimpan', search: 'Pencarian' };
 function updateNav() {
-  $('#navigation').innerHTML = [['project','Informasi Umum'],['quantity','Quantity Pekerjaan'],['recap','Rekapitulasi RAB'],['rab','Rencana Anggaran Biaya (RAB)'],['catalog','Analisa Harga Satuan (AHS)'],['prices','Harga Satuan Dasar (HSD)']].map(([r,label])=>`<a href="index.html#${r}"><span class="nav-symbol">${pageMenuIcons[r]}</span><span>${label}</span></a>`).join('')+`<a href="#home" class="active" aria-current="page"><span class="nav-symbol">${pageMenuIcons.pustaka}</span><span>Dasar-dasar Perhitungan (Pustaka)</span></a>`;
+  $('#navigation').innerHTML = [['project','Informasi Umum Pekerjaan'],['quantity','Quantity Pekerjaan'],['recap','Rekapitulasi RAB'],['rab','Rencana Anggaran Biaya (RAB)'],['catalog','Analisa Harga Satuan (AHS)'],['prices','Harga Satuan Dasar (HSD)']].map(([r,label])=>`<a href="index.html#${r}"><span class="nav-symbol">${pageMenuIcons[r]}</span><span>${label}</span></a>`).join('')+`<a href="#home" class="active" aria-current="page"><span class="nav-symbol">${pageMenuIcons.pustaka}</span><span>Dasar-dasar Perhitungan (Pustaka)</span></a>`;
   const breadcrumb=$('#breadcrumb-current');if(breadcrumb)breadcrumb.textContent = names[route()] || names.home;
 }
 function blueprint() {
@@ -84,7 +84,7 @@ function runSearch(q) {
   $('#search-input').value=q;
   if (q.trim().length<2) { $('#search-results').innerHTML='<div class="empty-state">Masukkan minimal dua karakter untuk mulai mencari.</div>'; return; }
   if (!worker) {
-    worker=new Worker(new URL('./search-worker.bc12886eda0a.js', import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./search-worker.fa51b4b7f64d.js', import.meta.url),{type:'module'});
     worker.onmessage=({data})=>{
       if(data.id!==searchId || route()!=='search') return;
       const total=data.groups.reduce((n,g)=>n+g.total,0); const query=new URLSearchParams(location.hash.split('?')[1]).get('q')||'';

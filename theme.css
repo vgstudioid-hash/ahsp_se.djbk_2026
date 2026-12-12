@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=bc12886eda0a")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=bc12886eda0a")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=bc12886eda0a")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=fa51b4b7f64d")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=fa51b4b7f64d")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=fa51b4b7f64d")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -321,8 +321,8 @@ button.balloon-control.text-action{padding:6px 9px;min-height:32px;font-size:11.
 [data-freeze-page="rab"]>.rab-heading>div:first-child{flex:1 0 100%}
 [data-freeze-page="rab"]>.rab-heading>.action-row{flex:1 1 100%;max-width:none;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 [data-freeze-page="rab"] .rab-add-work{margin:0;min-height:40px;font-size:12px;padding:9px 12px}
-[data-freeze-page="rab"] .compact-rab-toolbar{display:block;margin:0;padding:0;border:0}
-[data-freeze-page="rab"] .compact-project{width:100%;max-width:none}
+:is([data-freeze-page="rab"],[data-freeze-page="recap"]) .compact-rab-toolbar{display:block;margin:0;padding:0;border:0}
+:is([data-freeze-page="rab"],[data-freeze-page="recap"]) .compact-project{width:100%;max-width:none}
 }
 
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=bc12886eda0a")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=fa51b4b7f64d")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=bc12886eda0a")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=fa51b4b7f64d")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -989,6 +989,14 @@ footer{font-size:var(--type-caption)!important}
 /* Prevent labels and state text in the calculator from dropping below legibility. */
 #main :is(.complete-label,.missing-label,.setting-note,#save-state,.project-switch>label,.rab-stats>div>span,.rab-table td small,.budget-summary dt,.budget-summary>p,.ahs-card code,.ahs-card>p,.ahs-actions .text-action,.quantity-summary>div>span){font-size:var(--type-caption)!important}
 #main :is(.rab-table,.smkk-table,.rab-table thead th,.smkk-table thead th){font-size:var(--type-small)}
+
+/* Keep long native select values and shared RAB/Rekap components inside their cards. */
+.project-identity-form .work-unit-select{display:block;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.project-identity-form .work-unit-select option{font-size:var(--type-body)}
+:is([data-freeze-page="rab"],[data-freeze-page="recap"]) .compact-project>summary{min-width:0}
+:is([data-freeze-page="rab"],[data-freeze-page="recap"]) .compact-project>summary>strong{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.budget-bottom{width:100%;box-sizing:border-box}
+.budget-bottom .budget-summary{box-sizing:border-box}
 }
 
 @media screen and (max-width:900px){
@@ -1008,7 +1016,8 @@ footer{font-size:var(--type-caption)!important}
 /* The drawer and its dimmer must cover sticky headings and table overlays. */
 .sidebar{z-index:80}
 .nav-overlay{z-index:79}
-.floating-mobile-menu{z-index:82}
+.floating-mobile-menu{z-index:82;transition:left .2s ease,background-color .16s ease}
+.sidebar.open~.workspace .floating-mobile-menu{left:calc(var(--sidebar) - 52px)}
 body:has(.sidebar.open){overflow:hidden}
 
 :root{--type-page:28px;--type-splash:30px}
