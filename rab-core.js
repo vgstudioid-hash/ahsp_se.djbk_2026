@@ -1,5 +1,6 @@
-import {cleanResourceName,normalizedResourceUnit,resourceIdentity,buildResourceCodeIndex,buildResourceNameIndex,normalizeItemResources} from './resource-cleanup.03805009b17c.js';
-import { validateQuantityRows, quantitySummary } from './quantity-core.03805009b17c.js';
+import {cleanResourceName,normalizedResourceUnit,resourceIdentity,buildResourceCodeIndex,buildResourceNameIndex,normalizeItemResources} from './resource-cleanup.abc4b410997d.js';
+import { validateQuantityRows, quantitySummary } from './quantity-core.abc4b410997d.js';
+import {validateStructuralQuantity,structuralTargetForUnit} from './quantity-structural.abc4b410997d.js';
 export const groups = ['Tenaga kerja', 'Bahan', 'Peralatan', 'Lain-lain'];
 export const moneyRound = n => Math.round((n + Number.EPSILON) * 100) / 100;
 export function nonnegative(value) {
@@ -234,7 +235,7 @@ function importSingleRates(text, project) {
   let count = 0;
   for (const row of rows) {
     const sourceKey=row[keyIndex],key=allowed.get(sourceKey)||resourceRows.find(c=>resourceIdentity(c)===identityFromKey(sourceKey))?.key,raw=row[priceIndex]?.trim();
-    if (!key) throw Error('CSV memuat sumber daya yang tidak ada pada proyek ini.');
+    if (!key) throw Error('CSV memuat sumber daya yang tidak ada pada Project ini.');
     for (const [columns,field,max] of [[['kode'],'code',100],[['keterangan'],'remarks',4000],[['sumber harga'],'priceSource',2000],[['tkdn (%)','tkdn','nilai kdn'],'kdn',100]]) {
       const index=columns.map(column=>header.indexOf(column)).find(index=>index>=0)??-1;
       if(index>=0){const value=row[index]||'';if(value.length>max)throw Error('Kode/keterangan HSD terlalu panjang.');setResourceMetadata(draft,key,field,value);if(['priceSource','kdn','remarks'].includes(field))markResourceFieldManual(draft,key,field);}
@@ -332,9 +333,9 @@ function validatePriceRegions(p,rates,resourceMeta){
 }
 
 export function validateProject(p) {
-  if (!p || typeof p !== 'object' || !Array.isArray(p.items) || !Array.isArray(p.smkk) || p.items.length > 1000 || p.smkk.length > 1000) throw Error('Data proyek tidak valid.');
-  if(p.items.reduce((n,i)=>n+(Array.isArray(i.quantityRows)?i.quantityRows.reduce((sum,r)=>sum+(typeof r.image==='string'?r.image.length:0),0):0),0)>2000000)throw Error('Total gambar proyek maksimal 2 MB.');
-  for (const field of ['name', 'location', 'owner', 'date']) if (typeof p[field] !== 'string' || p[field].length > 1000) throw Error('Identitas proyek tidak valid.');
+  if (!p || typeof p !== 'object' || !Array.isArray(p.items) || !Array.isArray(p.smkk) || p.items.length > 1000 || p.smkk.length > 1000) throw Error('Data Project tidak valid.');
+  if(p.items.reduce((n,i)=>n+(Array.isArray(i.quantityRows)?i.quantityRows.reduce((sum,r)=>sum+(typeof r.image==='string'?r.image.length:0),0):0),0)>2000000)throw Error('Total gambar Project maksimal 2 MB.');
+  for (const field of ['name', 'location', 'owner', 'date']) if (typeof p[field] !== 'string' || p[field].length > 1000) throw Error('Identitas Project tidak valid.');
   for (const field of ['overhead', 'tax']) if (nonnegative(p[field]) > 100) throw Error('Persentase harus 0–100.');
   const {rates,resourceMeta}=validatePriceProfile(p);
   const regional=validatePriceRegions(p,rates,resourceMeta);
@@ -348,10 +349,11 @@ export function validateProject(p) {
     if (item.docId && !['se','i','ii','iii','iv','v','vi','vii'].includes(item.docId)) throw Error('Dokumen sumber tidak valid.');
     const page = Number(item.page || 1); if (!Number.isInteger(page) || page < 1 || page > 10000) throw Error('Halaman sumber tidak valid.');
     if(item.empirical && (!(item.code==='Empiris'||(/^Empiris-\d{3,9}$/.test(item.code)&&Number(item.code.slice(8))>0)) || item.docId || item.heading || !item.components.length || typeof item.note !== 'string' || !item.note.trim())) throw Error('AHS Empiris harus berkode Empiris-NNN, memiliki komponen dan dasar empiris, tanpa rujukan PDF SE.');
-    const quantityRows=validateQuantityRows(item.quantityRows||[]),quantityLinked=Boolean(item.quantityLinked);
-    if(item.heading&&quantityRows.length)throw Error('Judul WBS tidak memiliki rincian Quantity.');
-    const volume=quantityLinked?quantitySummary(quantityRows,item.unit).total:nonnegative(item.volume);
-    return prepareItemResources({ id: crypto.randomUUID(), recapVolume:item.recapVolume==null?1:nonnegative(item.recapVolume), code: item.code, title: wbsLevel===1?item.title.toLocaleUpperCase('id'):item.title, titleEdited: Boolean(item.titleEdited), ...(item.ahsTitle?{ahsTitle:item.ahsTitle}:{}), ...(item.catalogId?{catalogId:item.catalogId}:{}), unit: item.unit, group: item.group, docId: item.docId || '', page, note: String(item.note || '').slice(0,4000), remarks: item.remarks || '', heading: Boolean(item.heading), wbsLevel, empirical: Boolean(item.empirical), adjusted: Boolean(item.adjusted), manual: Boolean(item.manual || item.empirical || item.adjusted), volume, quantityRows, quantityLinked, components: item.components.map(c => {
+    const quantityRows=validateQuantityRows(item.quantityRows||[]),quantityMode=item.quantityMode==='structural'?'structural':'general',quantityLinked=Boolean(item.quantityLinked),structuralQuantity=item.structuralQuantity==null?null:validateStructuralQuantity(item.structuralQuantity);
+    if(item.heading&&(quantityRows.length||structuralQuantity))throw Error('Judul WBS tidak memiliki rincian Quantity.');
+    if(quantityLinked&&quantityMode==='structural'&&!structuralQuantity)throw Error('Perhitungan struktur belum tersedia untuk volume yang terhubung.');
+    const volume=quantityLinked?(quantityMode==='structural'?structuralTargetForUnit(structuralQuantity,item.unit).total:quantitySummary(quantityRows,item.unit).total):nonnegative(item.volume);
+    return prepareItemResources({ id: crypto.randomUUID(), recapVolume:item.recapVolume==null?1:nonnegative(item.recapVolume), code: item.code, title: wbsLevel===1?item.title.toLocaleUpperCase('id'):item.title, titleEdited: Boolean(item.titleEdited), ...(item.ahsTitle?{ahsTitle:item.ahsTitle}:{}), ...(item.catalogId?{catalogId:item.catalogId}:{}), unit: item.unit, group: item.group, docId: item.docId || '', page, note: String(item.note || '').slice(0,4000), remarks: item.remarks || '', heading: Boolean(item.heading), wbsLevel, empirical: Boolean(item.empirical), adjusted: Boolean(item.adjusted), manual: Boolean(item.manual || item.empirical || item.adjusted), volume, quantityRows, quantityMode, ...(structuralQuantity?{structuralQuantity}:{}), quantityLinked, components: item.components.map(c => {
       if (!groups.includes(c.group) || typeof c.name !== 'string' || !c.name.trim() || c.name.length > 1000 || typeof c.unit !== 'string' || !c.unit.trim() || c.unit.length > 50) throw Error('Komponen analisis tidak valid.');
       for(const field of ['sourceName','alternativeSet'])if(c[field]!=null&&(typeof c[field]!=='string'||c[field].length>3000))throw Error('Rujukan sumber daya tidak valid.');
       return {group:c.group,name:c.name,unit:c.unit,coefficient:nonnegative(c.coefficient),code:String(c.code||'').slice(0,100),...(c.sourceName?{sourceName:c.sourceName}:{}),...(c.alternativeSet?{alternativeSet:c.alternativeSet}:{})};
