@@ -710,10 +710,11 @@ button.project-entry-choice.symbol-direction[data-action="import-project"] .entr
 :root{--ui-control-font-size:13px;--ui-icon-button-size:28px;--ui-action-icon:20px;--ui-entry-icon-size:44px}
 
 /* One canonical artwork per function. */
-:is(.action-symbol-icon,.navigation-direction-icon,.add-icon,.update-icon){display:inline-block;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;color:transparent!important;stroke:transparent!important}
-:is(.action-symbol-icon,.navigation-direction-icon,.add-icon,.update-icon)>*{display:none!important}
+:is(.action-symbol-icon,.navigation-direction-icon,.add-icon,.update-icon,.change-calculation-icon){display:inline-block;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;color:transparent!important;stroke:transparent!important}
+:is(.action-symbol-icon,.navigation-direction-icon,.add-icon,.update-icon,.change-calculation-icon)>*{display:none!important}
 .add-icon,.action-symbol-add{background-image:url("icons/add.svg")!important}
-.update-icon{background-image:url("icons/update.svg?v=6061b6-2")!important}
+.update-icon{background-image:url("icons/update.svg?v=6061b6-3")!important}
+.change-calculation-icon{background-image:url("icons/change-calculation.svg?v=3572ef-1")!important}
 .action-symbol-upload{background-image:url("icons/upload.svg")!important}
 .action-symbol-download{background-image:url("icons/download.svg")!important}
 .action-symbol-print{background-image:url("icons/print.svg")!important}
@@ -732,8 +733,8 @@ button.project-entry-choice.symbol-direction[data-action="import-project"] .entr
 #analysis-dialog .dialog-actions>.button{height:var(--ui-action-height)!important;min-height:var(--ui-action-height)!important;font-size:var(--ui-control-font-size)!important;padding:9px 13px}
 .rab-export-options strong{font-size:inherit}
 
-:is(.navigation-direction-icon,.action-symbol-icon,.export-format-icon,.add-icon,.update-icon,.smkk-jump-icon){box-sizing:border-box;width:var(--ui-action-icon)!important;height:var(--ui-action-icon)!important;min-width:var(--ui-action-icon)!important;flex:0 0 var(--ui-action-icon)!important}
-:is(#main,#analysis-dialog,#reader) :is(.navigation-direction-icon,.action-symbol-icon,.export-format-icon,.add-icon,.update-icon,.smkk-jump-icon){width:var(--ui-action-icon)!important;height:var(--ui-action-icon)!important;min-width:var(--ui-action-icon)!important;flex-basis:var(--ui-action-icon)!important}
+:is(.navigation-direction-icon,.action-symbol-icon,.export-format-icon,.add-icon,.update-icon,.change-calculation-icon,.smkk-jump-icon){box-sizing:border-box;width:var(--ui-action-icon)!important;height:var(--ui-action-icon)!important;min-width:var(--ui-action-icon)!important;flex:0 0 var(--ui-action-icon)!important}
+:is(#main,#analysis-dialog,#reader) :is(.navigation-direction-icon,.action-symbol-icon,.export-format-icon,.add-icon,.update-icon,.change-calculation-icon,.smkk-jump-icon){width:var(--ui-action-icon)!important;height:var(--ui-action-icon)!important;min-width:var(--ui-action-icon)!important;flex-basis:var(--ui-action-icon)!important}
 .action-symbol-icon .action-symbol-surface,.navigation-direction-icon .navigation-direction-surface{stroke:none!important}
 .action-symbol-icon .action-symbol-surface-add{fill:#27835f!important}
 .action-symbol-icon .action-symbol-surface-transfer,.navigation-direction-icon .navigation-direction-surface{fill:#2e91e8!important}
