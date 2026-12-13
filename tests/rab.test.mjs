@@ -292,5 +292,6 @@ test('RAB and Rekap share project and cost panels while long work units remain i
  assert.match(css,/:is\(\[data-freeze-page="rab"\],\[data-freeze-page="recap"\]\) \.compact-rab-toolbar/);
  assert.match(css,/\.project-identity-form \.work-unit-select\{display:block;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden\}/);
  assert.match(library,/\['project','Informasi Umum Pekerjaan'\]/);
- assert.doesNotMatch(app,/Ekspor rekap CSV|Cetak rekap \/ PDF|Project Baru|Impor Project/);
+ assert.doesNotMatch(app,/Ekspor rekap CSV|Cetak rekap \/ PDF|Proyek|proyek|PROYEK|Impor Project/);assert.match(app,/Project Baru/);
+ assert.match(css,/\.workspace>footer\{justify-content:center;text-align:center\}/);
 });

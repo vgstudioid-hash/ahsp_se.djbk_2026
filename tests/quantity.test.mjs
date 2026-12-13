@@ -1,6 +1,8 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
-import {quantityWorks,quantityModeChooser} from '../quantity-ui.js';
+import {quantityWorks,quantityModeChooser,quantityResultForItem} from '../quantity-ui.js';
+import {newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit} from '../quantity-structural.js';
 import {validateProject,calculateProject,rateKey} from '../rab-core.js';
 import {shapeIllustration} from '../quantity-illustration.js';
 const row=(shape,dimensions,extra={})=>({...newQuantityRow(shape),dimensions,...extra});
@@ -55,12 +57,42 @@ test('Quantity work list follows every billable RAB work in WBS order',()=>{
  const second={id:'b',heading:false,wbsLevel:2,title:'Pekerjaan B',components:[]};
  assert.deepEqual(quantityWorks({items:[heading,first,second]}).map(item=>item.id),['a','b']);
 });
-test('Quantity mode chooser exposes one unchanged general path and a non-calculating structural preview',()=>{
+test('Quantity mode chooser exposes direct general and structural calculator buttons',()=>{
  const html=quantityModeChooser();
  assert.equal((html.match(/type="radio"/g)||[]).length,2);
  assert.match(html,/value="general" checked/);assert.match(html,/Bidang\/Bangun Umum/);
  assert.match(html,/value="structural"/);assert.match(html,/Bangun Struktural/);
  assert.match(html,/Fondasi batu kali/);assert.match(html,/Pelat \/ slab/);assert.match(html,/Penutup atap/);
- assert.match(html,/formula, dan hasil belum diaktifkan/i);
- assert.match(html,/data-quantity-mode-continue>Buka Perhitungan/);
+ for(const category of ['count','length','area','volume'])assert.match(html,new RegExp(`data-quantity-general="${category}"`));
+ for(const template of ['stoneFoundation','padFooting','sloof','column','beam','slab','wall','roof'])assert.match(html,new RegExp(`data-quantity-structural="${template}"`));
+ assert.doesNotMatch(html,/formula, dan hasil belum diaktifkan|Template menyusul|Pratinjau/);
+ assert.match(html,/data-quantity-mode-continue>Perhitungan/);
+});
+
+test('Column template derives concrete, four-side formwork, and theoretical reinforcement',()=>{
+ const calculation=newStructuralQuantity('column');Object.assign(calculation.inputs,{width:.3,depth:.4,length:3,count:2,mainBars:8,mainDiameter:16,extraMainLength:0,stirrupDiameter:8,stirrupSpacing:150,cover:40,waste:0});
+ const outputs=Object.fromEntries(calculateStructuralQuantity(calculation).outputs.map(row=>[row.key,row.value]));
+ assert.equal(outputs.concrete,.72);assert.equal(outputs.formwork,8.4);assert(Math.abs(outputs.reinforcement-96.426667)<1e-6);
+ assert.equal(structuralTargetForUnit(calculation,'m³').total,.72);assert.equal(structuralTargetForUnit(calculation,'m²').total,8.4);assert(Math.abs(structuralTargetForUnit(calculation,'kg').total-96.426667)<1e-6);assert(Math.abs(structuralTargetForUnit(calculation,'ton').total-.096427)<1e-6);
+});
+
+test('Slab and stone-foundation templates calculate their distinct derived quantities',()=>{
+ const slab=newStructuralQuantity('slab');Object.assign(slab.inputs,{length:4,width:3,thickness:.15,count:1,diameterX:12,spacingX:200,diameterY:12,spacingY:200,layers:2,cover:50,waste:5});
+ const slabOutputs=Object.fromEntries(calculateStructuralQuantity(slab).outputs.map(row=>[row.key,row.value]));
+ assert.deepEqual(slabOutputs,{concrete:1.8,formwork:14.1,reinforcement:230.16});
+ const stone=newStructuralQuantity('stoneFoundation');Object.assign(stone.inputs,{topWidth:.3,bottomWidth:.6,height:.6,length:10,count:1});
+ assert.equal(calculateStructuralQuantity(stone).outputs[0].value,2.7);assert.equal(structuralTargetForUnit(stone,'m3').total,2.7);assert.throws(()=>structuralTargetForUnit(stone,'kg'));
+});
+
+test('Structural inputs reject invalid geometry and survive linked Project validation',()=>{
+ const column=newStructuralQuantity('column');column.inputs.cover=200;assert.throws(()=>calculateStructuralQuantity(column),/Selimut beton/);
+ const invalid=newStructuralQuantity('column');invalid.inputs.mainBars=8.5;assert.throws(()=>validateStructuralQuantity(invalid),/bilangan bulat/);
+ assert.throws(()=>newStructuralQuantity('unknown'));
+ const calculation=newStructuralQuantity('column'),item={id:'i',code:'Empiris',empirical:true,manual:true,note:'Pengamatan',title:'Kolom K1',unit:'m³',group:'Struktur',volume:999,quantityRows:[],quantityMode:'structural',structuralQuantity:calculation,quantityLinked:true,components:[{group:'Tenaga kerja',name:'Pekerja',unit:'OH',coefficient:1}]};
+ const p={name:'Project',owner:'',location:'',date:'2026-12-13',items:[item],smkk:[],rates:{[rateKey(item,item.components[0])]:100000},overhead:10,tax:0};
+ const restored=validateProject(p),expected=structuralTargetForUnit(calculation,'m³').total;assert.equal(restored.items[0].volume,expected);assert.equal(restored.items[0].quantityMode,'structural');assert.equal(restored.items[0].structuralQuantity.template,'column');assert.equal(quantityResultForItem(restored.items[0]).total,expected);
+});
+test('Structural Quantity modules are included by both local server and production build',async()=>{
+ const server=await readFile(new URL('../scripts/server.mjs',import.meta.url),'utf8'),build=await readFile(new URL('../scripts/build.mjs',import.meta.url),'utf8');
+ for(const file of ['quantity-structural.js','quantity-structural-calculator.js']){assert.match(server,new RegExp(file.replace('.','\\.')));assert.match(build,new RegExp(file.replace('.','\\.')));}
 });
