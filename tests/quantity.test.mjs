@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
-import {quantityWorks} from '../quantity-ui.js';
+import {quantityWorks,quantityModeChooser} from '../quantity-ui.js';
 import {validateProject,calculateProject,rateKey} from '../rab-core.js';
 import {shapeIllustration} from '../quantity-illustration.js';
 const row=(shape,dimensions,extra={})=>({...newQuantityRow(shape),dimensions,...extra});
@@ -54,4 +54,13 @@ test('Quantity work list follows every billable RAB work in WBS order',()=>{
  const first={id:'a',heading:false,wbsLevel:2,title:'Pekerjaan A',components:[]};
  const second={id:'b',heading:false,wbsLevel:2,title:'Pekerjaan B',components:[]};
  assert.deepEqual(quantityWorks({items:[heading,first,second]}).map(item=>item.id),['a','b']);
+});
+test('Quantity mode chooser exposes one unchanged general path and a non-calculating structural preview',()=>{
+ const html=quantityModeChooser();
+ assert.equal((html.match(/type="radio"/g)||[]).length,2);
+ assert.match(html,/value="general" checked/);assert.match(html,/Bidang\/Bangun Umum/);
+ assert.match(html,/value="structural"/);assert.match(html,/Bangun Struktural/);
+ assert.match(html,/Fondasi batu kali/);assert.match(html,/Pelat \/ slab/);assert.match(html,/Penutup atap/);
+ assert.match(html,/formula, dan hasil belum diaktifkan/i);
+ assert.match(html,/data-quantity-mode-continue>Buka Perhitungan/);
 });
