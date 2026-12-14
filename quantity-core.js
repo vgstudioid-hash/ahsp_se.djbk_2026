@@ -29,7 +29,7 @@ export function quantityUnit(unit) {
  if(!u)throw Error('Pilih AHS atau isi satuan pekerjaan sebelum menerapkan Quantity.');
  return {category:'count',factor:1,baseUnit:unit};
 }
-function num(value){if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>1e12)throw Error('Dimensi, jumlah, dan faktor harus angka 0–10¹².');return value;}
+function num(value){if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>1e12)throw Error('Dimensi dan jumlah elemen harus berupa angka 0–10¹².');return value;}
 export function validateQuantityRows(rows) {
  if(!Array.isArray(rows)||rows.length>500)throw Error('Maksimal 500 rincian Quantity per pekerjaan.');
  return rows.map(row=>{

@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=b1951d96b5c7")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=b1951d96b5c7")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=b1951d96b5c7")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=2d05cb2cb82f")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=2d05cb2cb82f")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=2d05cb2cb82f")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=b1951d96b5c7")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=2d05cb2cb82f")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=b1951d96b5c7")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=2d05cb2cb82f")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -1177,4 +1177,125 @@ body:has(.sidebar.open){overflow:hidden}
 .structural-calculator-actions .button{width:100%}
 .structural-segment-card>header{align-items:flex-start;flex-direction:column}
 .structural-segment-card>header .quantity-heading-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}
+}
+
+/* Quantity controls: one alignment system for overview, tables and calculators. */
+@media screen {
+.quantity-work-details :is(.quantity-summary-actions,.quantity-heading-actions,.quantity-segment-actions),
+#analysis-dialog :is(.quantity-mode-actions,.structural-calculator-actions,#quantity-calculator-form>.dialog-actions){
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.quantity-work-details :is(.quantity-summary-actions,.quantity-heading-actions),
+#analysis-dialog :is(.quantity-mode-actions,.structural-calculator-actions,#quantity-calculator-form>.dialog-actions){
+  justify-content:flex-end;
+  flex-wrap:wrap;
+}
+.quantity-work-details :is(.quantity-summary-actions,.quantity-heading-actions)>.button,
+#analysis-dialog :is(.quantity-mode-actions,.structural-calculator-actions,#quantity-calculator-form>.dialog-actions)>.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:0;
+  white-space:nowrap;
+}
+.quantity-work-details :is(.add-icon,.update-icon,.change-calculation-icon),
+#analysis-dialog :is(.add-icon,.update-icon,.change-calculation-icon,.navigation-direction-icon){
+  display:block;
+  align-self:center;
+  margin:0;
+}
+.quantity-calculation-heading{
+  align-items:center;
+  flex-wrap:wrap;
+}
+.quantity-calculation-heading>.quantity-heading-actions{
+  margin-left:auto;
+}
+.structural-segment-card>header>.quantity-heading-actions{
+  flex:0 0 auto;
+  margin-left:auto;
+}
+.quantity-table>thead th:last-child,
+.quantity-table>tbody td:last-child{
+  min-width:76px;
+  text-align:center;
+}
+.quantity-table>tbody td:last-child{
+  vertical-align:middle;
+}
+.quantity-segment-actions{
+  justify-content:center;
+  flex-wrap:nowrap;
+  min-height:42px;
+}
+.quantity-segment-actions>:is(.edit-icon-button,.trash-button),
+.structural-segment-card>header .trash-button{
+  margin:0!important;
+  align-self:center;
+}
+.quantity-general-types button,
+.quantity-structural-types button{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+}
+.quantity-structural-types button{
+  align-content:center;
+}
+.calculator-image-actions>.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+}
+
+@media screen and (max-width:900px){
+.quantity-work-details>.quantity-summary{
+  align-items:center;
+}
+.quantity-work-details .quantity-summary-actions{
+  width:100%;
+}
+}
+
+@media screen and (max-width:600px){
+.quantity-calculation-heading>.quantity-heading-actions,
+.structural-segment-card>header>.quantity-heading-actions{
+  width:100%;
+  margin-left:0;
+  justify-content:flex-start;
+}
+.quantity-calculation-heading>.quantity-heading-actions>.button,
+.structural-segment-card>header>.quantity-heading-actions>.button{
+  flex:1 1 auto;
+}
+.quantity-work-details .quantity-summary-actions{
+  display:grid;
+  grid-template-columns:1fr;
+  box-sizing:border-box;
+  flex:1 0 100%;
+  max-width:100%;
+}
+.quantity-work-details .quantity-summary-actions>.button,
+#quantity-calculator-form>.dialog-actions>.button{
+  width:100%;
+}
+#quantity-calculator-form>.dialog-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.calculator-image-actions{
+  align-items:stretch;
+  gap:8px;
+}
+.calculator-image-actions>.button{
+  width:100%;
+}
+.calculator-image-actions>small{
+  width:100%;
+}
 }
