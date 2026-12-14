@@ -714,7 +714,7 @@ button.project-entry-choice.symbol-direction[data-action="import-project"] .entr
 :is(.action-symbol-icon,.navigation-direction-icon,.add-icon,.update-icon,.change-calculation-icon)>*{display:none!important}
 .add-icon,.action-symbol-add{background-image:url("icons/add.svg")!important}
 .update-icon{background-image:url("icons/update.svg?v=6061b6-3")!important}
-.change-calculation-icon{background-image:url("icons/change-calculation.svg?v=3572ef-1")!important}
+.change-calculation-icon{background-image:url("icons/change-calculation.svg?v=3572ef-2")!important}
 .action-symbol-upload{background-image:url("icons/upload.svg")!important}
 .action-symbol-download{background-image:url("icons/download.svg")!important}
 .action-symbol-print{background-image:url("icons/print.svg")!important}
