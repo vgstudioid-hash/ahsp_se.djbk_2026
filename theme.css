@@ -1178,3 +1178,124 @@ body:has(.sidebar.open){overflow:hidden}
 .structural-segment-card>header{align-items:flex-start;flex-direction:column}
 .structural-segment-card>header .quantity-heading-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}
 }
+
+/* Quantity controls: one alignment system for overview, tables and calculators. */
+@media screen {
+.quantity-work-details :is(.quantity-summary-actions,.quantity-heading-actions,.quantity-segment-actions),
+#analysis-dialog :is(.quantity-mode-actions,.structural-calculator-actions,#quantity-calculator-form>.dialog-actions){
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.quantity-work-details :is(.quantity-summary-actions,.quantity-heading-actions),
+#analysis-dialog :is(.quantity-mode-actions,.structural-calculator-actions,#quantity-calculator-form>.dialog-actions){
+  justify-content:flex-end;
+  flex-wrap:wrap;
+}
+.quantity-work-details :is(.quantity-summary-actions,.quantity-heading-actions)>.button,
+#analysis-dialog :is(.quantity-mode-actions,.structural-calculator-actions,#quantity-calculator-form>.dialog-actions)>.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:0;
+  white-space:nowrap;
+}
+.quantity-work-details :is(.add-icon,.update-icon,.change-calculation-icon),
+#analysis-dialog :is(.add-icon,.update-icon,.change-calculation-icon,.navigation-direction-icon){
+  display:block;
+  align-self:center;
+  margin:0;
+}
+.quantity-calculation-heading{
+  align-items:center;
+  flex-wrap:wrap;
+}
+.quantity-calculation-heading>.quantity-heading-actions{
+  margin-left:auto;
+}
+.structural-segment-card>header>.quantity-heading-actions{
+  flex:0 0 auto;
+  margin-left:auto;
+}
+.quantity-table>thead th:last-child,
+.quantity-table>tbody td:last-child{
+  min-width:76px;
+  text-align:center;
+}
+.quantity-table>tbody td:last-child{
+  vertical-align:middle;
+}
+.quantity-segment-actions{
+  justify-content:center;
+  flex-wrap:nowrap;
+  min-height:42px;
+}
+.quantity-segment-actions>:is(.edit-icon-button,.trash-button),
+.structural-segment-card>header .trash-button{
+  margin:0!important;
+  align-self:center;
+}
+.quantity-general-types button,
+.quantity-structural-types button{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+}
+.quantity-structural-types button{
+  align-content:center;
+}
+.calculator-image-actions>.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+}
+
+@media screen and (max-width:900px){
+.quantity-work-details>.quantity-summary{
+  align-items:center;
+}
+.quantity-work-details .quantity-summary-actions{
+  width:100%;
+}
+}
+
+@media screen and (max-width:600px){
+.quantity-calculation-heading>.quantity-heading-actions,
+.structural-segment-card>header>.quantity-heading-actions{
+  width:100%;
+  margin-left:0;
+  justify-content:flex-start;
+}
+.quantity-calculation-heading>.quantity-heading-actions>.button,
+.structural-segment-card>header>.quantity-heading-actions>.button{
+  flex:1 1 auto;
+}
+.quantity-work-details .quantity-summary-actions{
+  display:grid;
+  grid-template-columns:1fr;
+  box-sizing:border-box;
+  flex:1 0 100%;
+  max-width:100%;
+}
+.quantity-work-details .quantity-summary-actions>.button,
+#quantity-calculator-form>.dialog-actions>.button{
+  width:100%;
+}
+#quantity-calculator-form>.dialog-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.calculator-image-actions{
+  align-items:stretch;
+  gap:8px;
+}
+.calculator-image-actions>.button{
+  width:100%;
+}
+.calculator-image-actions>small{
+  width:100%;
+}
+}

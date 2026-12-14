@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
-import {quantityWorks,quantityModeChooser,quantityResultForItem} from '../quantity-ui.js';
+import {quantityWorks,quantityModeChooser,quantityResultForItem,quantitySheet,quantityExpression} from '../quantity-ui.js';
 import {newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit,structuralTargetsForUnit} from '../quantity-structural.js';
 import {validateProject,calculateProject,rateKey} from '../rab-core.js';
 import {shapeIllustration} from '../quantity-illustration.js';
@@ -67,6 +67,25 @@ test('Quantity mode chooser exposes direct general and structural calculator but
  for(const template of ['stoneFoundation','padFooting','sloof','column','beam','slab','wall','roof'])assert.match(html,new RegExp(`data-quantity-structural="${template}"`));
  assert.doesNotMatch(html,/formula, dan hasil belum diaktifkan|Template menyusul|Pratinjau/);
  assert.match(html,/data-quantity-mode-continue>Perhitungan/);
+});
+
+test('General and structural Quantity use the same user-facing terms',async()=>{
+ const calculation=row('rectangle',{l:4,w:3},{label:'Bidang A',multiplier:2}),item={id:'a',heading:false,wbsLevel:2,title:'Lantai',unit:'m²',volume:24,quantityRows:[calculation],components:[]};
+ const html=quantitySheet({items:[item]},item.id),expression=quantityExpression(calculation);
+ for(const term of ['Uraian / lokasi','Jenis / bentuk','Jumlah elemen','Operasi','Hasil segmen'])assert.match(html,new RegExp(term.replace('/','\\/')));
+ assert.match(expression,/jumlah elemen=2/);assert.doesNotMatch(html,/n-Factor|Bidang Hitung|Pengaruh segmen/);
+ const [general,structural]=await Promise.all([readFile(new URL('../quantity-calculator.js',import.meta.url),'utf8'),readFile(new URL('../quantity-structural-calculator.js',import.meta.url),'utf8')]);
+ for(const source of [general,structural])assert.match(source,/Uraian \/ lokasi/);assert.match(general,/Jenis \/ bentuk/);assert.match(general,/Jumlah elemen/);assert.match(general,/>Operasi</);
+ assert.doesNotMatch(general,/Faktor \/ jumlah bagian|Isi faktor perkalian|Pengaruh segmen|Jenis \/ bentuk dasar/);
+});
+
+test('Quantity buttons and icons share one responsive alignment system',async()=>{
+ const css=await readFile(new URL('../theme.css',import.meta.url),'utf8');
+ assert.match(css,/Quantity controls: one alignment system for overview, tables and calculators/);
+ assert.match(css,/\.quantity-segment-actions\{\s*justify-content:center;\s*flex-wrap:nowrap;\s*min-height:42px/);
+ assert.match(css,/\.quantity-table>thead th:last-child,[\s\S]*?min-width:76px;\s*text-align:center/);
+ assert.match(css,/@media screen and \(max-width:600px\)[\s\S]*?\.quantity-work-details \.quantity-summary-actions\{[\s\S]*?grid-template-columns:1fr;[\s\S]*?max-width:100%/);
+ assert.match(css,/#quantity-calculator-form>\.dialog-actions\{\s*display:grid;\s*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 });
 
 test('Column template derives concrete, four-side formwork, and theoretical reinforcement',()=>{
