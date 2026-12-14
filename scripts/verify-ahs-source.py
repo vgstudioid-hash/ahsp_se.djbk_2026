@@ -174,6 +174,7 @@ for item in catalog:
         failures.extend(f"komponen {index}: {failure}" for failure in component_proof(component, source))
 
     if candidate and not failures:
+        item["components"] = components
         item["extractionStatus"] = "verified"
         item["issues"] = []
         item["note"] = "Komponen, satuan, dan koefisien diverifikasi terhadap teks tata letak PDF sumber."

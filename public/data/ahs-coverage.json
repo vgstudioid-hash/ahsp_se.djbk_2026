@@ -22,9 +22,9 @@
       "tocRepresented": 1544,
       "missingTocCodes": [],
       "statuses": {
-        "verified": 1091,
+        "verified": 1105,
         "review": 184,
-        "reference": 338
+        "reference": 324
       }
     },
     {
@@ -68,9 +68,9 @@
   ],
   "totalEntries": 5637,
   "statuses": {
-    "verified": 4913,
+    "verified": 4927,
     "review": 284,
-    "reference": 440
+    "reference": 426
   },
   "verification": {
     "method": "source-layout-cross-check-v1",
@@ -84,5 +84,9 @@
       "review": 284,
       "reference": 440
     }
+  },
+  "pickerReadiness": {
+    "selectable": 5196,
+    "referenceOnly": 441
   }
 }

@@ -18,16 +18,23 @@ const subsequence=(needle,haystack)=>{let index=0;for(const token of haystack)if
 
 test('source verification promotes only fully evidenced AHSP and retains unresolved rows',()=>{
  const statuses=Object.fromEntries(Object.entries(Object.groupBy(catalog,a=>a.extractionStatus)).map(([key,rows])=>[key,rows.length]));
- assert.equal(statuses.verified,4913);
+ assert.equal(statuses.verified,4927);
  assert.equal(statuses.extracted,undefined);
  assert.equal(statuses.review,284);
- assert.equal(statuses.reference,440);
+ assert.equal(statuses.reference,426);
  assert.deepEqual(coverage.statuses,statuses);
  assert.deepEqual(report.summary.statusCounts,statuses);
  assert.equal(report.entries.length,catalog.length);
- assert.equal(report.summary.verifiedComponents,32151);
+ assert.equal(report.summary.verifiedComponents,32207);
  assert.equal(catalog.find(a=>a.id==='iv:table:479:380').extractionStatus,'review');
  assert.equal(catalog.find(a=>a.id==='v:table:2574:898').extractionStatus,'review');
+});
+
+test('parameter-matrix variants are selectable only when their source code is unambiguous',()=>{
+ const promoted=catalog.filter(a=>a.verification?.method==='curated-parameter-matrix-check-v1');assert.equal(promoted.length,14);assert(promoted.every(a=>a.extractionStatus==='verified'&&a.components.length===4));
+ for(const code of ['A.1.02.4a.1.b','A.1.02.4a.1.c','A.1.02.4a.1.j','A.1.02.4a.2.b','A.1.02.4a.2.j'])assert(promoted.some(a=>a.code===code),code);
+ for(const code of ['A.1.02.4a.2.g','A.1.02.4a.2.h']){const held=catalog.find(a=>a.code===code);assert.equal(held.extractionStatus,'reference');assert.equal(held.components.length,0);}
+ assert.equal(coverage.pickerReadiness.selectable+coverage.pickerReadiness.referenceOnly,catalog.length);
 });
 
 test('every automatically verified AHSP retains a reproducible component-to-source proof',()=>{

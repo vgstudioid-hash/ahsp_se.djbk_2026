@@ -2,7 +2,7 @@ import {test} from 'node:test';import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
 import {quantityWorks,quantityModeChooser,quantityResultForItem} from '../quantity-ui.js';
-import {newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit} from '../quantity-structural.js';
+import {newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit,structuralTargetsForUnit} from '../quantity-structural.js';
 import {validateProject,calculateProject,rateKey} from '../rab-core.js';
 import {shapeIllustration} from '../quantity-illustration.js';
 const row=(shape,dimensions,extra={})=>({...newQuantityRow(shape),dimensions,...extra});
@@ -84,13 +84,14 @@ test('Slab and stone-foundation templates calculate their distinct derived quant
  assert.equal(calculateStructuralQuantity(stone).outputs[0].value,2.7);assert.equal(structuralTargetForUnit(stone,'m3').total,2.7);assert.throws(()=>structuralTargetForUnit(stone,'kg'));
 });
 
-test('Structural inputs reject invalid geometry and survive linked Project validation',()=>{
+test('Structural inputs reject invalid geometry, migrate legacy data, and sum multiple linked segments',()=>{
  const column=newStructuralQuantity('column');column.inputs.cover=200;assert.throws(()=>calculateStructuralQuantity(column),/Selimut beton/);
  const invalid=newStructuralQuantity('column');invalid.inputs.mainBars=8.5;assert.throws(()=>validateStructuralQuantity(invalid),/bilangan bulat/);
  assert.throws(()=>newStructuralQuantity('unknown'));
  const calculation=newStructuralQuantity('column'),item={id:'i',code:'Empiris',empirical:true,manual:true,note:'Pengamatan',title:'Kolom K1',unit:'m³',group:'Struktur',volume:999,quantityRows:[],quantityMode:'structural',structuralQuantity:calculation,quantityLinked:true,components:[{group:'Tenaga kerja',name:'Pekerja',unit:'OH',coefficient:1}]};
  const p={name:'Project',owner:'',location:'',date:'2026-12-13',items:[item],smkk:[],rates:{[rateKey(item,item.components[0])]:100000},overhead:10,tax:0};
- const restored=validateProject(p),expected=structuralTargetForUnit(calculation,'m³').total;assert.equal(restored.items[0].volume,expected);assert.equal(restored.items[0].quantityMode,'structural');assert.equal(restored.items[0].structuralQuantity.template,'column');assert.equal(quantityResultForItem(restored.items[0]).total,expected);
+ const restored=validateProject(p),expected=structuralTargetForUnit(calculation,'m³').total;assert.equal(restored.items[0].volume,expected);assert.equal(restored.items[0].quantityMode,'structural');assert.equal(restored.items[0].structuralQuantities[0].template,'column');assert.equal(restored.items[0].structuralQuantity,undefined);assert.equal(quantityResultForItem(restored.items[0]).total,expected);
+ const second=structuredClone(calculation);second.label='Kolom K2';second.inputs.count=2;const multi=validateProject({...p,items:[{...item,structuralQuantity:undefined,structuralQuantities:[calculation,second]}]}),total=structuralTargetsForUnit([calculation,second],'m³').total;assert.equal(multi.items[0].volume,total);assert.equal(multi.items[0].structuralQuantities.length,2);assert.equal(quantityResultForItem(multi.items[0]).total,total);
 });
 test('Structural Quantity modules are included by both local server and production build',async()=>{
  const server=await readFile(new URL('../scripts/server.mjs',import.meta.url),'utf8'),build=await readFile(new URL('../scripts/build.mjs',import.meta.url),'utf8');

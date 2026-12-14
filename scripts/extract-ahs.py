@@ -1,7 +1,7 @@
 """Extract every cost-analysis table and TOC item, keeping source evidence and review flags.
 No execution of PDF formula text. Rebuild: python3 scripts/extract-ahs.py
 """
-import json,re,hashlib,collections
+import json,re,hashlib,collections,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'public/data'
 A=re.compile(r'^\s*A[.\s]+(?:TENAGA|PEKERJA|UNIT\s+PEKERJAAN)',re.I)
@@ -168,14 +168,16 @@ def main():
  source={a['id']:a.pop('sourceText') for a in catalog if 'sourceText' in a};(DATA/'ahs-source.json').write_text(json.dumps(source,ensure_ascii=False,separators=(',',':')))
  (DATA/'ahs-catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')))
  (DATA/'ahs-coverage.json').write_text(json.dumps(dict(schemaVersion=1,documents=audit,totalEntries=len(catalog),statuses=dict(collections.Counter(a['extractionStatus'] for a in catalog))),ensure_ascii=False,indent=2))
- # Reconcile complete headings after extraction/curated overlays. This stage
+ # Reconcile complete headings after extraction. This stage
  # changes only names and retains previous names for saved-project migration.
- import subprocess,sys
  subprocess.run([sys.executable,str(Path(__file__).with_name('audit-ahs-titles.py')),'--apply'],check=True)
  # Reconcile rows with an independent parser, then promote only entries whose
  # complete runtime components can be traced back to retained PDF text.
  subprocess.run([sys.executable,str(Path(__file__).with_name('audit-ahs-completeness.py'))],check=True)
  subprocess.run([sys.executable,str(Path(__file__).with_name('verify-ahs-source.py'))],check=True)
+ # Finally promote variants printed in unambiguous source parameter matrices
+ # and refresh the reference-only audit against the final catalog state.
+ subprocess.run([sys.executable,str(Path(__file__).with_name('enrich-ahs-parameter-matrices.py'))],check=True)
  final_coverage=json.loads((DATA/'ahs-coverage.json').read_text())
  print(json.dumps(final_coverage['documents'],indent=2));print('entries',len(catalog),'statuses',final_coverage['statuses'])
 if __name__=='__main__':main()
