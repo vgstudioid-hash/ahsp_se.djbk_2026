@@ -1,5 +1,5 @@
-import {resources, resourceMetadata, setResourcePrice, setResourceMetadata, priceProfileKey, moneyRound} from './rab-core.3ecf96a7eab8.js';
-import {resourceIdentity} from './resource-cleanup.3ecf96a7eab8.js';
+import {resources, resourceMetadata, setResourcePrice, setResourceMetadata, priceProfileKey, moneyRound} from './rab-core.b1951d96b5c7.js';
+import {resourceIdentity} from './resource-cleanup.b1951d96b5c7.js';
 
 // Published records contain reviewed identities; runtime never guesses by name or code.
 export function createPriceCatalog(data){
@@ -24,7 +24,7 @@ export function createPriceCatalog(data){
  }
  return index;
 }
-export {markResourceFieldManual as markPriceFieldManual} from './rab-core.3ecf96a7eab8.js';
+export {markResourceFieldManual as markPriceFieldManual} from './rab-core.b1951d96b5c7.js';
 export function applyPriceCatalog(project,index){
  // Local prices require an explicit complete region; no silent provincial/city fallback.
  if(!project.priceRegion||!project.priceSubRegion||!index?.size)return 0;
