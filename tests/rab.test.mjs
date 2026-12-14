@@ -226,7 +226,7 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  for(const name of ['indent','outdent']){const indent=await icon(name);assert.match(indent,/#843054/i);assert.match(indent,/stroke="#fff"/);}
  const print=await icon('print');assert.match(print,/#8bccb9/i);assert.match(print,/#324e90/i);
  const update=await icon('update');assert.match(update,/#6061b6/i);assert.equal((update.match(/fill="#fff"/g)||[]).length,2);assert.equal((update.match(/<rect/g)||[]).length,1);assert.equal((update.match(/<path/g)||[]).length,2);
- const change=await icon('change-calculation');assert.match(change,/#3572ef/i);assert.match(change,/stroke="#fff"/);assert.match(change,/stroke-width="2"/);assert.equal((change.match(/<rect/g)||[]).length,1);assert.equal((change.match(/<path/g)||[]).length,5);
+ const change=await icon('change-calculation');assert.match(change,/#3572ef/i);assert.match(change,/stroke="#fff"/);assert.match(change,/stroke-width="2"/);assert.equal((change.match(/<rect/g)||[]).length,1);assert.equal((change.match(/<path/g)||[]).length,4);
  const quantityUi=await readFile(new URL('../quantity-ui.js',import.meta.url),'utf8');assert.match(quantityUi,/data-quantity-apply[^>]*><span class="update-icon"[^>]*><\/span>Perbarui Volume/);assert.match(quantityUi,/data-quantity-structural-add/);assert.match(quantityUi,/data-quantity-structural-edit[^>]*><span class="change-calculation-icon"[^>]*><\/span>Ubah Perhitungan/);
 });
 
@@ -272,7 +272,7 @@ test('sidebar artwork uses five-sixths scale and the requested distinct referenc
  for(const color of ['#5686df','#ed464d'])assert.match(tkdnAnalysis,new RegExp(color,'i'));
  for(const old of ['#d2a05f','#6d9fc5','#d96f7a','#c9787d','#8ea675','#d9b469'])assert.doesNotMatch(icons,new RegExp(old,'i'));
  for(const project of ['#ff4b50','#f2385a','fill="#fff"'])assert.match(icons,new RegExp(project,'i'));
- for(const quantity of ['#e95c61','#85b53b','#3c4857','#e5ad21'])assert.match(icons,new RegExp(quantity,'i'));
+ for(const quantity of ['#e95c61','#85b53b','#3c4857','#e5ad21'])assert.match(icons,new RegExp(quantity,'i'));const quantityIcon=icons.match(/quantity: pageIcon\('([^']+)'\)/)?.[1];assert.equal((quantityIcon.match(/<rect/g)||[]).length,4);assert.match(quantityIcon,/x="1" y="1" width="14" height="14"/);assert.match(quantityIcon,/x="17" y="17" width="14" height="14"/);
  const rab=icons.match(/rab: pageIcon\('([^']+)'\)/)?.[1],ahs=icons.match(/export const ahsMenuIcon='([^']+)'/)?.[1];
  for(const color of ['#ec7da2','#f5c389','#8bcaf0'])assert.match(rab,new RegExp(color,'i'));assert.match(rab,/m8\.7 4\.5 7\.3-4\.3/);assert.match(rab,/m17\.1 19\.2 7\.3-4\.3/);
  for(const color of ['#919fc2','#8cdd81','#8bcaf0'])assert.match(ahs,new RegExp(color,'i'));assert.match(ahs,/M15 0A15 15/);assert.match(ahs,/M32 17A15 15/);
