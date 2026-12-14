@@ -65,10 +65,19 @@ export function validateStructuralQuantity(value){
  for(const f of template.fields){const number=Number(value.inputs?.[f.key]);if(!Number.isFinite(number)||number<f.min||number>f.max||(f.integer&&!Number.isInteger(number)))throw Error(`${f.label} harus berada pada rentang ${f.min}–${f.max}${f.integer?' dan berupa bilangan bulat':''}.`);inputs[f.key]=number;}
  return {template:value.template,label:value.label.trim(),inputs};
 }
+export function validateStructuralQuantities(values){
+ if(!Array.isArray(values)||values.length>500)throw Error('Daftar segmen struktur tidak valid atau melebihi 500 segmen.');
+ return values.map(validateStructuralQuantity);
+}
 export function calculateStructuralQuantity(value){
  const clean=validateStructuralQuantity(value),template=structuralTemplates[clean.template],outputs=template.calculate(clean.inputs);
  if(!outputs.length||outputs.some(row=>!Number.isFinite(row.value)||row.value<0||row.value>1e15))throw Error('Hasil perhitungan struktur melampaui batas.');
  return {...clean,templateLabel:template.label,description:template.description,outputs};
+}
+export function calculateStructuralQuantities(values){
+ const segments=validateStructuralQuantities(values).map(calculateStructuralQuantity),outputs=new Map();
+ for(const segment of segments)for(const row of segment.outputs){const key=`${row.key}\u0000${row.unit}`,current=outputs.get(key);if(current)current.value=rounded(current.value+row.value);else outputs.set(key,{...row,segmentCount:0});outputs.get(key).segmentCount++;}
+ return {segments,outputs:[...outputs.values()]};
 }
 export function structuralTargetForUnit(value,unit){
  const calculated=calculateStructuralQuantity(value),normalized=String(unit||'').toLowerCase().replace(/\s/g,'').replace(/²/g,'2').replace(/³/g,'3').replace(/\^/g,'');
@@ -77,4 +86,9 @@ export function structuralTargetForUnit(value,unit){
  const output=calculated.outputs.find(row=>keys.includes(row.key));if(!output)throw Error(`Template ${calculated.templateLabel} tidak menghasilkan satuan RAB ${unit}.`);
  const factor=['ton','t'].includes(normalized)?1/1000:1,total=rounded(output.value*factor);
  return {total,unit,output:{...output,value:total,unit:unit||output.unit},calculated};
+}
+export function structuralTargetsForUnit(values,unit){
+ const clean=validateStructuralQuantities(values);if(!clean.length)throw Error('Tambahkan setidaknya satu segmen perhitungan struktur.');
+ const segments=clean.map(value=>structuralTargetForUnit(value,unit)),labels=[...new Set(segments.map(row=>row.output.label))],total=rounded(segments.reduce((sum,row)=>sum+row.total,0));
+ return {total,unit,output:{key:'structural-total',label:labels.length===1?`Total ${labels[0].toLowerCase()}`:`Total ${labels.join(' + ')}`,value:total,unit},segments};
 }

@@ -1,0 +1,4933 @@
+{
+  "summary": {
+    "catalogEntries": 5637,
+    "selectable": 5196,
+    "referenceOnly": 441,
+    "byDocument": {
+      "iv": 335,
+      "v": 44,
+      "vi": 62
+    },
+    "byStatus": {
+      "review": 21,
+      "reference": 420
+    },
+    "promotedFromParameterMatrix": 14,
+    "heldSourceCodeConflicts": [
+      "A.1.02.4a.2.g",
+      "A.1.02.4a.2.h"
+    ]
+  },
+  "entries": [
+    {
+      "id": "iv:table:65:20",
+      "docId": "iv",
+      "page": 65,
+      "code": "A.1.01.b2.6",
+      "title": "Pembabadan rumput 1 m2, Daerah dengan sudut kemiringan 2,5v:1h s.d. tegak",
+      "status": "review",
+      "issues": []
+    },
+    {
+      "id": "iv:table:155:88",
+      "docId": "iv",
+      "page": 155,
+      "code": "A.3.01.2",
+      "title": "Angkutan Material Bahan Baku, Olahan dan Bahan Jadi Digunakan … (dapat dituliskan pada perhitungan ini menggunakan apa)",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1 Pekerja L.01 OJ",
+        "Baris komponen tanpa koefisien: 2 Mandor L.04 OJ",
+        "Baris komponen tanpa koefisien: 1 Excavator (Std.); Bucket",
+        "Baris komponen tanpa koefisien: 2 Dump truck 7 ton; Bak 6",
+        "Satuan hasil perlu verifikasi"
+      ]
+    },
+    {
+      "id": "iv:table:740:589",
+      "docId": "iv",
+      "page": 740,
+      "code": "A.1.07.4",
+      "title": "Pemasangan 1 m3 berbagai jenis armor, secara manual",
+      "status": "review",
+      "issues": [
+        "Koefisien nonnumerik/bergeser: 1 Pekerja L.01 OH *Pekerja",
+        "Koefisien nonnumerik/bergeser: 2 Tukang Kayu L.02 OH *Tukang",
+        "Koefisien nonnumerik/bergeser: 3 Mandor L.04 OH *Mandor 25,",
+        "Koefisien nonnumerik/bergeser: 1 Armor M.121.x Buah *)",
+        "Koefisien nonnumerik/bergeser: 2 Pasir pasang M.05.b.3 m3 **)"
+      ]
+    },
+    {
+      "id": "iv:table:1376:1124",
+      "docId": "iv",
+      "page": 1376,
+      "code": "A.3.09.2a",
+      "title": "Pasangan U-Ditch: L(lebar) x T (Tinggi) x P (Panjang)",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1 Pekerja L.01 OJ",
+        "Baris komponen tanpa koefisien: 2 Tukang L.02 OJ",
+        "Baris komponen tanpa koefisien: 3 Mandor L.04 OJ",
+        "Baris komponen tanpa koefisien: 1 U-Ditch Uk LxTxP M.39.f buah",
+        "Baris komponen tanpa koefisien: 2 Pasang bekisting pada",
+        "Baris komponen tanpa koefisien: 3 Sambungan beton fc' 40",
+        "Baris komponen tanpa koefisien: 4 Lantai kerja beton fc' 10",
+        "Baris komponen tanpa koefisien: 5 Pasir Urug M.05.3.3 m3",
+        "Baris komponen tanpa koefisien: 1 Vibator",
+        "Baris komponen tanpa koefisien: 2 Flaat Deck Truck 7",
+        "Baris komponen tanpa koefisien: 3 Crane Truck 3 Ton winch",
+        "Baris komponen tanpa koefisien: 5 Ton",
+        "Satuan hasil perlu verifikasi"
+      ]
+    },
+    {
+      "id": "iv:table:1377:1125",
+      "docId": "iv",
+      "page": 1377,
+      "code": "A.3.09.2a1",
+      "title": "Pasangan Tutup U-Ditch: L(lebar) x T (Tinggi) x P (Panjang)",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1 Pekerja L.01 OJ",
+        "Baris komponen tanpa koefisien: 2 Tukang L.02 OJ",
+        "Baris komponen tanpa koefisien: 3 Mandor L.04 OJ",
+        "Baris komponen tanpa koefisien: 1 Tutup U-Ditch Uk LxTxP M.39.ao Buah",
+        "Baris komponen tanpa koefisien: 1 Flaat Deck Truck; 7 Ton;",
+        "Baris komponen tanpa koefisien: 2 Crane Truck 3 ton; Winch",
+        "Baris komponen tanpa koefisien: 5 Ton",
+        "Satuan hasil perlu verifikasi"
+      ]
+    },
+    {
+      "id": "iv:table:1518:1222",
+      "docId": "iv",
+      "page": 1518,
+      "code": "A.3.11.1a",
+      "title": "1 m3 Pas. Batu Belah Secara Manual Dengan Mortar Tipe (...), Beda Tinggi (...)",
+      "status": "review",
+      "issues": [
+        "Kolom koefisien belum dikenali"
+      ]
+    },
+    {
+      "id": "iv:table:1522:1228",
+      "docId": "iv",
+      "page": 1522,
+      "code": "A.3.11.1b",
+      "title": "1 m3 Pas. Batu Belah Secara Semi Mekanis Dengan Mortar Tipe (...), Beda Tinggi (...)",
+      "status": "review",
+      "issues": [
+        "Koefisien nonnumerik/bergeser: 2 Tukang batu L.02 OH *)",
+        "Baris komponen tanpa koefisien: 1 Pekerja L.01 OH",
+        "Baris komponen tanpa koefisien: 3 Mandor L.04 OH",
+        "Koefisien nonnumerik/bergeser: 2 Pasir Pasang M.05.b.3 m3 **)",
+        "Baris komponen tanpa koefisien: 1 Batu belah M.04.a.3 m3",
+        "Baris komponen tanpa koefisien: 3 Portland Cement M.23 kg",
+        "Koefisien nonnumerik/bergeser: 1 E.29.c Hari ***)"
+      ]
+    },
+    {
+      "id": "iv:table:1526:1234",
+      "docId": "iv",
+      "page": 1526,
+      "code": "A.3.11.2a",
+      "title": "1 m3 Pas. Bata Merah Secara Manual Dengan Mortar Tipe (...), Beda Tinggi (...)",
+      "status": "review",
+      "issues": [
+        "Kolom koefisien belum dikenali"
+      ]
+    },
+    {
+      "id": "iv:table:1528:1240",
+      "docId": "iv",
+      "page": 1528,
+      "code": "A.3.11.2b",
+      "title": "1 m3 Pas. Bata Merah Secara Semi Mekanis Dengan Mortar Tipe (...), Beda Tinggi (...)",
+      "status": "review",
+      "issues": [
+        "Koefisien nonnumerik/bergeser: 2 Tukang batu L.02 OH *)",
+        "Baris komponen tanpa koefisien: 1 Pekerja L.01 OH",
+        "Baris komponen tanpa koefisien: 3 Mandor L.04 OH",
+        "Koefisien nonnumerik/bergeser: 2 Pasir Pasang M.05.b.3 m3 **)",
+        "Baris komponen tanpa koefisien: 1 Bata Merah M.25.c Buah",
+        "Baris komponen tanpa koefisien: 3 Portland Cement M.23 kg",
+        "Koefisien nonnumerik/bergeser: 1 E.29.c Hari ***)"
+      ]
+    },
+    {
+      "id": "iv:table:1623:1246",
+      "docId": "iv",
+      "page": 1623,
+      "code": "A.5.2.a.1a",
+      "title": "Contoh RAB Saluran Irigasi",
+      "status": "review",
+      "issues": [
+        "Kolom koefisien belum dikenali",
+        "Akhir tabel melewati batas deteksi",
+        "Satuan hasil perlu verifikasi"
+      ]
+    },
+    {
+      "id": "iv:table:1628:1252",
+      "docId": "iv",
+      "page": 1628,
+      "code": "A.5.2.a.1a",
+      "title": "Contoh RAB Saluran Irigasi",
+      "status": "review",
+      "issues": [
+        "Akhir tabel melewati batas deteksi",
+        "Satuan hasil perlu verifikasi"
+      ]
+    },
+    {
+      "id": "iv:table:1629:1254",
+      "docId": "iv",
+      "page": 1629,
+      "code": "A.5.2.b",
+      "title": "Contoh HPS Saluran Irigasi pra-cetak modular",
+      "status": "review",
+      "issues": [
+        "Kolom koefisien belum dikenali",
+        "Akhir tabel melewati batas deteksi",
+        "Satuan hasil perlu verifikasi"
+      ]
+    },
+    {
+      "id": "iv:table:1630:1255",
+      "docId": "iv",
+      "page": 1630,
+      "code": "A.6.2.c",
+      "title": "Contoh HPS Saluran irigasi (cara mekanis)",
+      "status": "review",
+      "issues": [
+        "Kolom koefisien belum dikenali",
+        "Akhir tabel melewati batas deteksi",
+        "Satuan hasil perlu verifikasi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4a.2.g",
+      "docId": "iv",
+      "page": 6,
+      "code": "A.1.02.4a.2.g",
+      "title": "1 m3 Pasangan batu kosong tidak teratur, kurang padat-banyak rongga, beda tinggi > 6 s.d 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4a.2.h",
+      "docId": "iv",
+      "page": 6,
+      "code": "A.1.02.4a.2.h",
+      "title": "1 m3 Pasangan batu kosong tidak teratur, kurang padat-banyak rongga, beda tinggi > 7 s.d 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.a.2",
+      "docId": "iv",
+      "page": 6,
+      "code": "A.1.02.4b.1.a.2",
+      "title": "1 m3 Bronjong kawat digalvanis, lubang heksagonal 80 x 100mm; Beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.a.3",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.a.3",
+      "title": "1 m3 Bronjong kawat digalvanis, lubang heksagonal 80 x 100mm; Beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.a.5",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.a.5",
+      "title": "1 m3 Bronjong kawat digalvanis, lubang heksagonal 80 x 100mm; Beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.a.6",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.a.6",
+      "title": "1 m3 Bronjong kawat digalvanis, lubang heksagonal 80 x 100mm; Beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.a.7",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.a.7",
+      "title": "1 m3 Bronjong kawat digalvanis, lubang heksagonal 80 x 100mm; Beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.a.8",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.a.8",
+      "title": "1 m3 Bronjong kawat digalvanis, lubang heksagonal 80 x 100mm; Beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.a.9",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.a.9",
+      "title": "1 m3 Bronjong kawat digalvanis, lubang heksagonal 80 x 100mm; Beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.a.10",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.a.10",
+      "title": "1 m3 Bronjong kawat digalvanis, lubang heksagonal 80 x 100mm; Beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.b.2",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.b.2",
+      "title": "1 m3 Bronjong kawat galvanis, lubang heksagonal 100 x 120mm; Beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.b.3",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.b.3",
+      "title": "1 m3 Bronjong kawat galvanis, lubang heksagonal 100 x 120mm; Beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.b.5",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.b.5",
+      "title": "1 m3 Bronjong kawat galvanis, lubang heksagonal 100 x 120mm; Beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.b.6",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.b.6",
+      "title": "1 m3 Bronjong kawat galvanis, lubang heksagonal 100 x 120mm; Beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.b.7",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.b.7",
+      "title": "1 m3 Bronjong kawat galvanis, lubang heksagonal 100 x 120mm; Beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.b.8",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.b.8",
+      "title": "1 m3 Bronjong kawat galvanis, lubang heksagonal 100 x 120mm; Beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.b.9",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.b.9",
+      "title": "1 m3 Bronjong kawat galvanis, lubang heksagonal 100 x 120mm; Beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.b.10",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.b.10",
+      "title": "1 m3 Bronjong kawat galvanis, lubang heksagonal 100 x 120mm; Beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.c.2",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.c.2",
+      "title": "1 m3 Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.c.3",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.c.3",
+      "title": "1 m3 Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.c.5",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.c.5",
+      "title": "1 m3 Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.c.6",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.c.6",
+      "title": "1 m3 Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.c.7",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.c.7",
+      "title": "1 m3 Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.c.8",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.c.8",
+      "title": "1 m3 Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.c.9",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.c.9",
+      "title": "1 m3 Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.c.10",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.c.10",
+      "title": "1 m3 Bronjong Wiremesh M6 lubang 100 x 100 mm; beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.d.2",
+      "docId": "iv",
+      "page": 7,
+      "code": "A.1.02.4b.1.d.2",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100 mm; beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.d.3",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.d.3",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100 mm; beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.d.5",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.d.5",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100 mm; beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.d.6",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.d.6",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100 mm; beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.d.7",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.d.7",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100 mm; beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.d.8",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.d.8",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100 mm; beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.d.9",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.d.9",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100 mm; beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.d.10",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.d.10",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 80 x 100 mm; beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.e.2",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.e.2",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x 120 mm; beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.e.3",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.e.3",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X 120 mm; beda tinggi > 2 s.d 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.e.5",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.e.5",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X 120 mm; beda tinggi > 4 s.d 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.e.6",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.e.6",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x 120 mm; beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.e.7",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.e.7",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X 120 mm; beda tinggi > 6 s.d 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.e.8",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.e.8",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x 120 mm; beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.e.9",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.e.9",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 X 120 mm; beda tinggi > 8 s.d 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.e.10",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.e.10",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami untuk lubang Hexagonal 100 x 120 mm; beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.f.2",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.f.2",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami, untuk lubang kotak 100 x 100 mm; beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.f.3",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.f.3",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami, untuk lubang kotak 100 x 100 mm; beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.f.5",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.f.5",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami, untuk lubang kotak 100 x 100 mm; beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.f.6",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.f.6",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami, untuk lubang kotak 100 x 100 mm; beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.f.7",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.f.7",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami, untuk lubang kotak 100 x 100 mm; beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.f.8",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.f.8",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami, untuk lubang kotak 100 x 100 mm; beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.f.9",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.f.9",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami, untuk lubang kotak 100 x 100 mm; beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.1.f.10",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.1.f.10",
+      "title": "1 m3 Bronjong Tambang Nylon/Rami, untuk lubang kotak 100 x 100 mm; beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.2.b",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.2.b",
+      "title": "1 m3 Bronjong Kawat pabrikasi, Beda tinggi > 1 s.d 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.2.c",
+      "docId": "iv",
+      "page": 8,
+      "code": "A.1.02.4b.2.c",
+      "title": "1 m3 Bronjong Kawat pabrikasi, Beda tinggi > 2 s.d 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.2.e",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.02.4b.2.e",
+      "title": "1 m3 Bronjong Kawat pabrikasi, Beda tinggi > 4 s.d 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.2.f",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.02.4b.2.f",
+      "title": "1 m3 Bronjong Kawat pabrikasi, Beda tinggi > 5 s.d 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.2.g",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.02.4b.2.g",
+      "title": "1 m3 Bronjong Kawat pabrikasi, Beda tinggi > 6 s.d 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.2.h",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.02.4b.2.h",
+      "title": "1 m3 Bronjong Kawat pabrikasi, Beda tinggi > 7 s.d 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.2.i",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.02.4b.2.i",
+      "title": "1 m3 Bronjong Kawat pabrikasi, Beda tinggi > 8 s.d 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.4b.2.j",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.02.4b.2.j",
+      "title": "1 m3 Bronjong Kawat pabrikasi, Beda tinggi > 9 s.d 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.5b.6",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.02.5b.6",
+      "title": "1 m2 Pasangan Filer 2-lapis Karung Goni (permeable)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.02.5b.7",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.02.5b.7",
+      "title": "1 m2 Pasangan Lapisan impermeable 2-lapis Karung Goni dilabur aspal",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.1.a",
+      "docId": "iv",
+      "page": 9,
+      "code": "A.1.03.2b.1.a",
+      "title": "1 m2 Bekisting biasa lantai beton dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.1.b",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.1.b",
+      "title": "1 m2 Bekisting biasa lantai beton dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.1.c",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.1.c",
+      "title": "1 m2 Bekisting biasa lantai beton dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.2.a",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.2.a",
+      "title": "1 m2 Bekisting expose pelat lantai beton dg multiflex 18 mm (TP), JaTm 0,60 m (bahan digunakan berulang 1 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.2.b",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.2.b",
+      "title": "1 m2 Bekisting expose pelat lantai beton dg multiflex 18 mm (TP), JaTm 0,60 m (digunakan berulang 2 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.2.c",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.2.c",
+      "title": "1 m2 Bekisting expose pelat lantai beton dg multiflex 18 mm (TP), JaTm 0,60 m (digunakan berulang 4 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.3.a",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.3.a",
+      "title": "1 m2 Bekisting biasa pelat lantai beton dg papan 3/20 cm (TP) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.3.b",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.3.b",
+      "title": "1 m2 Bekisting biasa pelat lantai beton dg papan 3/20 cm (TP) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.3.c",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.3.c",
+      "title": "1 m2 Bekisting biasa pelat lantai beton dg papan 3/20 cm (TP) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.4.a",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.4.a",
+      "title": "1 m2 perancah bekisting lantai beton dg kaso 5/7 cm tinggi 4 m**, JaTm 0,60 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.4.b",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.4.b",
+      "title": "1 m2 perancah bekisting lantai beton dg kaso 5/7 cm tinggi 4 m**, JaTm 0,60 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.4.c",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.4.c",
+      "title": "1 m2 perancah bekisting lantai beton dg kaso 5/7 cm tinggi 4 m**, JaTm 0,60 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.5.a",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.5.a",
+      "title": "1 m2 perancah bekisting lantai beton dg dolken ø 8 cm – <10 cm tinggi 4 m**, JaTm 0,80 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.5.b",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.5.b",
+      "title": "1 m2 perancah bekisting lantai beton dg dolken ø 8 cm – <10 cm tinggi 4 m**, JaTm 0,80 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.5.c",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.5.c",
+      "title": "1 m2 perancah bekisting lantai beton dg dolken ø 8 cm – <10 cm tinggi 4 m**, JaTm 0,80 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.6.a",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.6.a",
+      "title": "1 m2 perancah bekisting pelat beton dg bambu ø 8 cm – <10 cm tinggi 4 m**, JaTm 0,80 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.6.b",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.6.b",
+      "title": "1 m2 perancah bekisting pelat beton dg bambu ø 8 cm – <10 cm tinggi 4 m**, JaTm 0,80 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2b.6.c",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2b.6.c",
+      "title": "1 m2 perancah bekisting pelat beton dg bambu ø 8 cm – <10 cm tinggi 4 m**, JaTm 0,80 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.1.a",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2c.1.a",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 0,6 m) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.1.b",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2c.1.b",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 0,6 m) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.1.c",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2c.1.c",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 0,6 m) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.2.a",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2c.2.a",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 0,8 m) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.2.b",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2c.2.b",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 0,8 m) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.2.c",
+      "docId": "iv",
+      "page": 10,
+      "code": "A.1.03.2c.2.c",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 0,8 m) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.3.a",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2c.3.a",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 1,2 m) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.3.b",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2c.3.b",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 1,2 m) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.3.c",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2c.3.c",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 1,2 m) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.4.a",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2c.4.a",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 2,0 m) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.4.b",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2c.4.b",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 2,0 m) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2c.4.c",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2c.4.c",
+      "title": "1 m2 Bekisting lantai pakai Floordeck baja berprofil tipe pelat (Bm 2,0 m) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.1.a",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.1.a",
+      "title": "1 m2 Bekisting biasa balok beton dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.1.b",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.1.b",
+      "title": "1 m2 Bekisting biasa balok beton dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.1.c",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.1.c",
+      "title": "1 m2 Bekisting biasa balok beton dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.2.a",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.2.a",
+      "title": "1 m2 Bekisting expose balok beton dengan multiflex 18 mm (TP), JaTm 1,0 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.2.b",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.2.b",
+      "title": "1 m2 Bekisting expose balok beton dengan multiflex 18 mm (TP), JaTm 1,0 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.2.c",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.2.c",
+      "title": "1 m2 Bekisting expose balok beton dengan multiflex 18 mm (TP), JaTm 1,0 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.3.a",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.3.a",
+      "title": "1 m2 Bekisting biasa balok beton dengan papan 3/20 cm (TP) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.3.b",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.3.b",
+      "title": "1 m2 Bekisting biasa balok beton dengan papan 3/20 cm (TP) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.3.c",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.3.c",
+      "title": "1 m2 Bekisting biasa balok beton dengan papan 3/20 cm (TP) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.4.a",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.4.a",
+      "title": "1 m2 Perancah Bekisting balok beton dengan Kaso 5/7 tinggi 4 m**, JaTm 1,0 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.4.b",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.4.b",
+      "title": "1 m2 Perancah Bekisting balok beton dengan Kaso 5/7 tinggi 4 m**, JaTm 1,0 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.4.c",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.4.c",
+      "title": "1 m2 Perancah Bekisting balok beton dengan Kaso 5/7 tinggi 4 m**, JaTm 1,0 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.5.a",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.5.a",
+      "title": "1 m2 Perancah Bekisting balok beton dengan kayu dolken ø 8 cm tinggi 4 m**, JaTm 1,2 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.5.b",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.5.b",
+      "title": "1 m2 Perancah Bekisting balok beton dengan kayu dolken ø 8 cm tinggi 4 m**, JaTm 1,2 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.5.c",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.5.c",
+      "title": "1 m2 Perancah Bekisting balok beton dengan kayu dolken ø 8 cm tinggi 4 m**, JaTm 1,2 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.6.a",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.6.a",
+      "title": "1 m2 Perancah Bekisting balok beton dg Bambu ø 8 cm tinggi 4 m**, JaTm 1,0 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.6.b",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.6.b",
+      "title": "1 m2 Perancah Bekisting balok beton dg Bambu ø 8 cm tinggi 4 m**, JaTm 1,0 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2d.6.c",
+      "docId": "iv",
+      "page": 11,
+      "code": "A.1.03.2d.6.c",
+      "title": "1 m2 Perancah Bekisting balok beton dg Bambu ø 8 cm tinggi 4 m**, JaTm 1,0 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.1.a",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.1.a",
+      "title": "1 m2 Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.1.b",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.1.b",
+      "title": "1 m2 Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.1.c",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.1.c",
+      "title": "1 m2 Bekisting biasa kolom beton dengan multiflex 12 mm atau 18 mm (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.2.a",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.2.a",
+      "title": "1 m2 Bekisting expose kolom beton dengan multiflex 18 mm (bahan digunakan berulang 1 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.2.b",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.2.b",
+      "title": "1 m2 Bekisting expose kolom beton dengan multiflex 18 mm (bahan digunakan berulang 2 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.2.c",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.2.c",
+      "title": "1 m2 Bekisting expose kolom beton dengan multiflex 18 mm (bahan digunakan berulang 4 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.3.a",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.3.a",
+      "title": "1 m2 Bekisting biasa kolom beton dengan papan 3/20 cm (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.3.b",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.3.b",
+      "title": "1 m2 Bekisting biasa kolom beton dengan papan 3/20 cm (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.3.c",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.3.c",
+      "title": "1 m2 Bekisting biasa kolom beton dengan papan 3/20 cm (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.4.a",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.4.a",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi 4 m**, JaTm 1,0 m (bahan kaso digunakan berulang 1 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.4.b",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.4.b",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi 4 m**, JaTm 1,0 m (bahan kaso digunakan berulang 2 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.4.c",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.4.c",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg kayu Kaso 5/7 cm tinggi 4 m**, JaTm 1,0 m (bahan kaso digunakan berulang 4 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.5.a",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.5.a",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg kayu dolken ø 8 cm tinggi 4 m**, JaTm 1,2 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.5.b",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.5.b",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg kayu dolken ø 8 cm tinggi 4 m**, JaTm 1,2 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.5.c",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.5.c",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg kayu dolken ø 8 cm tinggi 4 m**, JaTm 1,2 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.6.a",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.6.a",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg Bambu ø 8 cm tinggi 4 m**, JaTm 1,0 m (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.6.b",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.6.b",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg Bambu ø 8 cm tinggi 4 m**, JaTm 1,0 m (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2e.6.c",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2e.6.c",
+      "title": "1 m2 Perancah Bekisting Kolom beton dg Bambu ø 8 cm tinggi 4 m**, JaTm 1,0 m (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.1.a",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2f.1.a",
+      "title": "1 m2 Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm (bahan digunakan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.1.b",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2f.1.b",
+      "title": "1 m2 Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm (bahan digunakan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.1.c",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2f.1.c",
+      "title": "1 m2 Bekisting biasa dinding beton dengan multiflex 12 mm atau 18 mm (bahan digunakan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.2.a",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2f.2.a",
+      "title": "1 m2 Bekisting expose dinding beton dengan multiflex 18 mm (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.2.b",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2f.2.b",
+      "title": "1 m2 Bekisting expose dinding beton dengan multiflex 18 mm (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.2.c",
+      "docId": "iv",
+      "page": 12,
+      "code": "A.1.03.2f.2.c",
+      "title": "1 m2 Bekisting expose dinding beton dengan multiflex 18 mm (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.3.a",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.3.a",
+      "title": "1 m2 Bekisting biasa dinding beton dengan papan 3/20 cm (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.3.b",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.3.b",
+      "title": "1 m2 Bekisting biasa dinding beton dengan papan 3/20 cm (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.3.c",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.3.c",
+      "title": "1 m2 Bekisting biasa dinding beton dengan papan 3/20 cm (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.4.a",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.4.a",
+      "title": "1 m2 Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5 m** (bahan kaso digunakan berulang 1 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.4.b",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.4.b",
+      "title": "1 m2 Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5 m** (bahan kaso digunakan berulang 2 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.4.c",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.4.c",
+      "title": "1 m2 Perancah/penyokong Bekisting Kaso 5/7 untuk Dinding beton Tm 2,5 m** (bahan kaso digunakan berulang 4 kali)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.5.a",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.5.a",
+      "title": "1 m2 Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5 m** (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.5.b",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.5.b",
+      "title": "1 m2 Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5 m** (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2f.5.c",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2f.5.c",
+      "title": "1 m2 Perancah/penyokong Bekisting Balok 8/12 untuk Dinding beton Tm 4,5 m** (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.1",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.1",
+      "title": "1 m2 Bekisting biasa untuk fondasi dan sloof beton dengan multiflex 12 mm atau 18 mm",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.1.a",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.1.a",
+      "title": "1 m2 Bekisting biasa untuk fondasi dan sloof beton dengan multiflex 12 mm atau 18 mm (bahan digunakan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.1.b",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.1.b",
+      "title": "1 m2 Bekisting biasa untuk fondasi dan sloof beton dengan multiflex 12 mm atau 18 mm (bahan digunakan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.1.c",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.1.c",
+      "title": "1 m2 Bekisting biasa untuk fondasi dan sloof beton dengan multiflex 12 mm atau 18 mm (bahan digunakan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.2.a",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.2.a",
+      "title": "1 m2 Bekisting biasa untuk fondasi dan sloof beton dengan papan 3/20 cm (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.2.b",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.2.b",
+      "title": "1 m2 Bekisting biasa untuk fondasi dan sloof beton dengan papan 3/20 cm (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.2.c",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.2.c",
+      "title": "1 m2 Bekisting biasa untuk fondasi dan sloof beton dengan papan 3/20 cm (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.3.a",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.3.a",
+      "title": "1 m2 Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0 m** (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.3.b",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.3.b",
+      "title": "1 m2 Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0 m** (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2g.3.c",
+      "docId": "iv",
+      "page": 13,
+      "code": "A.1.03.2g.3.c",
+      "title": "1 m2 Perancah Bekisting Kaso 5/7 untuk Sloof dan Fondasi beton Tm 2,0 m** (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2l.1.a",
+      "docId": "iv",
+      "page": 14,
+      "code": "A.1.03.2l.1.a",
+      "title": "1 m2 Bekisting lantai beton ferosemen dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 1x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2l.1.b",
+      "docId": "iv",
+      "page": 14,
+      "code": "A.1.03.2l.1.b",
+      "title": "1 m2 Bekisting lantai beton ferosemen dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 2x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.03.2l.1.c",
+      "docId": "iv",
+      "page": 14,
+      "code": "A.1.03.2l.1.c",
+      "title": "1 m2 Bekisting lantai beton ferosemen dengan multiflex 12 mm atau 18 mm (TP) (bahan berulang 4x)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.07.3.a",
+      "docId": "iv",
+      "page": 17,
+      "code": "A.1.07.3.a",
+      "title": "Pembuatan 1 Buah Kubus Beton 30 cm",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.1.07.7.a",
+      "docId": "iv",
+      "page": 17,
+      "code": "A.1.07.7.a",
+      "title": "1 m2 Pasangan Geotekstil (Land Base)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.01.2c.1",
+      "docId": "iv",
+      "page": 166,
+      "code": "A.3.01.2c.1",
+      "title": "Memuat dan angkut 1 m3 Batu Besar s.d. Batu Belah dari Quarry",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.01.2c.2",
+      "docId": "iv",
+      "page": 168,
+      "code": "A.3.01.2c.2",
+      "title": "Memuat dan angkut 1 m3 Kerakal s.d. Kerikil dan Split",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.01.2c.3",
+      "docId": "iv",
+      "page": 170,
+      "code": "A.3.01.2c.3",
+      "title": "Memuat dan angkut 1 m3 Pasir Kasar s.d. Pasir Halus dan Pasir Urug",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.01.2c.3.a",
+      "docId": "iv",
+      "page": 172,
+      "code": "A.3.01.2c.3.a",
+      "title": "Mengolah Batu/Medium Boulder Primary menjadi Agregat Kasar dan Agregat Halus JENIS PEKERJAAN : Pengolahan Batu/Medium Boulder Primary menjadi Agregat Kasar dan Agregat Halus",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.01.2c.3.b",
+      "docId": "iv",
+      "page": 174,
+      "code": "A.3.01.2c.3.b",
+      "title": "Mengolah Batu/Gravel Secondary menjadi Agregat Kasar dan Agregat Halus JENIS PEKERJAAN : Pengolahan Batu/Gravel Secondary menjadi Agregat Kasar dan Agregat Halus",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.01.2c.4",
+      "docId": "iv",
+      "page": 176,
+      "code": "A.3.01.2c.4",
+      "title": "Memuat dan angkut 1 m3 Tanah Biasa s.d. Tanah Liat, Tanah Lempung dan Tanah Urug",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.01.2c.5",
+      "docId": "iv",
+      "page": 178,
+      "code": "A.3.01.2c.5",
+      "title": "Memuat dan angkut 1 m3 Tanah Keras/Cadas",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.01.2c.6",
+      "docId": "iv",
+      "page": 180,
+      "code": "A.3.01.2c.6",
+      "title": "Memuat dan angkut 1 m3 Air Beton dan Air Bersih",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.02.1c",
+      "docId": "iv",
+      "page": 21,
+      "code": "A.3.02.1c",
+      "title": "Penambahan tanah bahan tanggul dari BA diangkut oleh DT ke Lokasi Pekerjaan",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.04.2",
+      "docId": "iv",
+      "page": 394,
+      "code": "A.3.04.2",
+      "title": "Pembuatan s.d. Pengecoran Campuran Beton Secara Mekanis di BP yang diangkut Truck Mixer ke Lokasi Pekerjaan",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.06.3d",
+      "docId": "iv",
+      "page": 28,
+      "code": "A.3.06.3d",
+      "title": "Penulangan + Pengecoran 1 m' Pondasi Tiang Bor ∅ 100 cm, dari Batching Plant diangkut Truck Mixer Beton",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.07.7",
+      "docId": "iv",
+      "page": 30,
+      "code": "A.3.07.7",
+      "title": "Mengangkat A-JACK dari Gudang ke Trailer dan diangkut ke Lokasi Pekerjaan oleh Kapal Kayu",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.08.2o",
+      "docId": "iv",
+      "page": 898,
+      "code": "A.3.08.2o",
+      "title": "1 lokasi Pasang dan bongkar Peralatan Uji Pemompaan",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.08.3.4.a.3.f",
+      "docId": "iv",
+      "page": 35,
+      "code": "A.3.08.3.4.a.3.f",
+      "title": "Pengangkutan dan Pemasangan Mitrebend 45° DN 2000 (jarak 15,0 km)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.1.b",
+      "docId": "iv",
+      "page": 44,
+      "code": "A.3.11.1a.1.b",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.1.c",
+      "docId": "iv",
+      "page": 44,
+      "code": "A.3.11.1a.1.c",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.1.d",
+      "docId": "iv",
+      "page": 44,
+      "code": "A.3.11.1a.1.d",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.1.e",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.1.e",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.1.g",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.1.g",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.1.h",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.1.h",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.1.i",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.1.i",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.1.j",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.1.j",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.b",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.b",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.c",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.c",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.d",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.d",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.e",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.e",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.f",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.f",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.g",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.g",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.h",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.h",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.i",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.i",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.2.j",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.2.j",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.b",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.b",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.c",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.c",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.d",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.d",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.e",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.e",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.f",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.f",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.g",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.g",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.h",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.h",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.i",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.i",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.3.j",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.3.j",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.b",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.4.b",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.c",
+      "docId": "iv",
+      "page": 45,
+      "code": "A.3.11.1a.4.c",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.d",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1a.4.d",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.e",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1a.4.e",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.f",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1a.4.f",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.g",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1a.4.g",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.h",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1a.4.h",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.i",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1a.4.i",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1a.4.j",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1a.4.j",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.1.b",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.1.b",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.1.c",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.1.c",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.1.d",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.1.d",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.1.e",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.1.e",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.1.g",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.1.g",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.1.h",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.1.h",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.1.i",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.1.i",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.1.j",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.1.j",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.b",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.b",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.c",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.c",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.d",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.d",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.e",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.e",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.f",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.f",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.g",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.g",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.h",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.h",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.i",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.i",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.2.j",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.2.j",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.b",
+      "docId": "iv",
+      "page": 46,
+      "code": "A.3.11.1b.3.b",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.c",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.3.c",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.d",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.3.d",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.e",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.3.e",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.f",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.3.f",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.g",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.3.g",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.h",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.3.h",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.i",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.3.i",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.3.j",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.3.j",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.b",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.b",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.c",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.c",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.d",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.d",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.e",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.e",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.f",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.f",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.g",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.g",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.h",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.h",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.i",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.i",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.1b.4.j",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.1b.4.j",
+      "title": "1 m3 Pas. Batu Belah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.1.b",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.2a.1.b",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.1.c",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.2a.1.c",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.1.d",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.2a.1.d",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.1.e",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.2a.1.e",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.1.g",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.2a.1.g",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.1.h",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.2a.1.h",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.1.i",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.2a.1.i",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.1.j",
+      "docId": "iv",
+      "page": 47,
+      "code": "A.3.11.2a.1.j",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Manual, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.b",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.b",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.c",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.c",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.d",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.d",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.e",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.e",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.f",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.f",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.g",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.g",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.h",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.h",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.i",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.i",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.2.j",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.2.j",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Manual, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.b",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.b",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.c",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.c",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.d",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.d",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.e",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.e",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.f",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.f",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.g",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.g",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.h",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.h",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.i",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.i",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.3.j",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.3.j",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Manual, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.b",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.b",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.c",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.c",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.d",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.d",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.e",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.e",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.f",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.f",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.g",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.g",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.h",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.h",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.i",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.i",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2a.4.j",
+      "docId": "iv",
+      "page": 48,
+      "code": "A.3.11.2a.4.j",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Manual, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.2",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.2",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.3",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.3",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.4",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.4",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.5",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.5",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.6",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.6",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.7",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.7",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.8",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.8",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.9",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.9",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.1.j",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.1.j",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe M (17,2 MPa), Semi- Mekanis, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.b",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.b",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.c",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.c",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.d",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.d",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.e",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.e",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.f",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.f",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.g",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.g",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.h",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.h",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.i",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.i",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.2.j",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.2.j",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe S (12,5 MPa), Semi- Mekanis, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.b",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.3.b",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.c",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.3.c",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.d",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.3.d",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.e",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.3.e",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.f",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.3.f",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.g",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.3.g",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.h",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.3.h",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.i",
+      "docId": "iv",
+      "page": 49,
+      "code": "A.3.11.2b.3.i",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.3.j",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.3.j",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe N (5,2 MPa), Semi- Mekanis, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.b",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.b",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 1 s.d. 2 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.c",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.c",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 2 s.d. 3 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.d",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.d",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 3 s.d. 4 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.e",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.e",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 4 s.d. 5 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.f",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.f",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 5 s.d. 6 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.g",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.g",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 6 s.d. 7 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.h",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.h",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 7 s.d. 8 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.i",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.i",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 8 s.d. 9 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc:A.3.11.2b.4.j",
+      "docId": "iv",
+      "page": 50,
+      "code": "A.3.11.2b.4.j",
+      "title": "1 m3 Pas. Bata Merah dengan Mortar tipe O (2,4 MPa), Semi- Mekanis, beda tinggi > 9 s.d. 10 m'",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:607",
+      "docId": "iv",
+      "page": 22,
+      "code": "A.3.03.1",
+      "title": "Pengerukan Sedimen di Waduk/Danau dengan Kapal Keruk, Kedalaman 10 m'",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:608",
+      "docId": "iv",
+      "page": 22,
+      "code": "A.3.03.1",
+      "title": "Pengerukan 1 m3 sedimen di waduk/danau dengan kapal keruk kedalaman 50 m’",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:619",
+      "docId": "iv",
+      "page": 22,
+      "code": "A.3.03.6a",
+      "title": "Pemuatan ke DT setiap 1 m3 Gulma Air Hasil Pengangkatan/Pemanenan, dan Pengangkutannya ke Lokasi Disposal Area",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:620",
+      "docId": "iv",
+      "page": 22,
+      "code": "A.3.03.6a",
+      "title": "Penghamparan, Perataan dan Perapihan 1 m2 Hasil galian di Disposal Area, Menggunakan 5-rate estafet",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:621",
+      "docId": "iv",
+      "page": 22,
+      "code": "A.3.03.6a",
+      "title": "Perataan dan Perapihan 1 m2 Permukaan Disposal Area untuk Gulma Air (Manual)",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:1227",
+      "docId": "iv",
+      "page": 40,
+      "code": "A.3.08.3.4.b.6.a",
+      "title": "Pengangkutan dan Pemasangan Reducer DN 2000 x DN 1200 (jarak 1.0 km)",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:1228",
+      "docId": "iv",
+      "page": 40,
+      "code": "A.3.08.3.4.b.6.b",
+      "title": "Pengangkutan dan Pemasangan Reducer DN 2000 x DN 1200 (jarak 2.0 km)",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:1229",
+      "docId": "iv",
+      "page": 40,
+      "code": "A.3.08.3.4.b.6.c",
+      "title": "Pengangkutan dan Pemasangan Reducer DN 2000 x DN 1200 (jarak 2.5 km)",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:1230",
+      "docId": "iv",
+      "page": 40,
+      "code": "A.3.08.3.4.b.6.d",
+      "title": "Pengangkutan dan Pemasangan Reducer DN 2000 x DN 1200 (jarak 5.0 km)",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:1231",
+      "docId": "iv",
+      "page": 40,
+      "code": "A.3.08.3.4.b.6.e",
+      "title": "Pengangkutan dan Pemasangan Reducer DN 2000 x DN 1200 (jarak 10 km)",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "iv:toc-variant:1232",
+      "docId": "iv",
+      "page": 40,
+      "code": "A.3.08.3.4.b.6.f",
+      "title": "Pengangkutan dan Pemasangan Reducer DN 2000 x DN 1200 (jarak 15 km)",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "v:table:1786:606",
+      "docId": "v",
+      "page": 1786,
+      "code": "I.27",
+      "title": "Concrete Cutter 30 cm (9.1.(23))",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1. Concrete Cutter (0,5-0,7 m/menit)"
+      ]
+    },
+    {
+      "id": "v:table:2352:822",
+      "docId": "v",
+      "page": 2352,
+      "code": "I.243",
+      "title": "Kisi Pohon (Tree Grate) Diameter 60 cm (9.3.(28a))",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1. Pekerja L01 Jam 0,2000 27.643,54 5.528,71",
+        "Baris komponen tanpa koefisien: 2. Tukang L02 Jam 0,1000 29.049,71 2.904,97",
+        "Baris komponen tanpa koefisien: 3. Mandor L03 Jam 0,1000 33.312,62 3.331,26",
+        "Baris komponen tanpa koefisien: 1. Iron Cast Tree Grade D60 M370b Buah 1,0000 1.900.000,00 1.900.000,00",
+        "Baris komponen tanpa koefisien: 1. Alat Bantu Ls 1,0000 0,00 0,00"
+      ]
+    },
+    {
+      "id": "v:table:2354:823",
+      "docId": "v",
+      "page": 2354,
+      "code": "I.244",
+      "title": "Kisi Pohon (Tree Grate) Kotak Ukuran 60 cm × 60 cm (9.3.(29a))",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1. Pekerja L01 Jam 0,2000 27.643,54 5.528,71",
+        "Baris komponen tanpa koefisien: 2. Tukang L02 Jam 0,1000 29.049,71 2.904,97",
+        "Baris komponen tanpa koefisien: 3. Mandor L03 Jam 0,1000 33.312,62 3.331,26",
+        "Baris komponen tanpa koefisien: 1. Iron Cast Tree Grade Kotak 60 x 60 M370c Buah 1,0000 2.100.000,00 2.100.000,00",
+        "Baris komponen tanpa koefisien: 1. Alat Bantu Ls 1,0000 0,00 0,00"
+      ]
+    },
+    {
+      "id": "v:table:2360:825",
+      "docId": "v",
+      "page": 2360,
+      "code": "I.246",
+      "title": "Tempat Sampah yang Digalvanisasi (Galvanized) (9.3.(31a))",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1. Tempat Sampah Galvanis 75 Liter M371 Buah 1,0000 120.000,00 120.000,00",
+        "Baris komponen tanpa koefisien: 1. Alat Bantu Ls 1,0000 0,00 0,00"
+      ]
+    },
+    {
+      "id": "v:table:2362:826",
+      "docId": "v",
+      "page": 2362,
+      "code": "I.247",
+      "title": "Tempat Sampah dengan Penutup Kayu yang Digalvanisasi (Galvanized) (9.3.(31b))",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1. Tempat Sampah Galvanis 75 Liter + Tutup",
+        "Baris komponen tanpa koefisien: 1. Alat Bantu Ls 1,0000 0,00 0,00"
+      ]
+    },
+    {
+      "id": "v:table:2367:828",
+      "docId": "v",
+      "page": 2367,
+      "code": "I.249",
+      "title": "Bangku/Kursi (Cast Iron) Dilapis Kayu (9.3.(32b))",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1. Kursi Taman Cast Iron + Kayu M372 Buah 1,0000 1.500.000,00 1.500.000,00",
+        "Baris komponen tanpa koefisien: 1. Alat Bantu Ls 1,0000 0,00 0,00"
+      ]
+    },
+    {
+      "id": "v:table:2382:833",
+      "docId": "v",
+      "page": 2382,
+      "code": "I.254",
+      "title": "Penanda Tempat (9.3.(35))",
+      "status": "review",
+      "issues": [
+        "Baris komponen tanpa koefisien: 1. Tukang L02 Jam 0,4000 29.049,71 11.619,88",
+        "Baris komponen tanpa koefisien: 1. Penanda Tempat berupa lightbox acrylic (Lampu",
+        "Baris komponen tanpa koefisien: 1. Alat Bantu Ls 1,0000 0,00 0,00"
+      ]
+    },
+    {
+      "id": "v:toc:A.1",
+      "docId": "v",
+      "page": 31,
+      "code": "A.1",
+      "title": "Mobilisasi (1.2)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:A.3",
+      "docId": "v",
+      "page": 34,
+      "code": "A.3",
+      "title": "Building Information Modelling (BIM) (1.13.(1))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:A.4",
+      "docId": "v",
+      "page": 37,
+      "code": "A.4",
+      "title": "Pengeboran, termasuk SPT dan Laporan (1.20.(1))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:A.5",
+      "docId": "v",
+      "page": 38,
+      "code": "A.5",
+      "title": "Sondir termasuk Laporan (1.20.(2))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:A.6",
+      "docId": "v",
+      "page": 39,
+      "code": "A.6",
+      "title": "DCP-CBR termasuk Laporan (1.20.(3))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:A.7",
+      "docId": "v",
+      "page": 40,
+      "code": "A.7",
+      "title": "Sistem Manajemen Keselamatan Konstruksi (SMKK)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:C.3",
+      "docId": "v",
+      "page": 323,
+      "code": "C.3",
+      "title": "Galian Batu (3.1.(3))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:C.54",
+      "docId": "v",
+      "page": 451,
+      "code": "C.54",
+      "title": "Pisometer Pipa Terbuka Casagrande atau Open/ Water Standpipe Piezometer (Pemantauan Tekanan Air Pori) (3.7.(1))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:C.55",
+      "docId": "v",
+      "page": 452,
+      "code": "C.55",
+      "title": "Vibrating Wire Piezometer (Pemantauan Tekanan Air Pori pada Kedalaman Tertentu) (3.7.(2))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:C.56",
+      "docId": "v",
+      "page": 453,
+      "code": "C.56",
+      "title": "Settlement Plate (Pemantauan Penurunan Vertikal) (3.7.(3))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:C.57",
+      "docId": "v",
+      "page": 454,
+      "code": "C.57",
+      "title": "Extensometer (Pemantauan Penurunan Vertikal pada Kedalaman Tertentu) (3.7.(4))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:C.58",
+      "docId": "v",
+      "page": 455,
+      "code": "C.58",
+      "title": "Inklinometer (Pemantauan Pergerakan Horizontal) (3.7.(5))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.7",
+      "docId": "v",
+      "page": 939,
+      "code": "G.7",
+      "title": "Beton struktur memadat sendiri, fc’45 MPa (7.1.(2c))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.136",
+      "docId": "v",
+      "page": 1266,
+      "code": "G.136",
+      "title": "Perlengkapan Pemantauan Pengukuran Ultrasonik untuk Tiang Diamater 500 mm (7.6.(20a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.138",
+      "docId": "v",
+      "page": 1269,
+      "code": "G.138",
+      "title": "Pengujian Pembebanan Statis pada Tiang Diameter 500 mm dengan Beban Hidrolik Cara Beban Siklik (7.6.(22a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.139",
+      "docId": "v",
+      "page": 1270,
+      "code": "G.139",
+      "title": "Pengujian Pembebanan Statis pada Tiang Diameter 500 mm dengan beban hidrolik Cara Beban Bertahap (7.6.(23a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.140",
+      "docId": "v",
+      "page": 1271,
+      "code": "G.140",
+      "title": "Pengujian Pembebanan Statis pada Tiang Diameter 500 mm dengan meja beban statis Cara Beban Siklik (7.6.(24a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.141",
+      "docId": "v",
+      "page": 1272,
+      "code": "G.141",
+      "title": "Pengujian Pembebanan Statis pada Tiang Diameter 500 mm dengan meja beban statis Cara Beban Bertahap (7.6.(25a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.142",
+      "docId": "v",
+      "page": 1273,
+      "code": "G.142",
+      "title": "Pengujian Crosshole Sonic Logging (CSL) pada Tiang Bor Beton Diameter 800 mm (7.6.(26a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.143",
+      "docId": "v",
+      "page": 1274,
+      "code": "G.143",
+      "title": "Pengujian Crosshole Sonic Logging (CSL) pada Tiang Bor Beton Diameter 400 mm (7.6.(26b).400)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.144",
+      "docId": "v",
+      "page": 1275,
+      "code": "G.144",
+      "title": "Pengujian Crosshole Sonic Logging (CSL) pada Tiang Bor Beton Diameter 500 mm (7.6.(26b).500)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.145",
+      "docId": "v",
+      "page": 1276,
+      "code": "G.145",
+      "title": "Pengujian Crosshole Sonic Logging (CSL) pada Tiang Bor Beton Diameter 600 mm (7.6.(26b).600)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.146",
+      "docId": "v",
+      "page": 1277,
+      "code": "G.146",
+      "title": "Pengujian Crosshole Sonic Logging (CSL) pada Tiang Bor Beton Diameter 1000 mm (7.6.(26b).1000)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.147",
+      "docId": "v",
+      "page": 1278,
+      "code": "G.147",
+      "title": "Pengujian Pembebanan Dinamis Jenis PDLT (Pile Dynamic Load Testing) pada Tiang Diameter 800 mm (7.6.(27a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.148",
+      "docId": "v",
+      "page": 1279,
+      "code": "G.148",
+      "title": "Pengujian Pembebanan Dinamis Jenis PDLT (Pile Dynamic Load Testing) pada Tiang Diameter 400 mm (7.6.(27b).400)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.149",
+      "docId": "v",
+      "page": 1280,
+      "code": "G.149",
+      "title": "Pengujian Pembebanan Dinamis Jenis PDLT (Pile Dynamic Load Testing) pada Tiang Diameter 500 mm (7.6.(27b).500)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.150",
+      "docId": "v",
+      "page": 1281,
+      "code": "G.150",
+      "title": "Pengujian Pembebanan Dinamis Jenis PDLT (Pile Dynamic Load Testing) pada Tiang Diameter 600 mm (7.6.(27b).600)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.151",
+      "docId": "v",
+      "page": 1282,
+      "code": "G.151",
+      "title": "Pengujian Pembebanan Dinamis Jenis PDLT (Pile Dynamic Load Testing) pada Tiang Diameter 1000 mm (7.6.(27b).1000)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.152",
+      "docId": "v",
+      "page": 1283,
+      "code": "G.152",
+      "title": "Pengujian Pembebanan Horizontal (Lateral Loading Test) untuk Tiang Diamater 500 mm (7.6.(28a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.153",
+      "docId": "v",
+      "page": 1284,
+      "code": "G.153",
+      "title": "Pengujian Pembebanan Horizontal (Lateral Loading Test) untuk Tiang Diamater 400 mm (7.6.(28b).400)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.154",
+      "docId": "v",
+      "page": 1285,
+      "code": "G.154",
+      "title": "Pengujian Pembebanan Horizontal (Lateral Loading Test) untuk Tiang Diamater 600 mm (7.6.(28b).600)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.155",
+      "docId": "v",
+      "page": 1286,
+      "code": "G.155",
+      "title": "Pengujian Keutuhan Tiang (Pile Integrity Test, (PIT)) (7.6.(29))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:G.221",
+      "docId": "v",
+      "page": 1443,
+      "code": "G.221",
+      "title": "Pengujian Pembebanan Jembatan (7.17.(1))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:I.2",
+      "docId": "v",
+      "page": 1735,
+      "code": "I.2",
+      "title": "Pekerja Biasa (9.1.(2))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:I.3",
+      "docId": "v",
+      "page": 1737,
+      "code": "I.3",
+      "title": "Tukang Kayu, Tukang Batu, dan sebagainya (9.1.(3))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:J.49",
+      "docId": "v",
+      "page": 3069,
+      "code": "J.49",
+      "title": "Pembersihan Drainase dan Saluran Samping (10.1.(26))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "v:toc:J.75",
+      "docId": "v",
+      "page": 3124,
+      "code": "J.75",
+      "title": "Pengecatan Dinding Beton Sandaran (10.2.(12b))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:table:1380:2386",
+      "docId": "vi",
+      "page": 1380,
+      "code": "6.7.1",
+      "title": "Sambungan Rumah Air Minum",
+      "status": "review",
+      "issues": [
+        "Kolom koefisien belum dikenali",
+        "Akhir tabel melewati batas deteksi",
+        "Satuan hasil perlu verifikasi"
+      ]
+    },
+    {
+      "id": "vi:toc:1.1.4.5",
+      "docId": "vi",
+      "page": 176,
+      "code": "1.1.4.5",
+      "title": "Patok Tetap Bantu (PTB) (Lihat Permen PUPR Nomor 8 Tahun 2023 Lampiran B U.1.2.1.e.3 (a))",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.1a",
+      "docId": "vi",
+      "page": 53,
+      "code": "2.2.1.1.1a",
+      "title": "1 kg Penulangan slab untuk BjTS diameter < 12 mm, cara Manual (untuk bangunan gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.2a",
+      "docId": "vi",
+      "page": 53,
+      "code": "2.2.1.1.2a",
+      "title": "1 kg Penulangan slab untuk BjTS diameter ≥ 12 mm, cara Semi mekanis (untuk bangunan gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.3a",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.3a",
+      "title": "1 kg Penulangan kolom, balok, ring balk, dan sloof untuk BjTS diameter < 12 mm, cara Manual (untuk bangunan gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.4.a",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.4.a",
+      "title": "1 kg Penulangan kolom, balok, ring balk, sloof, dan shearwall untuk BjTS diameter ≥ 12 mm, cara Semi mekanis (untuk bangunan gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.5a",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.5a",
+      "title": "1 kg Penulangan Wiremesh M7 untuk slab atau dinding atau Ferrocement secara manual (untuk Bangunan Gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.5b",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.5b",
+      "title": "1 kg Penulangan Wiremesh M8 untuk slab atau dinding atau Ferrocement secara manual (untuk Bangunan Gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.5c",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.5c",
+      "title": "1 kg Penulangan Wiremesh M9 untuk slab atau dinding atau Ferrocement secara manual (untuk Bangunan Gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.5d",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.5d",
+      "title": "1 kg Penulangan Wiremesh M10 untuk slab atau dinding atau Ferrocement secara manual (untuk Bangunan Gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.6a",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.6a",
+      "title": "1 kg Penulangan Wiremesh M7 untuk slab atau dinding atau Ferrocement secara semi mekanis (untuk Bangunan Gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.6b",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.6b",
+      "title": "1 kg Penulangan Wiremesh M8 untuk slab atau dinding atau Ferrocement secara semi mekanis (untuk Bangunan Gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.1.6c",
+      "docId": "vi",
+      "page": 54,
+      "code": "2.2.1.1.6c",
+      "title": "1 kg Penulangan Wiremesh M9 untuk slab atau dinding atau Ferrocement secara semi mekanis (untuk Bangunan Gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.2.1",
+      "docId": "vi",
+      "page": 55,
+      "code": "2.2.1.2.1",
+      "title": "Pemasangan 1 m’ PVC Waterstop lebar 150 mm (untuk Bangunan Gedung)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:2.2.1.3.11",
+      "docId": "vi",
+      "page": 55,
+      "code": "2.2.1.3.11",
+      "title": "Bongkar 1 m2 bekisting secara hati - hati pada bangunan gedung (untuk beton expose dan/atau pemanfaatan kembali bekisting)",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:3.11.4.13.1",
+      "docId": "vi",
+      "page": 75,
+      "code": "3.11.4.13.1",
+      "title": "Pasangan 1 m2 Kawat Nyamuk Rangka Kayu kelas II",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:3.13.6",
+      "docId": "vi",
+      "page": 76,
+      "code": "3.13.6",
+      "title": "Pemasangan 1 buah tangga servis tinggi 4 meter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.2",
+      "docId": "vi",
+      "page": 77,
+      "code": "4.1.1.2",
+      "title": "Analisis Produktivitas Truck Angkutan Pohon Kecil di Polybag 20 Liter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.4",
+      "docId": "vi",
+      "page": 77,
+      "code": "4.1.1.4",
+      "title": "Analisis Produktivitas Truck Angkutan Pohon Kecil di Polybag 25 Liter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.6",
+      "docId": "vi",
+      "page": 77,
+      "code": "4.1.1.6",
+      "title": "Analisis Produktivitas Truck Angkutan Pohon Sedang di Polybag 50 Liter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.8",
+      "docId": "vi",
+      "page": 77,
+      "code": "4.1.1.8",
+      "title": "Analisis Produktivitas Truck Angkutan Pohon Sedang di Polybag 75 Liter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.10",
+      "docId": "vi",
+      "page": 77,
+      "code": "4.1.1.10",
+      "title": "Analisis Produktivitas Truck Angkutan Pohon Besar di Polybag 100 Liter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.12",
+      "docId": "vi",
+      "page": 77,
+      "code": "4.1.1.12",
+      "title": "Analisis Produktivitas Truck Angkutan Pohon Besar di Polybag 150 Liter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.18",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.18",
+      "title": "Analisis Produktivitas Angkutan Palem Rumpun Kecil di Polybag 11 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.20",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.20",
+      "title": "Analisis Produktivitas Angkutan Palem Rumpun Kecil di Polybag 20 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.22",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.22",
+      "title": "Analisis Produktivitas Angkutan Truck Palem Rumpun Besar di Polybag 50 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.24",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.24",
+      "title": "Analisis Produktivitas Angkutan Palem Tunggal Kecil di Polybag 11 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.26",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.26",
+      "title": "Analisis Produktivitas Angkutan Palem Tunggal Kecil di Polybag 20 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.28",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.28",
+      "title": "Analisis Produktivitas Angkutan Palem Tunggal Kecil di Polybag 25 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.30",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.30",
+      "title": "Analisis Produktivitas Angkutan Truck Palem Tunggal Kecil di Polybag 50 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.32",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.32",
+      "title": "Analisis Produktivitas Angkutan Truck Palem Tunggal Besar di Polybag 100 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.34",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.34",
+      "title": "Analisis Produktivitas Angkutan Truck Palem Tunggal Besar di Polybag 150 L",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.38",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.38",
+      "title": "Analisis Produktivitas Angkutan Semak di Polybag 11 Liter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.40",
+      "docId": "vi",
+      "page": 78,
+      "code": "4.1.1.40",
+      "title": "Analisis Produktivitas Angkutan Semak di Polybag 20 Liter",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:4.1.1.46",
+      "docId": "vi",
+      "page": 568,
+      "code": "4.1.1.46",
+      "title": "Harga Satuan Dasar Water Truck untuk Penyiraman",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:8.1.8.1",
+      "docId": "vi",
+      "page": 144,
+      "code": "8.1.8.1",
+      "title": "1 m' Saluran U-Ditch 30x30x120 cm dengan lantai kerja f'c 7,5 MPa",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc:8.3.8.3",
+      "docId": "vi",
+      "page": 146,
+      "code": "8.3.8.3",
+      "title": "1 m' Box Culvert 60x60x100 cm dengan lantai kerja f'c 7,5 MPa",
+      "status": "reference",
+      "issues": [
+        "Rincian tabel belum terhubung ke kode daftar isi"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1317",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 500 x 100 mm TRU OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1318",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 500 x 100 mm TRC Powder Coating",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1319",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 500 x 100 mm TRC Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1320",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 500 x 100 mm TRC OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1321",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 400 x 100 mm TRU Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1322",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 400 x 100 mm TRU OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1323",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 400 x 100 mm TRC Powder Coating",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1324",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 400 x 100 mm TRC Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1325",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 400 x 100 mm TRC OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1326",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.10",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 300 x 100 mm TRU Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1327",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 300 x 100 mm TRU OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1328",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 300 x 100 mm TRC Powder Coating",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1329",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 300 x 100 mm TRC Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1330",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 300 x 100 mm TRC OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1331",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 200 x 100 mm TRU Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1332",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 200 x 100 mm TRU OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1333",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 200 x 100 mm TRC Powder Coating",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1334",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 200 x 100 mm TRC Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1335",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 200 x 100 mm TRC OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1336",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.11",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 150 x 100 mm TRU Powder Coating",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1337",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.12",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 150 x 100 mm TRU Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1338",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.12",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 150 x 100 mm TRU OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1339",
+      "docId": "vi",
+      "page": 102,
+      "code": "5.1.1.12.12",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 150 x 100 mm TRC Powder Coating",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1340",
+      "docId": "vi",
+      "page": 103,
+      "code": "5.1.1.12.12",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 150 x 100 mm TRC Hot Dip Galvanized",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    },
+    {
+      "id": "vi:toc-variant:1341",
+      "docId": "vi",
+      "page": 103,
+      "code": "5.1.1.12.12",
+      "title": "Pemasangan 1 Unit Kabel Tray (Vertikal) 150 x 100 mm TRC OCP",
+      "status": "reference",
+      "issues": [
+        "Kode berulang: varian harus dicocokkan dengan tabel sumber"
+      ]
+    }
+  ]
+}
