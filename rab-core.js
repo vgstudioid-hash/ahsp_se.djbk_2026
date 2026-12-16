@@ -339,6 +339,7 @@ export function validateProject(p) {
   for (const field of ['overhead', 'tax']) if (nonnegative(p[field]) > 100) throw Error('Persentase harus 0–100.');
   const {rates,resourceMeta}=validatePriceProfile(p);
   const regional=validatePriceRegions(p,rates,resourceMeta);
+  const itemIdMap=new Map();
   const items = p.items.map(item => {
     for (const k of ['code', 'title', 'unit', 'group']) if (typeof item[k] !== 'string' || item[k].length > 2000) throw Error('Identitas pekerjaan tidak valid.');
     if(item.ahsTitle!=null&&(typeof item.ahsTitle!=='string'||item.ahsTitle.length>2000)||item.catalogId!=null&&(typeof item.catalogId!=='string'||item.catalogId.length>300))throw Error('Identitas AHS tidak valid.');
@@ -353,12 +354,14 @@ export function validateProject(p) {
     if(item.heading&&(quantityRows.length||structuralQuantities.length))throw Error('Judul WBS tidak memiliki rincian Quantity.');
     if(quantityLinked&&quantityMode==='structural'&&!structuralQuantities.length)throw Error('Perhitungan struktur belum tersedia untuk volume yang terhubung.');
     const volume=quantityLinked?(quantityMode==='structural'?structuralTargetsForUnit(structuralQuantities,item.unit).total:quantitySummary(quantityRows,item.unit).total):nonnegative(item.volume);
-    return prepareItemResources({ id: crypto.randomUUID(), recapVolume:item.recapVolume==null?1:nonnegative(item.recapVolume), code: item.code, title: wbsLevel===1?item.title.toLocaleUpperCase('id'):item.title, titleEdited: Boolean(item.titleEdited), ...(item.ahsTitle?{ahsTitle:item.ahsTitle}:{}), ...(item.catalogId?{catalogId:item.catalogId}:{}), unit: item.unit, group: item.group, docId: item.docId || '', page, note: String(item.note || '').slice(0,4000), remarks: item.remarks || '', heading: Boolean(item.heading), wbsLevel, empirical: Boolean(item.empirical), adjusted: Boolean(item.adjusted), manual: Boolean(item.manual || item.empirical || item.adjusted), volume, quantityRows, quantityMode, ...(structuralQuantities.length?{structuralQuantities}:{}), quantityLinked, components: item.components.map(c => {
+    const newId=crypto.randomUUID();if(typeof item.id==='string'&&item.id)itemIdMap.set(item.id,newId);
+    return prepareItemResources({ id:newId, recapVolume:item.recapVolume==null?1:nonnegative(item.recapVolume), code: item.code, title: wbsLevel===1?item.title.toLocaleUpperCase('id'):item.title, titleEdited: Boolean(item.titleEdited), ...(item.ahsTitle?{ahsTitle:item.ahsTitle}:{}), ...(item.catalogId?{catalogId:item.catalogId}:{}), unit: item.unit, group: item.group, docId: item.docId || '', page, note: String(item.note || '').slice(0,4000), remarks: item.remarks || '', heading: Boolean(item.heading), wbsLevel, empirical: Boolean(item.empirical), adjusted: Boolean(item.adjusted), manual: Boolean(item.manual || item.empirical || item.adjusted), volume, quantityRows, quantityMode, ...(structuralQuantities.length?{structuralQuantities}:{}), quantityLinked, components: item.components.map(c => {
       if (!groups.includes(c.group) || typeof c.name !== 'string' || !c.name.trim() || c.name.length > 1000 || typeof c.unit !== 'string' || !c.unit.trim() || c.unit.length > 50) throw Error('Komponen analisis tidak valid.');
       for(const field of ['sourceName','alternativeSet'])if(c[field]!=null&&(typeof c[field]!=='string'||c[field].length>3000))throw Error('Rujukan sumber daya tidak valid.');
       return {group:c.group,name:c.name,unit:c.unit,coefficient:nonnegative(c.coefficient),code:String(c.code||'').slice(0,100),...(c.sourceName?{sourceName:c.sourceName}:{}),...(c.alternativeSet?{alternativeSet:c.alternativeSet}:{})};
     }) });
   });
+  for(const item of items)for(const calculation of item.structuralQuantities||[])for(const key of ['formwork','reinforcementPrimary','reinforcementSecondary'])if(calculation.links?.[key])calculation.links[key]=itemIdMap.get(calculation.links[key])||'';
   const validateSmkk=rows=>{
    if(!Array.isArray(rows)||rows.length>1000)throw Error('Maksimal 1000 komponen SMKK.');
    return rows.map(r=>{

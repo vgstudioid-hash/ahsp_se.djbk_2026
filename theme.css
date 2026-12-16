@@ -827,6 +827,64 @@ button.project-entry-choice.symbol-direction[data-action="import-project"] .entr
 }
 }
 
+/* Quantity AHS readiness, structural output mapping, and field sketches. */
+@media screen {
+.quantity-ahs-warning{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-sizing:border-box;
+  width:100%;
+  padding:11px 13px;
+  border:1px solid #e7cf91;
+  border-radius:8px;
+  background:#fff9e8;
+  color:var(--forest);
+  font-size:var(--type-small);
+  line-height:1.45;
+}
+.quantity-ahs-warning>span{min-width:0;flex:1}
+.quantity-ahs-warning>.button{min-height:38px;padding:8px 12px;white-space:nowrap}
+.quantity-ahs-warning.compact{margin-top:8px;padding:8px 10px;font-size:var(--type-caption)}
+.quantity-ahs-warning.compact>.button{min-height:34px;font-size:var(--type-caption)}
+.quantity-work-details>.quantity-ahs-warning{margin:0 18px 18px;width:calc(100% - 36px)}
+.structural-quantity-detail>.quantity-ahs-warning{margin:18px 18px 0;width:calc(100% - 36px)}
+.structural-calculator-top>#structural-ahs-warning{grid-column:1/-1}
+.structural-formwork-options{margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--gray)}
+.structural-formwork-options legend{padding:0 5px;font-size:var(--type-small);font-weight:700}
+.structural-formwork-options>p{margin:0 0 11px;color:var(--muted);font-size:var(--type-caption);line-height:1.5}
+.structural-face-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.structural-face-options label{display:flex;align-items:center;gap:8px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--white);font-size:var(--type-small);font-weight:600;cursor:pointer}
+.structural-face-options input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+.structural-installation-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.structural-installation-preview figure{display:grid;grid-template-rows:minmax(130px,1fr) auto;align-items:center;min-width:0;margin:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fffdf8}
+.structural-installation-preview svg{display:block;width:100%;height:145px}
+.structural-installation-preview figcaption{text-align:center;color:var(--muted);font-size:var(--type-caption)}
+.formwork-plane path{fill:#f1f1ee;stroke:#7c8985;stroke-width:2}
+.formwork-plane.concrete path{fill:#dce3df;stroke:var(--forest)}
+.formwork-plane.active path{fill:#a6c8e2;stroke:#33588f;stroke-width:3}
+.rebar{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.rebar.primary{stroke:#33588f}.rebar.secondary{stroke:#d98c20}
+.structural-results{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.structural-target.warning{grid-template-columns:auto minmax(0,1fr);align-items:start;border-color:#e7cf91;background:#fff9e8}
+.structural-target.warning>div{display:grid;gap:4px}
+.structural-output-links{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.structural-output-link{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--gray)}
+.structural-output-link.primary{align-items:center;background:#00beaa0b}
+.structural-output-code{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:var(--forest);color:var(--white);font-size:var(--type-small);font-weight:800}
+.structural-output-link>label,.structural-output-link.primary>div{display:grid;gap:5px;min-width:0}
+.structural-output-link strong{font-size:var(--type-small)}
+.structural-output-link small{color:var(--muted);font-size:var(--type-caption)}
+.structural-output-link select{box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid var(--control-line);border-radius:7px;background:var(--white);font:inherit;font-size:var(--type-small)}
+.structural-output-link>.quantity-ahs-warning{grid-column:2}
+}
+@media screen and (max-width:560px){
+.quantity-ahs-warning{align-items:flex-start;flex-wrap:wrap}
+.quantity-ahs-warning>.button{width:100%}
+.structural-face-options,.structural-installation-preview{grid-template-columns:1fr}
+.structural-output-link{grid-template-columns:34px minmax(0,1fr)}
+}
+
 /* Desktop sidebar rests as an icon rail and stays expanded when explicitly pinned. */
 .sidebar-toggle{display:none}
 @media screen and (min-width:761px){

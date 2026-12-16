@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
-import {quantityWorks,quantityModeChooser,quantityResultForItem,quantitySheet,quantityExpression} from '../quantity-ui.js';
+import {quantityWorks,quantityModeChooser,quantityResultForItem,quantitySheet,quantityExpression,quantityOverview} from '../quantity-ui.js';
 import {newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit,structuralTargetsForUnit} from '../quantity-structural.js';
 import {validateProject,calculateProject,rateKey} from '../rab-core.js';
 import {shapeIllustration} from '../quantity-illustration.js';
@@ -91,16 +91,42 @@ test('Quantity buttons and icons share one responsive alignment system',async()=
 test('Column template derives concrete, four-side formwork, and theoretical reinforcement',()=>{
  const calculation=newStructuralQuantity('column');Object.assign(calculation.inputs,{width:.3,depth:.4,length:3,count:2,mainBars:8,mainDiameter:16,extraMainLength:0,stirrupDiameter:8,stirrupSpacing:150,cover:40,waste:0});
  const outputs=Object.fromEntries(calculateStructuralQuantity(calculation).outputs.map(row=>[row.key,row.value]));
- assert.equal(outputs.concrete,.72);assert.equal(outputs.formwork,8.4);assert(Math.abs(outputs.reinforcement-96.426667)<1e-6);
+ assert.equal(outputs.concrete,.72);assert.equal(outputs.formwork,8.4);assert.equal(outputs.reinforcementPrimary,75.851852);assert.equal(outputs.reinforcementSecondary,20.574815);assert(Math.abs(outputs.reinforcementPrimary+outputs.reinforcementSecondary-96.426667)<1e-6);
  assert.equal(structuralTargetForUnit(calculation,'m³').total,.72);assert.equal(structuralTargetForUnit(calculation,'m²').total,8.4);assert(Math.abs(structuralTargetForUnit(calculation,'kg').total-96.426667)<1e-6);assert(Math.abs(structuralTargetForUnit(calculation,'ton').total-.096427)<1e-6);
 });
 
 test('Slab and stone-foundation templates calculate their distinct derived quantities',()=>{
  const slab=newStructuralQuantity('slab');Object.assign(slab.inputs,{length:4,width:3,thickness:.15,count:1,diameterX:12,spacingX:200,diameterY:12,spacingY:200,layers:2,cover:50,waste:5});
  const slabOutputs=Object.fromEntries(calculateStructuralQuantity(slab).outputs.map(row=>[row.key,row.value]));
- assert.deepEqual(slabOutputs,{concrete:1.8,formwork:14.1,reinforcement:230.16});
+ assert.deepEqual(slabOutputs,{concrete:1.8,formwork:14.1,reinforcementPrimary:116.48,reinforcementSecondary:113.68});
  const stone=newStructuralQuantity('stoneFoundation');Object.assign(stone.inputs,{topWidth:.3,bottomWidth:.6,height:.6,length:10,count:1});
  assert.equal(calculateStructuralQuantity(stone).outputs[0].value,2.7);assert.equal(structuralTargetForUnit(stone,'m3').total,2.7);assert.throws(()=>structuralTargetForUnit(stone,'kg'));
+});
+
+test('Structural formwork faces and A/B/C result links are validated and calculated independently',()=>{
+ const column=newStructuralQuantity('column');column.formworkFaces=['front'];column.links={formwork:'work-b',reinforcementPrimary:'work-c1',reinforcementSecondary:'work-c2'};
+ const clean=validateStructuralQuantity(column),outputs=Object.fromEntries(calculateStructuralQuantity(clean).outputs.map(row=>[row.key,row.value]));
+ assert.deepEqual(clean.formworkFaces,['front']);assert.deepEqual(clean.links,column.links);assert.equal(outputs.formwork,.9);
+ const legacy=validateStructuralQuantity({template:'column',label:'Legacy',inputs:column.inputs});assert.deepEqual(legacy.formworkFaces,['front','back','left','right']);
+ const slab=newStructuralQuantity('slab'),slabOutputs=calculateStructuralQuantity(slab).outputs;assert.match(slabOutputs.find(row=>row.key==='reinforcementPrimary').label,/arah X/);assert.match(slabOutputs.find(row=>row.key==='reinforcementSecondary').label,/arah Y/);
+ const wall=newStructuralQuantity('wall'),wallOutputs=calculateStructuralQuantity(wall).outputs;assert.match(wallOutputs.find(row=>row.key==='reinforcementPrimary').label,/vertikal/);assert.match(wallOutputs.find(row=>row.key==='reinforcementSecondary').label,/horizontal/);
+});
+
+test('Structural A/B/C links survive project ID regeneration on every backup restore',()=>{
+ const calculation=newStructuralQuantity('column');calculation.links={formwork:'b',reinforcementPrimary:'c1',reinforcementSecondary:'c2'};
+ const component={group:'Tenaga kerja',name:'Pekerja',unit:'OH',coefficient:1},work=(id,title,unit,extra={})=>({id,code:'Empiris',empirical:true,manual:true,note:'Uji pemetaan',title,unit,group:'Struktur',volume:0,quantityRows:[],components:[component],...extra});
+ const project={name:'Pemetaan struktur',owner:'',location:'',date:'2026-12-13',items:[work('a','Beton','m³',{quantityMode:'structural',structuralQuantities:[calculation]}),work('b','Bekisting','m²'),work('c1','Tulangan Utama','kg'),work('c2','Tulangan Sengkang','kg')],smkk:[],rates:{},overhead:10,tax:0};
+ for(const restored of [validateProject(project),validateProject(validateProject(project))]){
+  const source=restored.items.find(item=>item.title==='Beton'),links=source.structuralQuantities[0].links;
+  assert.equal(links.formwork,restored.items.find(item=>item.title==='Bekisting').id);assert.equal(links.reinforcementPrimary,restored.items.find(item=>item.title==='Tulangan Utama').id);assert.equal(links.reinforcementSecondary,restored.items.find(item=>item.title==='Tulangan Sengkang').id);
+ }
+});
+
+test('Quantity warns and offers AHS selection before a volume can update RAB',async()=>{
+ const item={id:'blank',heading:false,wbsLevel:2,title:'Pekerjaan belum ber-AHS',unit:'',volume:0,quantityRows:[row('count',{n:1})],components:[]},html=quantityOverview({items:[item]},item.id);
+ assert.match(html,/data-quantity-pick-ahs="blank"/);assert.match(html,/resource-alternative-warning/);assert.match(html,/data-quantity-apply disabled/);
+ const [general,structural]=await Promise.all([readFile(new URL('../quantity-calculator.js',import.meta.url),'utf8'),readFile(new URL('../quantity-structural-calculator.js',import.meta.url),'utf8')]);
+ assert.match(general,/calculator-pick-ahs/);assert.match(general,/onChooseAhs/);assert.match(structural,/data-structural-pick-ahs/);assert.match(structural,/PEMETAAN KE RAB/);assert.match(structural,/Sketsa pemasangan bekisting/);assert.match(structural,/Tulangan utama dan sengkang/);
 });
 
 test('Structural inputs reject invalid geometry, migrate legacy data, and sum multiple linked segments',()=>{
