@@ -1,9 +1,9 @@
-import { buildColumnSectionPreview, buildStructuralPreview } from '../quantity-structural-calculator.js';
+import { buildColumnSectionPreview, buildStructuralPreview, getStructuralFieldWarnings } from '../quantity-structural-calculator.js';
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
 import {quantityWorks,quantityModeChooser,quantityResultForItem,quantitySheet,quantityExpression,quantityOverview} from '../quantity-ui.js';
-import {newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit,structuralTargetsForUnit} from '../quantity-structural.js';
+import {structuralSectors,structuralTemplates,newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit,structuralTargetsForUnit} from '../quantity-structural.js';
 import {validateProject,calculateProject,rateKey} from '../rab-core.js';
 import {shapeIllustration} from '../quantity-illustration.js';
 const row=(shape,dimensions,extra={})=>({...newQuantityRow(shape),dimensions,...extra});
@@ -127,7 +127,7 @@ test('Quantity warns and offers AHS selection before a volume can update RAB',as
  const item={id:'blank',heading:false,wbsLevel:2,title:'Pekerjaan belum ber-AHS',unit:'',volume:0,quantityRows:[row('count',{n:1})],components:[]},html=quantityOverview({items:[item]},item.id);
  assert.match(html,/data-quantity-pick-ahs="blank"/);assert.match(html,/resource-alternative-warning/);assert.match(html,/data-quantity-apply disabled/);
  const [general,structural]=await Promise.all([readFile(new URL('../quantity-calculator.js',import.meta.url),'utf8'),readFile(new URL('../quantity-structural-calculator.js',import.meta.url),'utf8')]);
- assert.match(general,/calculator-pick-ahs/);assert.match(general,/onChooseAhs/);assert.match(structural,/data-structural-pick-ahs/);assert.match(structural,/PEMETAAN KE RAB/);assert.match(structural,/Sketsa pemasangan bekisting/);assert.match(structural,/Tulangan utama dan sengkang/);
+ assert.match(general,/calculator-pick-ahs/);assert.match(general,/onChooseAhs/);assert.match(structural,/data-structural-pick-ahs/);assert.match(structural,/PEMETAAN KE RAB/);assert.match(structural,/PREVIEW PENAMPANG &amp; BEKISTING/);assert.match(structural,/data-structural-create-link/);
 });
 
 test('Structural inputs reject invalid geometry, migrate legacy data, and sum multiple linked segments',()=>{
@@ -178,7 +178,7 @@ test('New structural templates calculate earthwork, bore pile, ring beam, roof t
   });
   const rv = byKey(ring.outputs);
   assert.equal(rv.concrete, 0.6);
-  assert.equal(rv.formwork, 8); // default left + right = 2 * 0.2 * 20
+  assert.equal(rv.formwork, 11); // aliased to sloof: default left + right + bottom = (2*0.2 + 0.15) * 20
 
   const truss = calculateStructuralQuantity({
     template: 'roofTrussLightSteel',
@@ -399,4 +399,28 @@ test('Dynamic structural previews render for borePile, openChannel, boxCulvert, 
   const st = buildStructuralPreview('staircase', { riseHeight: 3.2, flightLength: 5.3, stepCount: 16, waistThickness: 0.15 });
   assert.match(st, /data-structural-preview="staircase"/);
   assert.match(st, /Kemiringan &amp; injakan OK/);
+});
+
+test('All 25 structural templates belong to 3 sectors, have dynamic SVG previews, keep n Factor last, and emit inline field warnings', () => {
+  assert.deepEqual(structuralSectors.map(sec => sec.key), ['ciptaKarya', 'sda', 'binaMarga']);
+  const entries = Object.entries(structuralTemplates);
+  assert.equal(entries.length, 25);
+  assert.equal(Object.hasOwn(structuralTemplates, 'practicalColumn'), false);
+  assert.equal(Object.hasOwn(structuralTemplates, 'ringBeam'), false);
+  assert.equal(validateStructuralQuantity({ ...newStructuralQuantity('practicalColumn') }).template, 'column');
+  assert.equal(validateStructuralQuantity({ ...newStructuralQuantity('ringBeam') }).template, 'sloof');
+  for (const [key, tpl] of entries) {
+    assert.ok(['ciptaKarya', 'sda', 'binaMarga'].includes(tpl.sector), `${key} missing valid sector`);
+    const sample = newStructuralQuantity(key);
+    const svgHtml = buildStructuralPreview(key, sample.inputs, sample.formworkFaces);
+    assert.match(svgHtml, /<svg viewBox=/, `${key} missing SVG preview`);
+    assert.match(svgHtml, /data-status-banner|col-status-banner/, `${key} missing top status banner`);
+    if (tpl.fields.some(f => f.key === 'count')) {
+      assert.equal(tpl.fields.at(-1).key, 'count', `${key} count (n Factor) should be last`);
+    }
+  }
+  const colWarns = getStructuralFieldWarnings('column', { width: 0.6, depth: 0.6, cover: 40, mainBars: 4, mainDiameter: 12, stirrupDiameter: 8 });
+  assert.ok(colWarns.mainBars && colWarns.mainDiameter, 'column low rho should flag mainBars & mainDiameter');
+  const dptWarns = getStructuralFieldWarnings('retainingWall', { bottomWidth: 0.8, height: 2.5 });
+  assert.ok(dptWarns.bottomWidth, 'low B2/H should flag bottomWidth');
 });

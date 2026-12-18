@@ -1455,3 +1455,40 @@ body:has(.sidebar.open){overflow:hidden}
 @media screen and (max-width:560px){
  .structural-fields{grid-template-columns:1fr}
 }
+
+/* v5.6.0.0: Inline field warnings, add-work button in link mapping, 3-sector groups, fresh general cards */
+.structural-label-warn>span:first-child{color:#b42318}
+.structural-input input.structural-input-warn{border-color:#d92d20;background:#fef3f2;color:#7a271a;box-shadow:0 0 0 2px rgba(217,45,32,.14)}
+.structural-field-hint{display:block;font-size:10.5px;line-height:1.25;color:#b42318;font-weight:600;margin-top:2px}
+.structural-link-body{display:grid;gap:4px;min-width:0;flex:1}
+.structural-link-body strong{font-size:13px;color:var(--forest)}
+.structural-link-body small{font-size:11.5px;color:var(--muted)}
+.structural-link-row{display:flex;align-items:center;gap:6px;min-width:0}
+.structural-link-row select{flex:1;min-width:0}
+.structural-add-link-btn{flex:0 0 34px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:1.5px solid #f59e0b;background:#fffbeb;color:#b45309;cursor:pointer;padding:0;transition:background .15s ease,border-color .15s ease,transform .12s ease}
+.structural-add-link-btn:hover{background:#fef3c7;border-color:#d97706;color:#92400e;transform:translateY(-1px)}
+.structural-add-link-btn svg{width:17px;height:17px}
+
+.quantity-general-types.quantity-general-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.quantity-general-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .12s ease}
+.quantity-general-card:hover{border-color:var(--forest);box-shadow:0 4px 12px rgba(24,59,49,.09);transform:translateY(-1px)}
+.quantity-general-thumb{display:flex;align-items:center;justify-content:center;width:64px;height:40px}
+.quantity-general-thumb svg{width:64px;height:40px}
+.quantity-general-card strong{font-size:13px;color:var(--forest)}
+.quantity-general-card small{font-size:11px;color:var(--muted)}
+
+.structural-sector-list{display:grid;gap:12px;margin-top:10px}
+.structural-sector-group{border:1px solid var(--line);border-radius:10px;background:#fafbf9;padding:10px 12px;display:grid;gap:9px}
+.structural-sector-head{display:flex;align-items:center;gap:10px}
+.structural-sector-icon{flex:0 0 32px;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:#e6f4ee;color:#0f5132}
+.structural-sector-group[data-sector="sda"] .structural-sector-icon{background:#e0f2fe;color:#0c4a6e}
+.structural-sector-group[data-sector="binaMarga"] .structural-sector-icon{background:#fef3c7;color:#92400e}
+.structural-sector-icon svg{width:18px;height:18px}
+.structural-sector-head>div{display:grid;gap:1px;min-width:0;flex:1}
+.structural-sector-head strong{font-size:13.5px;color:var(--forest)}
+.structural-sector-head small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.structural-sector-count{flex:0 0 auto;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#e8eeec;color:var(--forest)}
+
+@media screen and (max-width:640px){
+ .quantity-general-types.quantity-general-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
