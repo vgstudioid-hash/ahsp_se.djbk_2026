@@ -349,7 +349,7 @@ test('Column section preview renders dynamic rebars, 135-degree hook, cover, for
   assert.match(html, /8D16/);
   assert.match(html, /Ø8-150/);
   assert.match(html, /220 × 220 mm/);
-  assert.match(html, /SNI 2847 OK/);
+  assert.match(html, /SNI 2847:2019 \/ ACI 318-19 OK/);
 
   const lowRho = buildColumnSectionPreview(
     { width: 0.6, depth: 0.6, length: 3, cover: 40, mainBars: 4, mainDiameter: 12, stirrupDiameter: 8, stirrupSpacing: 150 },
@@ -371,7 +371,7 @@ test('Dynamic structural previews render for beam/sloof/ringBeam, padFooting, sl
 
   const footHtml = buildStructuralPreview('padFooting', { length: 1.4, width: 1.4, thickness: 0.35, cover: 75, diameterX: 13, spacingX: 150, diameterY: 13, spacingY: 150, layers: 1 }, ['front', 'back', 'left', 'right']);
   assert.match(footHtml, /data-structural-preview="padFooting"/);
-  assert.match(footHtml, /SNI 2847 OK/);
+  assert.match(footHtml, /SNI 2847:2019 \/ ACI 318-19 OK/);
 
   const slabHtml = buildStructuralPreview('slab', { length: 4, width: 3, thickness: 0.12, cover: 20, diameterX: 10, spacingX: 150, diameterY: 10, spacingY: 150, layers: 2 }, ['bottom']);
   assert.match(slabHtml, /data-structural-preview="slab"/);
@@ -379,7 +379,7 @@ test('Dynamic structural previews render for beam/sloof/ringBeam, padFooting, sl
 
   const dptHtml = buildStructuralPreview('retainingWall', { topWidth: 0.4, bottomWidth: 1.4, height: 2.5, length: 20, weepRows: 2 });
   assert.match(dptHtml, /data-structural-preview="retainingWall"/);
-  assert.match(dptHtml, /Proporsi Gravitasi OK/);
+  assert.match(dptHtml, /SNI 8460:2017 OK/);
 });
 
 test('Dynamic structural previews render for borePile, openChannel, boxCulvert, and staircase', () => {
@@ -390,7 +390,7 @@ test('Dynamic structural previews render for borePile, openChannel, boxCulvert, 
 
   const ch = buildStructuralPreview('openChannel', { bottomWidth: 0.8, height: 1.0, sideSlope: 0.5, wallThickness: 0.25, floorThickness: 0.2, length: 25 });
   assert.match(ch, /data-structural-preview="openChannel"/);
-  assert.match(ch, /Profil Hidrolis OK/);
+  assert.match(ch, /Geometri saluran OK/);
 
   const bc = buildStructuralPreview('boxCulvert', { innerWidth: 1.5, innerHeight: 1.5, cells: 2, wallThickness: 0.2, length: 12 });
   assert.match(bc, /data-structural-preview="boxCulvert"/);
@@ -398,5 +398,5 @@ test('Dynamic structural previews render for borePile, openChannel, boxCulvert, 
 
   const st = buildStructuralPreview('staircase', { riseHeight: 3.2, flightLength: 5.3, stepCount: 16, waistThickness: 0.15 });
   assert.match(st, /data-structural-preview="staircase"/);
-  assert.match(st, /Ergonomi Tangga OK/);
+  assert.match(st, /Kemiringan &amp; injakan OK/);
 });

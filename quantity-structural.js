@@ -1,5 +1,5 @@
 const field=(key,label,unit,defaultValue,options={})=>({key,label,unit,defaultValue,min:options.min??0,max:options.max??1e6,step:options.step??'any',integer:Boolean(options.integer)});
-const countField=field('count','Jumlah elemen','buah',1,{min:1,max:100000,step:1,integer:true});
+const countField=field('count','n Factor','buah',1,{min:1,max:100000,step:1,integer:true});
 const wasteField=field('waste','Faktor waste tulangan','%',0,{min:0,max:100});
 const coverField=field('cover','Selimut beton','mm',40,{min:0,max:500});
 const weightPerMetre=diameter=>diameter**2/162;
@@ -43,7 +43,7 @@ function memberFields(lengthLabel='Panjang elemen',defaults={}){
   field('width','Lebar penampang','m',defaults.width??.3,{min:.001}),
   field('depth','Tinggi penampang','m',defaults.depth??.3,{min:.001}),
   field('length',lengthLabel,'m',defaults.length??3,{min:.001}),
-  defaults.count!=null?field('count','Jumlah elemen','buah',defaults.count,{min:1,max:100000,step:1,integer:true}):countField,
+  defaults.count!=null?field('count','n Factor','buah',defaults.count,{min:1,max:100000,step:1,integer:true}):countField,
   field('mainBars','Jumlah tulangan utama','batang',defaults.mainBars??8,{min:1,max:1000,step:1,integer:true}),
   field('mainDiameter','Diameter tulangan utama','mm',defaults.mainDiameter??16,{min:1,max:100}),
   field('extraMainLength','Tambahan panjang tiap batang','m',defaults.extraMainLength??0,{min:0}),
