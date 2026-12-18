@@ -1,17 +1,17 @@
-import {pageMenuIcons} from './menu-icons.0c204395ccbe.js';
-import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.0c204395ccbe.js';
-import { initButtonNavigation } from './button-navigation.0c204395ccbe.js';
-import { initPersistentSidebar, setSidebarExpanded } from './sidebar-toggle.0c204395ccbe.js';
-import { computeTableFrozenLayout, computeDialogFrozenLayout } from './freeze-layout.0c204395ccbe.js';
-import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.0c204395ccbe.js';
-import { openQuantityCalculator } from './quantity-calculator.0c204395ccbe.js';
-import {openStructuralCalculator} from './quantity-structural-calculator.0c204395ccbe.js';
-import { mountAssistant } from './ai-ui.0c204395ccbe.js';
-import { quantityShapes, quantitySummary, quantityRowValue, quantityUnit, newQuantityRow, validateQuantityRows } from './quantity-core.0c204395ccbe.js';
-import {calculateStructuralQuantity} from './quantity-structural.0c204395ccbe.js';
-import { quantityWorks, quantityWork, structuralCalculations, quantityOverview, quantityModeChooser, quantitySheet, quantityReport, quantityExpression, quantityResultForItem, quantityAhsReady } from './quantity-ui.0c204395ccbe.js';
-import { formHeader, ahsForm, tkdnForm, tkdnConclusion, tkdnDetailForm, tkdnRecapForm, hsdForm } from './workbook-forms.0c204395ccbe.js';
-import { calculateProject, calculateItem, calculateTkdnReport, configureResourceCatalog, applyCatalogCorrections, applyCatalogTitles, prepareItemResources, resourceMetadata, setResourcePrice, setResourceMetadata, priceRegions, selectPriceRegion, snapshotPriceProfile, resources, rateKey, nonnegative, nextEmpiricalCode, toCsv, importRates, validateProject, groups, wbsNumbers, wbsTitle, wbsStructure, summarizeScopes, summarizeScopePackages, smkkScope, smkkRowResult, moneyRound, projectInformationErrors, ahsTitle, ahsCode } from './rab-core.0c204395ccbe.js';
+import {pageMenuIcons} from './menu-icons.01803ea16fa5.js';
+import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.01803ea16fa5.js';
+import { initButtonNavigation } from './button-navigation.01803ea16fa5.js';
+import { initPersistentSidebar, setSidebarExpanded } from './sidebar-toggle.01803ea16fa5.js';
+import { computeTableFrozenLayout, computeDialogFrozenLayout } from './freeze-layout.01803ea16fa5.js';
+import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.01803ea16fa5.js';
+import { openQuantityCalculator } from './quantity-calculator.01803ea16fa5.js';
+import {openStructuralCalculator} from './quantity-structural-calculator.01803ea16fa5.js';
+import { mountAssistant } from './ai-ui.01803ea16fa5.js';
+import { quantityShapes, quantitySummary, quantityRowValue, quantityUnit, newQuantityRow, validateQuantityRows } from './quantity-core.01803ea16fa5.js';
+import {calculateStructuralQuantity} from './quantity-structural.01803ea16fa5.js';
+import { quantityWorks, quantityWork, structuralCalculations, quantityOverview, quantityModeChooser, quantitySheet, quantityReport, quantityExpression, quantityResultForItem, quantityAhsReady } from './quantity-ui.01803ea16fa5.js';
+import { formHeader, ahsForm, tkdnForm, tkdnConclusion, tkdnDetailForm, tkdnRecapForm, hsdForm } from './workbook-forms.01803ea16fa5.js';
+import { calculateProject, calculateItem, calculateTkdnReport, configureResourceCatalog, applyCatalogCorrections, applyCatalogTitles, prepareItemResources, resourceMetadata, setResourcePrice, setResourceMetadata, priceRegions, selectPriceRegion, snapshotPriceProfile, resources, rateKey, nonnegative, nextEmpiricalCode, toCsv, importRates, validateProject, groups, wbsNumbers, wbsTitle, wbsStructure, summarizeScopes, summarizeScopePackages, smkkScope, smkkRowResult, moneyRound, projectInformationErrors, ahsTitle, ahsCode } from './rab-core.01803ea16fa5.js';
 
 const smkkGroupNames={'1':'Penyiapan Dokumen Penerapan SMKK','2':'Sosialisasi, Promosi dan Pelatihan','3':'Alat Pelindung Kerja dan Alat Pelindung Diri','4':'Asuransi','5':'Personel Keselamatan Konstruksi','6':'Fasilitas Sarana, Prasarana dan Alat Kesehatan','7':'Rambu dan Perlengkapan Lalu Lintas','8':'Konsultasi dengan Ahli terkait Keselamatan Konstruksi','9':'Kegiatan dan Peralatan terkait Pengendalian Risiko Keselamatan Konstruksi'};
 const $ = s => document.querySelector(s);
@@ -348,7 +348,7 @@ function addQuantity(options={}){
  },{...options,onChooseAhs:({id,draft})=>pickAhs(id,{type:'general',primaryId:quantitySelectedId,options,draft})});
 }
 function openStructuralQuantity(options={}){
- openStructuralCalculator(dialog,project(),quantitySelectedId,({id,calculation,index})=>{const item=project().items.find(row=>row.id===id&&!row.heading);if(!item)throw Error('Pekerjaan tidak ditemukan.');const wasLinked=Boolean(item.quantityLinked),calculations=structuralCalculations(item);if(index==null){if(calculations.length>=500)throw Error('Maksimal 500 segmen struktur per pekerjaan.');calculations.push(calculation);}else{if(!calculations[index])throw Error('Segmen struktur tidak ditemukan.');calculations[index]=calculation;}item.structuralQuantities=calculations;delete item.structuralQuantity;item.quantityMode='structural';item.quantityLinked=wasLinked;if(wasLinked)syncQuantity(item);quantitySelectedId=item.id;openQuantityWorks.add(item.id);save();dialog.close();render();notify(index==null?'Segmen struktur ditambahkan. Gunakan Perbarui Volume untuk menghubungkan jumlah hasil ke RAB.':'Perhitungan segmen struktur diperbarui.');},{...options,onChooseAhs:({id,calculation,index})=>pickAhs(id,{type:'structural',primaryId:quantitySelectedId,options,calculation,index})});
+ openStructuralCalculator(dialog,project(),quantitySelectedId,({id,calculation,index})=>{const item=project().items.find(row=>row.id===id&&!row.heading);if(!item)throw Error('Pekerjaan tidak ditemukan.');const wasLinked=Boolean(item.quantityLinked),calculations=structuralCalculations(item);if(index==null){if(calculations.length>=500)throw Error('Maksimal 500 segmen struktur per pekerjaan.');calculations.push(calculation);}else{if(!calculations[index])throw Error('Segmen struktur tidak ditemukan.');calculations[index]=calculation;}item.structuralQuantities=calculations;delete item.structuralQuantity;item.quantityMode='structural';item.quantityLinked=wasLinked;if(wasLinked)syncQuantity(item);quantitySelectedId=item.id;openQuantityWorks.add(item.id);save();dialog.close();render();notify(index==null?'Segmen struktur ditambahkan. Gunakan Perbarui Volume untuk menghubungkan jumlah hasil ke RAB.':'Perhitungan segmen struktur diperbarui.');},{...options,onChooseAhs:({id,calculation,index})=>pickAhs(id,{type:'structural',primaryId:quantitySelectedId,options,calculation,index}),onCreateWork:({primaryId,title,unit})=>{const p=project(),anchor=p.items.findIndex(r=>r.id===primaryId),baseLevel=anchor>=0?Math.max(2,Math.min(4,p.items[anchor].wbsLevel??2)):2,item={id:crypto.randomUUID(),code:'',title:title||'Uraian pekerjaan baru',unit:unit||'',group:'Pekerjaan',docId:'',page:1,note:'',remarks:'',manual:true,heading:false,wbsLevel:baseLevel,volume:0,components:[]};if(anchor<0)p.items.push(item);else p.items.splice(anchor+1,0,item);save();render();notify(`Uraian "${item.title}" ditambahkan & dihubungkan.`);return item.id;}});
 }
 function normalizedQuantityUnit(unit){const u=String(unit||'').toLowerCase().replace(/\s/g,'').replace(/²/g,'2').replace(/³/g,'3').replace(/\^/g,'');return ["m'",'m','m1','meter','ml','m’'].includes(u)?'m':u;}
 function structuralOutputValue(output,unit){
