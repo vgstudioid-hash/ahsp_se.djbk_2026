@@ -226,7 +226,7 @@ test('AHS action and transfer icons use the requested palette and cloud concept'
  for(const name of ['indent','outdent']){const indent=await icon(name);assert.match(indent,/#843054/i);assert.match(indent,/stroke="#fff"/);}
  const print=await icon('print');assert.match(print,/#8bccb9/i);assert.match(print,/#324e90/i);
  const update=await icon('update');assert.match(update,/#6061b6/i);assert.equal((update.match(/fill="#fff"/g)||[]).length,2);assert.equal((update.match(/<rect/g)||[]).length,1);assert.equal((update.match(/<path/g)||[]).length,2);
- const change=await icon('change-calculation');assert.match(change,/#f04438/i);assert.match(change,/stroke="#fff"/);assert.match(change,/stroke-width="2\.2"/);assert.equal((change.match(/<rect/g)||[]).length,1);assert.equal((change.match(/<path/g)||[]).length,4);assert.match(change,/M5\.5 7\.5h2\.3/);assert.match(change,/M5\.5 16\.5h2\.2/);
+ const change=await icon('change-calculation');assert.match(change,/#f04438/i);assert.match(change,/stroke="#fff"/);assert.match(change,/stroke-width="2\.2"/);assert.equal((change.match(/<rect/g)||[]).length,1);assert.equal((change.match(/<path/g)||[]).length,5);assert.match(change,/M5\.5 7\.5h2\.4/);assert.match(change,/M5\.5 16\.5h2\.4/);
  const quantityUi=await readFile(new URL('../quantity-ui.js',import.meta.url),'utf8');assert.match(quantityUi,/data-quantity-apply[^>]*><span class="update-icon"[^>]*><\/span>Perbarui Volume/);assert.match(quantityUi,/data-quantity-structural-add/);assert.match(quantityUi,/data-quantity-structural-edit[^>]*><span class="change-calculation-icon"[^>]*><\/span>Ubah Perhitungan/);
 });
 
