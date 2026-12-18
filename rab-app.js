@@ -2,6 +2,7 @@ import {pageMenuIcons} from './menu-icons.js';
 import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.js';
 import { initButtonNavigation } from './button-navigation.js';
 import { initPersistentSidebar, setSidebarExpanded } from './sidebar-toggle.js';
+import { computeTableFrozenLayout, computeDialogFrozenLayout } from './freeze-layout.js';
 import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.js';
 import { openQuantityCalculator } from './quantity-calculator.js';
 import {openStructuralCalculator} from './quantity-structural-calculator.js';
@@ -349,7 +350,7 @@ function addQuantity(options={}){
 function openStructuralQuantity(options={}){
  openStructuralCalculator(dialog,project(),quantitySelectedId,({id,calculation,index})=>{const item=project().items.find(row=>row.id===id&&!row.heading);if(!item)throw Error('Pekerjaan tidak ditemukan.');const wasLinked=Boolean(item.quantityLinked),calculations=structuralCalculations(item);if(index==null){if(calculations.length>=500)throw Error('Maksimal 500 segmen struktur per pekerjaan.');calculations.push(calculation);}else{if(!calculations[index])throw Error('Segmen struktur tidak ditemukan.');calculations[index]=calculation;}item.structuralQuantities=calculations;delete item.structuralQuantity;item.quantityMode='structural';item.quantityLinked=wasLinked;if(wasLinked)syncQuantity(item);quantitySelectedId=item.id;openQuantityWorks.add(item.id);save();dialog.close();render();notify(index==null?'Segmen struktur ditambahkan. Gunakan Perbarui Volume untuk menghubungkan jumlah hasil ke RAB.':'Perhitungan segmen struktur diperbarui.');},{...options,onChooseAhs:({id,calculation,index})=>pickAhs(id,{type:'structural',primaryId:quantitySelectedId,options,calculation,index})});
 }
-function normalizedQuantityUnit(unit){return String(unit||'').toLowerCase().replace(/\s/g,'').replace(/²/g,'2').replace(/³/g,'3').replace(/\^/g,'');}
+function normalizedQuantityUnit(unit){const u=String(unit||'').toLowerCase().replace(/\s/g,'').replace(/²/g,'2').replace(/³/g,'3').replace(/\^/g,'');return ["m'",'m','m1','meter','ml','m’'].includes(u)?'m':u;}
 function structuralOutputValue(output,unit){
  const source=normalizedQuantityUnit(output.unit),target=normalizedQuantityUnit(unit);
  if(source===target)return output.value;
@@ -552,33 +553,58 @@ function updateRabFrozenHeader(){
 window.addEventListener('scroll',()=>requestAnimationFrame(updateRabFrozenHeader),{passive:true,capture:true});
 window.addEventListener('resize',()=>requestAnimationFrame(updateRabFrozenHeader),{passive:true});
 
+let sidebarSyncFrames=0;
+function syncFrozenHeadersDuringTransition(){
+ updateRabFrozenHeader();
+ if(sidebarSyncFrames>0){sidebarSyncFrames--;requestAnimationFrame(syncFrozenHeadersDuringTransition);}
+}
+document.querySelector('#sidebar-toggle')?.addEventListener('click',()=>{sidebarSyncFrames=24;requestAnimationFrame(syncFrozenHeadersDuringTransition);});
+document.querySelector('.workspace')?.addEventListener('transitionend',()=>requestAnimationFrame(updateRabFrozenHeader));
+if(typeof ResizeObserver!=='undefined'){const wsEl=document.querySelector('.workspace');if(wsEl)new ResizeObserver(()=>requestAnimationFrame(updateRabFrozenHeader)).observe(wsEl);}
+
 function updateOtherFrozenHeaders(){
  for(const [table,overlay] of frozenTableHeaders){if(!main.contains(table)||!table.getClientRects().length){overlay.remove();frozenTableHeaders.delete(table);}}
+ const controls=main.querySelector('.page-freeze-controls,.hsd-controls');
+ const controlsBottom=controls?controls.getBoundingClientRect().bottom:0;
+ const workspace=document.querySelector('.workspace')?.getBoundingClientRect()||null;
  for(const table of main.querySelectorAll('#rab-table,.quantity-table,.scope-recap-table,.resource-sheet,.workbook-hsd,.smkk-analysis-table,.used-ahs-entry[open] .workbook-ahs')){
-  const wrap=table.parentElement,head=table.tHead,first=head.rows[0].cells[0].getBoundingClientRect().width,rect=table.getBoundingClientRect(),h=head.getBoundingClientRect(),box=wrap.getBoundingClientRect();
-  table.style.setProperty('--freeze-first-col',first+'px');if(table.id==='rab-table')table.style.setProperty('--rab-first-col',first+'px');const controls=main.querySelector('.page-freeze-controls,.hsd-controls'),top=controls?controls.getBoundingClientRect().bottom:0,pinned=table.matches('.workbook-hsd,.resource-sheet')?0:innerWidth<=760?1:2;
+  const wrap=table.parentElement,head=table.tHead;
+  if(!wrap||!head?.rows[0]?.cells[0])continue;
+  const first=head.rows[0].cells[0].getBoundingClientRect().width,rect=table.getBoundingClientRect(),h=head.getBoundingClientRect(),box=wrap.getBoundingClientRect();
+  table.style.setProperty('--freeze-first-col',first+'px');if(table.id==='rab-table')table.style.setProperty('--rab-first-col',first+'px');
+  const pinned=table.matches('.workbook-hsd,.resource-sheet')?0:innerWidth<=760?1:2,approxTop=Math.max(innerWidth<=760?60:0,controlsBottom);
+  const category=table.matches('.resource-sheet')?[...table.querySelectorAll('.resource-category')].filter(row=>row.getBoundingClientRect().top<=approxTop+h.height).at(-1):null;
+  const extraHeaderHeight=category?category.getBoundingClientRect().height:0;
+  const layout=computeTableFrozenLayout({
+   tableRect:rect,headRect:h,wrapRect:box,workspaceRect:workspace,controlsBottom,extraHeaderHeight,
+   scrollLeft:wrap.scrollLeft,viewportWidth:innerWidth,viewportHeight:innerHeight,
+   supportsPin:pinned>0
+  });
   let overlay=frozenTableHeaders.get(table);
-  if(h.top>=top||rect.bottom<=top+h.height){if(overlay)overlay.hidden=true;continue;}
+  if(!layout.visible){if(overlay)overlay.hidden=true;continue;}
   if(!overlay){overlay=document.createElement('div');overlay.className='other-frozen-header';overlay.setAttribute('aria-hidden','true');document.body.append(overlay);frozenTableHeaders.set(table,overlay);}
-  const workspace=document.querySelector('.workspace')?.getBoundingClientRect(),left=Math.max(box.left,workspace?.left||0,0),right=Math.min(box.right,workspace?.right||innerWidth,innerWidth),clipped=Math.max(0,left-box.left);
-  overlay.hidden=false;Object.assign(overlay.style,{left:left+'px',top:top+'px',width:Math.max(0,right-left)+'px',height:h.height+'px'});
-  const copy=head.cloneNode(true),clone=document.createElement('table');clone.className=table.className;Object.assign(clone.style,{width:rect.width+'px',minWidth:rect.width+'px',tableLayout:'fixed',transform:`translateX(${-(wrap.scrollLeft+clipped)}px)`});
-  [...copy.querySelectorAll('th')].forEach((th,i)=>{th.style.width=head.rows[0].cells[i].getBoundingClientRect().width+'px';if(i<pinned){Object.assign(th.style,{position:'relative',left:'0px',transform:`translateX(${wrap.scrollLeft+clipped}px)`,zIndex:'2'});}});clone.append(copy);
-  if(table.matches('.resource-sheet')){const category=[...table.querySelectorAll('.resource-category')].filter(row=>row.getBoundingClientRect().top<=top+h.height).at(-1);if(category){const body=document.createElement('tbody');body.append(category.cloneNode(true));clone.append(body);overlay.style.height=(h.height+category.getBoundingClientRect().height)+'px';}}
+  overlay.hidden=false;Object.assign(overlay.style,{left:layout.left+'px',top:layout.top+'px',width:layout.width+'px',height:layout.height+'px'});
+  const copy=head.cloneNode(true),clone=document.createElement('table');clone.className=table.className;Object.assign(clone.style,{width:rect.width+'px',minWidth:rect.width+'px',tableLayout:'fixed',transform:`translateX(${layout.translateX}px)`});
+  [...copy.querySelectorAll('th')].forEach((th,i)=>{th.style.width=head.rows[0].cells[i].getBoundingClientRect().width+'px';if(i<layout.pinned){Object.assign(th.style,{position:'relative',left:'0px',transform:`translateX(${layout.pinOffset}px)`,zIndex:'2'});}});clone.append(copy);
+  if(category){const body=document.createElement('tbody');body.append(category.cloneNode(true));clone.append(body);}
   overlay.replaceChildren(clone);
  }
 }
 
 function updateAhsFrozenHeader(){
  const table=dialog.querySelector('.workbook-ahs'),wrap=table?.parentElement,title=dialog.querySelector('.workbook-ahs-title'),heading=dialog.querySelector('.ahs-frozen-head');
- if(!dialog.open||!table||!heading){ahsFrozenHeader?.remove();ahsFrozenHeader=null;return;}
+ if(!dialog.open||!table||!heading||!wrap||!title){ahsFrozenHeader?.remove();ahsFrozenHeader=null;return;}
  const first=table.tHead.rows[0].cells[0].getBoundingClientRect().width;table.style.setProperty('--ahs-first-col',first+'px');
- const box=wrap.getBoundingClientRect(),rect=table.getBoundingClientRect(),h=table.tHead.getBoundingClientRect(),t=title.getBoundingClientRect(),top=heading.getBoundingClientRect().bottom;
- if(t.top>=top||rect.bottom<=top+h.height+t.height){if(ahsFrozenHeader)ahsFrozenHeader.hidden=true;return;}
+ const dialogRect=dialog.getBoundingClientRect(),box=wrap.getBoundingClientRect(),rect=table.getBoundingClientRect(),h=table.tHead.getBoundingClientRect(),t=title.getBoundingClientRect(),headingBottom=heading.getBoundingClientRect().bottom;
+ const layout=computeDialogFrozenLayout({
+  dialogRect,headingBottom,titleRect:t,tableRect:rect,headRect:h,wrapRect:box,wrapClientWidth:wrap.clientWidth,
+  scrollLeft:wrap.scrollLeft,viewportWidth:innerWidth,viewportHeight:innerHeight
+ });
+ if(!layout.visible){if(ahsFrozenHeader)ahsFrozenHeader.hidden=true;return;}
  if(!ahsFrozenHeader){ahsFrozenHeader=document.createElement('div');ahsFrozenHeader.className='ahs-table-frozen-header';ahsFrozenHeader.setAttribute('aria-hidden','true');dialog.append(ahsFrozenHeader);}
- ahsFrozenHeader.hidden=false;Object.assign(ahsFrozenHeader.style,{left:box.left+'px',top:top+'px',width:wrap.clientWidth+'px',height:(h.height+t.height)+'px'});
- const copy=table.tHead.cloneNode(true),clone=document.createElement('table');clone.className=table.className;Object.assign(clone.style,{width:rect.width+'px',minWidth:rect.width+'px',tableLayout:'fixed',transform:`translateX(${-wrap.scrollLeft}px)`});
- [...copy.querySelectorAll('th')].forEach((th,i)=>{th.style.width=table.tHead.rows[0].cells[i].getBoundingClientRect().width+'px';if(i<2)Object.assign(th.style,{position:'relative',left:'0px',transform:`translateX(${wrap.scrollLeft}px)`,zIndex:'2'});});clone.append(copy);ahsFrozenHeader.replaceChildren(title.cloneNode(true),clone);
+ ahsFrozenHeader.hidden=false;Object.assign(ahsFrozenHeader.style,{left:layout.left+'px',top:layout.top+'px',width:layout.width+'px',height:layout.height+'px'});
+ const copy=table.tHead.cloneNode(true),clone=document.createElement('table');clone.className=table.className;Object.assign(clone.style,{width:rect.width+'px',minWidth:rect.width+'px',tableLayout:'fixed',transform:`translateX(${layout.translateX}px)`});
+ [...copy.querySelectorAll('th')].forEach((th,i)=>{th.style.width=table.tHead.rows[0].cells[i].getBoundingClientRect().width+'px';if(i<layout.pinned)Object.assign(th.style,{position:'relative',left:'0px',transform:`translateX(${layout.pinOffset}px)`,zIndex:'2'});});clone.append(copy);ahsFrozenHeader.replaceChildren(title.cloneNode(true),clone);
 }
 dialog.addEventListener('close',()=>{ahsFrozenHeader?.remove();ahsFrozenHeader=null;});
 

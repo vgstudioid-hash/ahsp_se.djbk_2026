@@ -1,6 +1,6 @@
 {
   "name": "pustaka-ahsp-2026",
-  "version": "1.0.0",
+  "version": "5.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,5 +10,8 @@
     "test": "node tests/all.test.mjs",
     "deploy": "npm run build && node scripts/deploy-pages.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "appVersion": "v5.4.0.0"
 }

@@ -19,3 +19,5 @@ import './ahs-titles.test.mjs';
 import "./price-catalog.test.mjs";
 
 import "./price-database.test.mjs";
+
+import './scroll-layout.test.mjs';

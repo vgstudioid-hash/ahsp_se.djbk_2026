@@ -1,3 +1,4 @@
+import { buildColumnSectionPreview, buildStructuralPreview } from '../quantity-structural-calculator.js';
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {quantityShapes,quantityRowValue,quantitySummary,newQuantityRow,validateQuantityRows} from '../quantity-core.js';
@@ -141,4 +142,261 @@ test('Structural inputs reject invalid geometry, migrate legacy data, and sum mu
 test('Structural Quantity modules are included by both local server and production build',async()=>{
  const server=await readFile(new URL('../scripts/server.mjs',import.meta.url),'utf8'),build=await readFile(new URL('../scripts/build.mjs',import.meta.url),'utf8');
  for(const file of ['quantity-structural.js','quantity-structural-calculator.js']){assert.match(server,new RegExp(file.replace('.','\\.')));assert.match(build,new RegExp(file.replace('.','\\.')));}
+});
+
+test('New structural templates calculate earthwork, bore pile, ring beam, roof truss, staircase, and masonry outputs accurately', () => {
+  const strip = calculateStructuralQuantity({
+    template: 'stripEarthwork',
+    label: 'Fondasi jalur keliling',
+    inputs: { topWidth: 1, bottomWidth: 0.8, depth: 1, length: 10, sandThickness: 0.05, aanstampingThickness: 0.15, foundationTopWidth: 0.3, foundationBottomWidth: 0.6, foundationHeight: 0.6, count: 1 },
+  });
+  const byKey = rows => Object.fromEntries(rows.map(r => [r.key, r.value]));
+  const sv = byKey(strip.outputs);
+  assert.equal(sv.excavation, 9);
+  assert.equal(sv.sandBed, 0.4);
+  assert.equal(sv.aanstamping, 1.2);
+  assert.equal(sv.masonry, 2.7);
+  assert.equal(sv.backfill, 4.7);
+  // Primary m³ target on stripEarthwork must return excavation (9), not sum all m³ derived outputs.
+  assert.equal(structuralTargetForUnit(strip, 'm³').total, 9);
+
+  const pad = calculateStructuralQuantity({
+    template: 'padEarthwork',
+    label: 'Galian footplate P1',
+    inputs: { bottomLength: 1.5, bottomWidth: 1.5, topLength: 1.5, topWidth: 1.5, depth: 2, sandThickness: 0.05, leanThickness: 0.05, footingVolume: 0.5, count: 2 },
+  });
+  const pv = byKey(pad.outputs);
+  assert.equal(pv.excavation, 9);
+  assert.equal(pv.sandBed, 0.225);
+  assert.equal(pv.leanConcrete, 0.225);
+  assert.equal(pv.backfill, 7.55);
+
+  const ring = calculateStructuralQuantity({
+    template: 'ringBeam',
+    label: 'Ring balok lantai 1',
+    inputs: { width: 0.15, depth: 0.2, length: 20, count: 1, mainBars: 4, mainDiameter: 12, extraMainLength: 0, stirrupDiameter: 8, stirrupSpacing: 200, cover: 25, waste: 0 },
+  });
+  const rv = byKey(ring.outputs);
+  assert.equal(rv.concrete, 0.6);
+  assert.equal(rv.formwork, 8); // default left + right = 2 * 0.2 * 20
+
+  const truss = calculateStructuralQuantity({
+    template: 'roofTrussLightSteel',
+    label: 'Atap pelana utama',
+    inputs: { span: 8, buildingLength: 10, overhang: 1, pitch: 30, sides: 2, trussSpacing: 1.2, roofWaste: 10 },
+  });
+  const tv = byKey(truss.outputs);
+  assert.ok(Math.abs(tv.roofTrussArea - (2 * (5 / Math.cos(Math.PI / 6)) * 10)) < 1e-4);
+  assert.ok(Math.abs(tv.roofing - tv.roofTrussArea * 1.1) < 1e-4);
+  assert.equal(tv.ridge, 10);
+  assert.equal(tv.fascia, 20);
+  assert.equal(structuralTargetForUnit(truss, "m'").total, 10);
+
+  const pile = calculateStructuralQuantity({
+    template: 'borePile',
+    label: 'Bore pile D40',
+    inputs: { diameter: 0.4, length: 6, count: 4, mainBars: 6, mainDiameter: 13, extraMainLength: 0.5, spiralDiameter: 8, spiralPitch: 150, cover: 50, waste: 0 },
+  });
+  const bv = byKey(pile.outputs);
+  assert.ok(Math.abs(bv.concrete - (Math.PI / 4) * 0.16 * 24) < 1e-4);
+  assert.equal(bv.pileLength, 24);
+  assert.equal(structuralTargetForUnit(pile, "m'").total, 24);
+
+  const wall = calculateStructuralQuantity({
+    template: 'masonryWall',
+    label: 'Dinding bata ringan',
+    inputs: { length: 10, height: 3, openingArea: 4, finishSides: 2, count: 1 },
+  });
+  const wv = byKey(wall.outputs);
+  assert.equal(wv.masonryWall, 26);
+  assert.equal(wv.plaster, 52);
+  assert.equal(wv.skimCoat, 52);
+  assert.equal(wv.paint, 52);
+  assert.equal(structuralTargetForUnit(wall, 'm²').total, 26);
+
+  const stair = calculateStructuralQuantity({
+    template: 'staircase',
+    label: 'Tangga utama',
+    inputs: { width: 1.2, flightLength: 3.6, riseHeight: 3, waistThickness: 0.15, stepCount: 16, landingLength: 1.2, landingThickness: 0.15, count: 1, mainDiameter: 13, mainSpacing: 150, distDiameter: 10, distSpacing: 200, layers: 2, cover: 25, waste: 5 },
+  });
+  assert.ok(Math.abs(byKey(stair.outputs).concrete - 1.464486) < 1e-3);
+  assert.ok(byKey(stair.outputs).formwork > 7);
+});
+
+test('Extended derived structural links (earthwork and roof outputs) survive project backup/restore ID regeneration', () => {
+  const sampleItem = (id, title, unit) => ({
+    id, code: id, title, unit, group: 'Pekerjaan Tanah', volume: 0,
+    quantityRows: [], components: [{ group: 'Tenaga kerja', code: 'L.01', name: 'Pekerja', unit: 'OH', coefficient: 0.5 }]
+  });
+  const restored = validateProject({
+    name: 'Proyek Uji Struktur Lengkap', owner: '', location: '', date: '2026-12-18',
+    overhead: 10, tax: 12, taxScheme: 'dpp11of12', smkk: [],
+    items: [
+      {
+        ...sampleItem('work-galian', 'Galian tanah fondasi', 'm³'),
+        quantityMode: 'structural',
+        quantityLinked: true,
+        structuralQuantities: [{
+          template: 'stripEarthwork',
+          label: 'Jalur A',
+          inputs: { topWidth: 0.9, bottomWidth: 0.7, depth: 0.8, length: 10, sandThickness: 0.05, aanstampingThickness: 0.15, foundationTopWidth: 0.3, foundationBottomWidth: 0.6, foundationHeight: 0.6, count: 1 },
+          links: { sandBed: 'work-pasir', aanstamping: 'work-aanst', masonry: 'work-batu', backfill: 'work-urug' }
+        }]
+      },
+      sampleItem('work-pasir', 'Urugan pasir', 'm³'),
+      sampleItem('work-aanst', 'Aanstamping', 'm³'),
+      sampleItem('work-batu', 'Pasangan batu kali', 'm³'),
+      sampleItem('work-urug', 'Urugan kembali', 'm³')
+    ],
+    rates: {}
+  });
+  const [galian, pasir, aanst, batu, urug] = restored.items;
+  assert.equal(galian.structuralQuantities[0].links.sandBed, pasir.id);
+  assert.equal(galian.structuralQuantities[0].links.aanstamping, aanst.id);
+  assert.equal(galian.structuralQuantities[0].links.masonry, batu.id);
+  assert.equal(galian.structuralQuantities[0].links.backfill, urug.id);
+  assert.notEqual(pasir.id, 'work-pasir');
+});
+
+test('Water resources (SDA) templates calculate channel, DPT, gabion, box culvert, levee, sheet pile, and hydraulic structure accurately', () => {
+  const byKey = rows => Object.fromEntries(rows.map(r => [r.key, r.value]));
+
+  const ch = calculateStructuralQuantity({
+    template: 'openChannel',
+    label: 'Saluran sekunder HM 0+00 - 0+50',
+    inputs: { bottomWidth: 1, height: 1, sideSlope: 0, wallThickness: 0.3, floorThickness: 0.2, length: 10, sandThickness: 0.05, count: 1 },
+  });
+  const chv = byKey(ch.outputs);
+  assert.equal(chv.masonry, 9.2); // (2*1*0.3 + 1.6*0.2) * 10
+  assert.equal(chv.sandBed, 0.8);  // 1.6 * 0.05 * 10
+  assert.equal(chv.plaster, 26);   // (2 + 0.6) * 10
+  assert.equal(chv.pointing, 30);  // (2 + 1) * 10
+  assert.equal(structuralTargetForUnit(ch, 'm³').total, 9.2);
+
+  const dpt = calculateStructuralQuantity({
+    template: 'retainingWall',
+    label: 'DPT tebing kanan',
+    inputs: { topWidth: 0.4, bottomWidth: 1.2, height: 2, length: 10, embedDepth: 0.5, sandThickness: 0.05, weepSpacing: 2, weepRows: 2, filterThickness: 0.2, count: 1 },
+  });
+  const dptv = byKey(dpt.outputs);
+  assert.equal(dptv.masonry, 16);
+  assert.equal(dptv.sandBed, 0.6);
+  assert.equal(dptv.weepPipe, 10.8); // 6*2 * 0.9
+  assert.equal(dptv.gravelFilter, 3); // 0.2 * 1.5 * 10
+
+  const gab = calculateStructuralQuantity({
+    template: 'gabionWall',
+    label: 'Bronjong tikungan sungai',
+    inputs: { unitLength: 2, unitWidth: 1, unitHeight: 0.5, tiers: 3, avgRowsPerTier: 2, totalLength: 20, excavationDepth: 0.5, geotextileOverlap: 1, count: 1 },
+  });
+  const gabv = byKey(gab.outputs);
+  assert.equal(gabv.gabion, 60);
+  assert.equal(gabv.excavation, 20);
+  assert.equal(gabv.geotextile, 90);
+
+  const box = calculateStructuralQuantity({
+    template: 'boxCulvert',
+    label: 'Box culvert 2x2m',
+    inputs: { innerWidth: 2, innerHeight: 2, cells: 1, wallThickness: 0.25, length: 10, excavationDepth: 3, sandThickness: 0.1, leanThickness: 0.05, mainDiameter: 16, mainSpacing: 150, distDiameter: 12, distSpacing: 200, waterstopJoints: 2, waste: 0 },
+  });
+  const boxv = byKey(box.outputs);
+  assert.equal(boxv.concrete, 22.5); // (2.5*2.5 - 4) * 10
+  assert.equal(boxv.waterstop, 20);  // 2 * (5 + 5)
+
+  const levee = calculateStructuralQuantity({
+    template: 'embankmentLevee',
+    label: 'Tanggul kiri',
+    inputs: { crestWidth: 3, height: 2, innerSlope: 2, outerSlope: 1.5, length: 50, strippingThickness: 0.2, compactionFactor: 20, riprapThickness: 0.3, count: 1 },
+  });
+  const lev = byKey(levee.outputs);
+  assert.equal(lev.fill, 650);       // 0.5 * (3 + 10) * 2 * 50
+  assert.equal(lev.looseFill, 780);
+  assert.equal(lev.stripping, 100);  // 10 * 0.2 * 50
+
+  const sp = calculateStructuralQuantity({
+    template: 'sheetPileWall',
+    label: 'Turap CCSP W-325',
+    inputs: { wallLength: 20, pileEffectiveWidth: 0.5, pileDepth: 8, capWidth: 0.5, capDepth: 0.5, capMainBars: 8, capMainDiameter: 16, capStirrupDiameter: 10, capStirrupSpacing: 150, waste: 0 },
+  });
+  const spv = byKey(sp.outputs);
+  assert.equal(spv.pileLength, 320); // 40 * 8
+  assert.equal(spv.pileArea, 160);
+  assert.equal(spv.concrete, 5);
+  assert.equal(structuralTargetForUnit(sp, "m'").total, 320);
+
+  const hyd = calculateStructuralQuantity({
+    template: 'hydraulicStructure',
+    label: 'Kolam olak & koperan',
+    inputs: { apronLength: 6, apronWidth: 3, apronThickness: 0.35, wingHeight: 2, wingThickness: 0.35, cutoffDepth: 1, cutoffThickness: 0.35, leanThickness: 0.05, rebarRatio: 100, count: 1 },
+  });
+  const hydv = byKey(hyd.outputs);
+  assert.equal(hydv.concrete, 18.76);
+  assert.equal(hydv.reinforcement, 1876);
+});
+
+test('Column section preview renders dynamic rebars, 135-degree hook, cover, formwork faces, and SNI status', () => {
+  const html = buildColumnSectionPreview(
+    { width: 0.3, depth: 0.3, length: 3.5, cover: 40, mainBars: 8, mainDiameter: 16, stirrupDiameter: 8, stirrupSpacing: 150 },
+    ['front', 'back', 'left', 'right']
+  );
+  assert.match(html, /data-column-preview/);
+  assert.match(html, /data-role="stirrup-135"/);
+  assert.equal((html.match(/data-role="main-bar"/g) || []).length, 8);
+  assert.equal((html.match(/data-formwork-edge=/g) || []).length, 4);
+  assert.match(html, /b = 300 mm/);
+  assert.match(html, /h = 300 mm/);
+  assert.match(html, /c = 40 mm/);
+  assert.match(html, /8D16/);
+  assert.match(html, /Ø8-150/);
+  assert.match(html, /220 × 220 mm/);
+  assert.match(html, /SNI 2847 OK/);
+
+  const lowRho = buildColumnSectionPreview(
+    { width: 0.6, depth: 0.6, length: 3, cover: 40, mainBars: 4, mainDiameter: 12, stirrupDiameter: 8, stirrupSpacing: 150 },
+    ['front', 'back']
+  );
+  assert.equal((lowRho.match(/data-role="main-bar"/g) || []).length, 4);
+  assert.equal((lowRho.match(/data-formwork-edge=/g) || []).length, 2);
+  assert.match(lowRho, /Periksa: ρ &lt; 1%/);
+});
+
+test('Dynamic structural previews render for beam/sloof/ringBeam, padFooting, slab, and retainingWall', () => {
+  const beamHtml = buildStructuralPreview('beam', { width: 0.25, depth: 0.45, length: 4, cover: 40, mainBars: 6, mainDiameter: 16, stirrupDiameter: 8, stirrupSpacing: 150 }, ['left', 'right', 'bottom']);
+  assert.match(beamHtml, /data-structural-preview="beam"/);
+  assert.match(beamHtml, /data-role="stirrup-135"/);
+  assert.equal((beamHtml.match(/data-role="main-bar"/g) || []).length, 6);
+
+  const sloofHtml = buildStructuralPreview('sloof', { width: 0.2, depth: 0.3, length: 5, cover: 40, mainBars: 4, mainDiameter: 12, stirrupDiameter: 8, stirrupSpacing: 150 }, ['left', 'right']);
+  assert.match(sloofHtml, /Potongan Sloof/);
+
+  const footHtml = buildStructuralPreview('padFooting', { length: 1.4, width: 1.4, thickness: 0.35, cover: 75, diameterX: 13, spacingX: 150, diameterY: 13, spacingY: 150, layers: 1 }, ['front', 'back', 'left', 'right']);
+  assert.match(footHtml, /data-structural-preview="padFooting"/);
+  assert.match(footHtml, /SNI 2847 OK/);
+
+  const slabHtml = buildStructuralPreview('slab', { length: 4, width: 3, thickness: 0.12, cover: 20, diameterX: 10, spacingX: 150, diameterY: 10, spacingY: 150, layers: 2 }, ['bottom']);
+  assert.match(slabHtml, /data-structural-preview="slab"/);
+  assert.match(slabHtml, /2 Lapis/);
+
+  const dptHtml = buildStructuralPreview('retainingWall', { topWidth: 0.4, bottomWidth: 1.4, height: 2.5, length: 20, weepRows: 2 });
+  assert.match(dptHtml, /data-structural-preview="retainingWall"/);
+  assert.match(dptHtml, /Proporsi Gravitasi OK/);
+});
+
+test('Dynamic structural previews render for borePile, openChannel, boxCulvert, and staircase', () => {
+  const bp = buildStructuralPreview('borePile', { diameter: 0.6, length: 10, cover: 75, mainBars: 12, mainDiameter: 16, spiralDiameter: 10, spiralPitch: 150 });
+  assert.match(bp, /data-structural-preview="borePile"/);
+  assert.match(bp, /data-role="spiral-hoop"/);
+  assert.equal((bp.match(/data-role="main-bar"/g) || []).length, 12);
+
+  const ch = buildStructuralPreview('openChannel', { bottomWidth: 0.8, height: 1.0, sideSlope: 0.5, wallThickness: 0.25, floorThickness: 0.2, length: 25 });
+  assert.match(ch, /data-structural-preview="openChannel"/);
+  assert.match(ch, /Profil Hidrolis OK/);
+
+  const bc = buildStructuralPreview('boxCulvert', { innerWidth: 1.5, innerHeight: 1.5, cells: 2, wallThickness: 0.2, length: 12 });
+  assert.match(bc, /data-structural-preview="boxCulvert"/);
+  assert.equal((bc.match(/data-role="culvert-cell"/g) || []).length, 2);
+
+  const st = buildStructuralPreview('staircase', { riseHeight: 3.2, flightLength: 5.3, stepCount: 16, waistThickness: 0.15 });
+  assert.match(st, /data-structural-preview="staircase"/);
+  assert.match(st, /Ergonomi Tangga OK/);
 });
