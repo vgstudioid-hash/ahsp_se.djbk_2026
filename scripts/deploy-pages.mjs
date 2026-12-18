@@ -9,7 +9,10 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const git = (args, cwd = root) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();
 await stat(join(root, 'dist/index.html'));
 const origin = git(['remote', 'get-url', 'origin']);
-const existing = git(['ls-remote', '--heads', 'origin', 'refs/heads/gh-pages']);
+const tokenArgs = process.env.GITHUB_TOKEN && origin.startsWith('https://github.com/')
+  ? ['-c', `http.https://github.com/.extraheader=AUTHORIZATION: basic ${Buffer.from(`x-access-token:${process.env.GITHUB_TOKEN}`).toString('base64')}`]
+  : [];
+const existing = git([...tokenArgs, 'ls-remote', '--heads', 'origin', 'refs/heads/gh-pages']);
 const staging = await mkdtemp(join(tmpdir(), 'ahsp-pages-'));
 try {
   git(['init', '--initial-branch=gh-pages'], staging);
@@ -19,8 +22,17 @@ try {
     git(['checkout', '-B', 'gh-pages', 'FETCH_HEAD'], staging);
   }
   for (const name of ['user.name', 'user.email']) {
-    const value = git(['config', name]);
+    let value = '';
+    try { value = git(['config', name]); } catch {}
     if (value) git(['config', name, value], staging);
+  }
+  try {
+    const extraHeader = git(['config', '--get', 'http.https://github.com/.extraheader']);
+    if (extraHeader) git(['config', 'http.https://github.com/.extraheader', extraHeader], staging);
+  } catch {}
+  if (process.env.GITHUB_TOKEN && origin.startsWith('https://github.com/')) {
+    const basic = Buffer.from(`x-access-token:${process.env.GITHUB_TOKEN}`).toString('base64');
+    git(['config', 'http.https://github.com/.extraheader', `AUTHORIZATION: basic ${basic}`], staging);
   }
   // A browser/CDN can retain an older index.html after Pages switches builds.
   // Keep immutable assets so those cached HTML/module URLs continue to work.

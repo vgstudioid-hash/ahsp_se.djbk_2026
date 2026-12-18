@@ -37,4 +37,6 @@ jobs:
         run: npm test
 
       - name: Build and deploy to gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run deploy
