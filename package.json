@@ -1,6 +1,6 @@
 {
   "name": "pustaka-ahsp-2026",
-  "version": "5.4.2",
+  "version": "5.4.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,5 +13,5 @@
   "engines": {
     "node": ">=20"
   },
-  "appVersion": "v5.4.0.2"
+  "appVersion": "v5.4.0.3"
 }
