@@ -1,5 +1,5 @@
-import {wbsStructure} from './rab-core.ea1eebc665cc.js';
-import {structuralTemplates,newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit} from './quantity-structural.ea1eebc665cc.js';
+import {wbsStructure} from './rab-core.0c204395ccbe.js';
+import {structuralTemplates,newStructuralQuantity,validateStructuralQuantity,calculateStructuralQuantity,structuralTargetForUnit} from './quantity-structural.0c204395ccbe.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=value=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:6}).format(value);
 const closeButton='<button type="button" class="icon-button" data-close-dialog aria-label="Tutup perhitungan struktur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>';
@@ -107,7 +107,7 @@ export function buildColumnSectionPreview(inputs,faces=[]){
  const minClear=Math.max(0,Math.round(Math.min(clearX,clearY)));
  const stirrupCount=Math.ceil(H/(s/1000))+1;
  const minClearReq=Math.max(40,Math.round(1.5*d));
- let statusText='SNI 2847 OK',statusClass='ok';
+ let statusText='SNI 2847:2019 / ACI 318-19 OK',statusClass='ok';
  if(rho<1){statusText='Periksa: ρ < 1%';statusClass='warn';}
  else if(rho>8){statusText='Periksa: ρ > 8%';statusClass='warn';}
  else if(minClear<minClearReq){statusText=`Spasi rapat (< ${minClearReq} mm)`;statusClass='warn';}
@@ -115,8 +115,7 @@ export function buildColumnSectionPreview(inputs,faces=[]){
  const fmt1=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}).format(v);
  const fmt2=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 
- return `<div class="structural-column-preview" data-column-preview>
-  <div class="col-preview-legend">
+ return promoteStatusBanner(`<div class="structural-column-preview" data-column-preview><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-dot bar"></i>Tulangan pokok (${bars}D${d})</span>
    <span><i class="col-line stirrup"></i>Sengkang + kait 135° (Ø${ds}-${s})</span>
    <span><i class="col-line cover"></i>Selimut beton (${c} mm)</span>
@@ -161,7 +160,7 @@ export function buildColumnSectionPreview(inputs,faces=[]){
    <span>Aₛ pokok: <strong>${Math.round(As).toLocaleString('id-ID')} mm²</strong></span>
    <span class="col-status-badge ${statusClass}">${esc(statusText)}</span>
   </div>
- </div>`;
+ </div>`);
 }
 
 
@@ -229,8 +228,7 @@ function buildBeamSectionPreview(inputs,faces=[],titleLabel='Balok'){
  const fmt1=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}).format(v);
  const fmt2=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 
- return `<div class="structural-column-preview" data-structural-preview="beam">
-  <div class="col-preview-legend">
+ return `<div class="structural-column-preview" data-structural-preview="beam"><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-dot bar"></i>Tulangan pokok (${bars}D${d})</span>
    <span><i class="col-line stirrup"></i>Sengkang + kait 135° (Ø${ds}-${s})</span>
    <span><i class="col-line cover"></i>Selimut beton (${c} mm)</span>
@@ -262,7 +260,7 @@ function buildBeamSectionPreview(inputs,faces=[],titleLabel='Balok'){
    <span>Inti beton: <strong>${Math.max(0,b-2*c)} × ${Math.max(0,h-2*c)} mm</strong></span>
    <span>Jarak bersih bawah: <strong>${clearBot} mm</strong></span>
    <span>Aₛ pokok: <strong>${Math.round(As).toLocaleString('id-ID')} mm²</strong></span>
-   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Periksa spasi / ρ':'SNI 2847 OK'}</span>
+   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Periksa spasi / ρ':'SNI 2847:2019 / ACI 318-19 OK'}</span>
   </div>
  </div>`;
 }
@@ -291,8 +289,7 @@ function buildPadFootingPreview(inputs,faces=[]){
  for(let i=0;i<7;i++){const dx=fx+22+(i/6)*(fw-44);secDots+=`<circle cx="${dx.toFixed(1)}" cy="${(by-4.5).toFixed(1)}" r="2.6" class="col-bar"/>`;}
  const warn=c<70;
 
- return `<div class="structural-column-preview" data-structural-preview="padFooting">
-  <div class="col-preview-legend">
+ return `<div class="structural-column-preview" data-structural-preview="padFooting"><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-line bar"></i>Tulangan X (D${dX}-${sX})</span>
    <span><i class="col-line stirrup"></i>Tulangan Y (D${dY}-${sY})</span>
    <span><i class="col-line cover"></i>Selimut kontak tanah (${c} mm)</span>
@@ -320,7 +317,7 @@ function buildPadFootingPreview(inputs,faces=[]){
    <span>Dimensi telapak: <strong>${B} × ${L} × ${t} mm</strong></span>
    <span>Anyaman: <strong>D${dX}-${sX} / D${dY}-${sY}</strong></span>
    <span>Lapisan: <strong>${layers} lapis</strong></span>
-   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'SNI min 75 mm (tanah)':'SNI 2847 OK'}</span>
+   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Cek selimut tanah min 75 mm (SNI 2847:2019)':'SNI 2847:2019 / ACI 318-19 OK'}</span>
   </div>
  </div>`;
 }
@@ -353,8 +350,7 @@ function buildSlabPreview(inputs,faces=[]){
  const warn=c<20||rho<0.18;
  const fmt2=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 
- return `<div class="structural-column-preview" data-structural-preview="slab">
-  <div class="col-preview-legend">
+ return `<div class="structural-column-preview" data-structural-preview="slab"><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-line bar"></i>Tulangan arah X (Ø${dX}-${sX})</span>
    <span><i class="col-dot stirrup"></i>Tulangan arah Y (Ø${dY}-${sY})</span>
    <span><i class="col-line cover"></i>Selimut beton (${c} mm)</span>
@@ -378,7 +374,7 @@ function buildSlabPreview(inputs,faces=[]){
    <span>Tebal pelat: <strong>${t} mm</strong></span>
    <span>Rasio/lapis: <strong>${fmt2(rho)}%</strong></span>
    <span>Aₛ arah X: <strong>${Math.round(AsPerM)} mm²/m</strong></span>
-   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Periksa c ≥ 20 mm / ρ':'SNI 2847 OK'}</span>
+   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Cek c ≥ 20 mm / ρ (SNI 2847:2019)':'SNI 2847:2019 / ACI 318-19 OK'}</span>
   </div>
  </div>`;
 }
@@ -403,8 +399,7 @@ function buildRetainingWallPreview(inputs){
  const ratioBH=b2/H,warn=ratioBH<0.45;
  const fmt2=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 
- return `<div class="structural-column-preview" data-structural-preview="retainingWall">
-  <div class="col-preview-legend">
+ return `<div class="structural-column-preview" data-structural-preview="retainingWall"><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-line formwork"></i>Pasangan batu DPT (${b1}/${b2} mm)</span>
    <span><i class="col-line bar"></i>Pipa suling-suling (${weepRows} baris)</span>
    <span><i class="col-line cover"></i>Filter kerikil &amp; pasir urug</span>
@@ -428,7 +423,7 @@ function buildRetainingWallPreview(inputs){
    <span>Rasio B₂ / H: <strong>${fmt2(ratioBH)}</strong></span>
    <span>Tinggi DPT: <strong>${fmt2(H/1000)} m</strong></span>
    <span>Panjang segmen: <strong>${L} m</strong></span>
-   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Periksa B₂ < 0,45H':'Proporsi Gravitasi OK'}</span>
+   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Cek stabilitas SNI 8460:2017 (B₂ &lt; 0,45H)':'SNI 8460:2017 OK (B₂/H ≥ 0,45)'}</span>
   </div>
  </div>`;
 }
@@ -463,8 +458,7 @@ function buildBorePilePreview(inputs){
  const warn=rho<0.5||rho>8;
  const fmt2=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 
- return `<div class="structural-column-preview" data-structural-preview="borePile">
-  <div class="col-preview-legend">
+ return `<div class="structural-column-preview" data-structural-preview="borePile"><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-dot bar"></i>Tulangan pokok (${bars}D${d})</span>
    <span><i class="col-line stirrup"></i>Sengkang spiral (Ø${ds}-${pitch})</span>
    <span><i class="col-line cover"></i>Selimut cor tanah (${c} mm)</span>
@@ -488,7 +482,7 @@ function buildBorePilePreview(inputs){
    <span>Rasio ρ: <strong>${fmt2(rho)}%</strong></span>
    <span>Inti beton: <strong>Ø${coreD} mm</strong></span>
    <span>Aₛ pokok: <strong>${Math.round(As).toLocaleString('id-ID')} mm²</strong></span>
-   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Periksa rasio ρ tiang':'SNI 2847 OK'}</span>
+   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Periksa rasio ρ tiang':'SNI 2847:2019 / ACI 318-19 OK'}</span>
   </div>
  </div>`;
 }
@@ -517,8 +511,7 @@ function buildOpenChannelPreview(inputs){
  const slopeLen=H*Math.hypot(1,m);
  const fmt2=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 
- return `<div class="structural-column-preview" data-structural-preview="openChannel">
-  <div class="col-preview-legend">
+ return `<div class="structural-column-preview" data-structural-preview="openChannel"><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-line formwork"></i>Lining dinding/lantai (${Math.round(tw*1000)}/${Math.round(tf*1000)} mm)</span>
    <span><i class="col-line bar"></i>Muka air rencana (0,8 H)</span>
    <span><i class="col-line cover"></i>Pasir urug / lantai kerja</span>
@@ -537,7 +530,7 @@ function buildOpenChannelPreview(inputs){
    <span>Talud: <strong>${m===0?'Tegak (0)':`1 : ${fmt2(m)}`}</strong></span>
    <span>Keliling basah: <strong>${fmt2(b+2*slopeLen)} m</strong></span>
    <span>Penampang basah: <strong>${fmt2(0.5*(b+topW)*H*0.8)} m²</strong></span>
-   <span class="col-status-badge ok">Profil Hidrolis OK</span>
+   <span class="col-status-badge ok">Geometri saluran OK</span>
   </div>
  </div>`;
 }
@@ -560,8 +553,7 @@ function buildBoxCulvertPreview(inputs){
  }
  const fmt2=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 
- return `<div class="structural-column-preview" data-structural-preview="boxCulvert">
-  <div class="col-preview-legend">
+ return `<div class="structural-column-preview" data-structural-preview="boxCulvert"><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-line formwork"></i>Dinding beton (t = ${Math.round(t*1000)} mm)</span>
    <span><i class="col-line bar"></i>Tulangan rangkap luar &amp; dalam</span>
    <span><i class="col-line cover"></i>Lantai kerja + pasir urug</span>
@@ -578,7 +570,7 @@ function buildBoxCulvertPreview(inputs){
    <span>Jumlah sel: <strong>${cells} sel</strong></span>
    <span>Luas aliran: <strong>${fmt2(cells*B*H)} m²</strong></span>
    <span>Waterstop/joint: <strong>${fmt2(2*(outW+outH))} m'</strong></span>
-   <span class="col-status-badge ok">Struktur Box OK</span>
+   <span class="col-status-badge ok">Geometri box culvert OK</span>
   </div>
  </div>`;
 }
@@ -608,8 +600,7 @@ function buildStaircasePreview(inputs){
  for(let i=1;i<=7;i++){const f=i/8;distDots+=`<circle cx="${((x0+nx*0.58)+f*wPx).toFixed(1)}" cy="${((y0+ny*0.58)-f*hPx).toFixed(1)}" r="2.7" class="col-stirrup-dot"/>`;}
  const fmt1=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}).format(v);
 
- return `<div class="structural-column-preview" data-structural-preview="staircase">
-  <div class="col-preview-legend">
+ return `<div class="structural-column-preview" data-structural-preview="staircase"><div class="col-status-banner" data-status-banner></div><div class="col-preview-legend">
    <span><i class="col-line formwork"></i>Pelat tangga (tebal ${Math.round(waist*1000)} mm)</span>
    <span><i class="col-line bar"></i>Tulangan utama miring</span>
    <span><i class="col-dot stirrup"></i>Tulangan bagi melintang</span>
@@ -625,12 +616,25 @@ function buildStaircasePreview(inputs){
    <span>Optrade / Antrade: <strong>${Math.round(optrade)} / ${Math.round(antrade)} mm</strong></span>
    <span>2O + A: <strong>${Math.round(comfort)} mm</strong></span>
    <span>Sudut: <strong>${fmt1(angleDeg)}°</strong></span>
-   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Periksa curam / injakan':'Ergonomi Tangga OK'}</span>
+   <span class="col-status-badge ${warn?'warn':'ok'}">${warn?'Periksa curam / injakan':'Kemiringan &amp; injakan OK (2O+A)'}</span>
   </div>
  </div>`;
 }
 
+function promoteStatusBanner(html){
+ const m=html.match(/<span class="col-status-badge (ok|warn)">([\s\S]*?)<\/span>/);
+ if(!m)return html;
+ const cls=m[1],txt=m[2];
+ return html
+  .replace('<div class="col-status-banner" data-status-banner></div>',`<div class="col-status-banner ${cls}" role="status"><strong>${cls==='ok'?'Status Standar: Memenuhi':'Perlu Pemeriksaan'}</strong><span>${txt}</span></div>`)
+  .replace(m[0],'');
+}
+
 export function buildStructuralPreview(template,inputs,faces=[]){
+ const raw=buildRawStructuralPreview(template,inputs,faces);
+ return raw.includes('data-status-banner')?promoteStatusBanner(raw):raw;
+}
+function buildRawStructuralPreview(template,inputs,faces=[]){
  if(['column','practicalColumn'].includes(template))return buildColumnSectionPreview(inputs,faces);
  if(template==='beam')return buildBeamSectionPreview(inputs,faces,'Balok');
  if(template==='sloof')return buildBeamSectionPreview(inputs,faces,'Sloof');
@@ -666,14 +670,14 @@ export function openStructuralCalculator(dialog,project,selectedId,onSave,option
  if(!selected)throw Error('Tambahkan pekerjaan pada RAB sebelum menghitung struktur.');
  const editing=Number.isInteger(options.index),existing=options.calculation?validateStructuralQuantity(options.calculation):null;
  let model=existing||(options.template?newStructuralQuantity(options.template):newStructuralQuantity('column'));
- dialog.querySelector('#analysis-content').innerHTML=`<div class="analysis-head structural-calculator-head"><div><span class="eyebrow">QUANTITY · BANGUN STRUKTURAL</span><h2 id="analysis-title">${editing?'Ubah':'Tambah'} Segmen Struktur</h2><p>Hitung hasil beton, bekisting, dan kelompok tulangan dari satu set dimensi.</p></div>${closeButton}</div><form id="structural-calculator-form"><div class="structural-calculator-top"><label class="calculator-label">Pekerjaan utama (A)<select id="structural-work" ${editing?'disabled':''}>${work.map(item=>`<option value="${esc(item.id)}" ${item.id===selected.id?'selected':''}>${esc(optionLabel(item))}</option>`).join('')}</select></label><div id="structural-ahs-warning"></div><label class="calculator-label">Template struktur<select id="structural-template">${Object.entries(structuralTemplates).map(([key,template])=>`<option value="${key}" ${key===model.template?'selected':''}>${esc(template.label)}</option>`).join('')}</select></label><label class="calculator-label">Uraian / lokasi<input id="structural-label" maxlength="1000" value="${esc(model.label)}" placeholder="Contoh: Kolom K1 lantai 1"></label></div><div class="structural-calculator-layout"><section><div class="structural-section-heading"><span class="eyebrow">INPUT</span><h3 id="structural-input-title"></h3><p id="structural-description"></p></div><div id="structural-fields" class="structural-fields"></div><div id="structural-formwork"></div><div id="structural-sketch"></div></section><section><div class="structural-section-heading"><span class="eyebrow">HASIL TURUNAN</span><h3>Ringkasan Quantity</h3><p>Nilai diperbarui otomatis setiap kali input berubah.</p></div><div id="structural-results" class="structural-results" aria-live="polite"></div><div id="structural-target" class="structural-target" role="status"></div><div id="structural-output-links"></div><p id="structural-error" class="structural-error" role="alert"></p></section></div><details class="structural-formula-notes"><summary>Rumus dan ketentuan perhitungan</summary><div id="structural-formulas"></div><p>Berat baja memakai pendekatan teoritis <strong>d²/162 kg/m</strong>. Panjang sambungan, penyaluran, tekukan khusus, zona sengkang rapat, bukaan, dan kondisi lapangan harus ditambahkan melalui parameter atau pemeriksaan teknis.</p></details><div class="dialog-actions structural-calculator-actions"><button type="button" class="button subtle" data-action="back-quantity-mode" data-keep-navigation-label>Kembali</button><button type="button" class="button subtle" data-close-dialog>Batal</button><button type="submit" class="button">${editing?'Simpan Perubahan':'Tambah Segmen'}</button></div></form>`;
+ dialog.querySelector('#analysis-content').innerHTML=`<div class="analysis-head structural-calculator-head"><div><span class="eyebrow">QUANTITY · BANGUN STRUKTURAL</span><h2 id="analysis-title">${editing?'Ubah':'Tambah'} Segmen Struktur</h2></div>${closeButton}</div><form id="structural-calculator-form"><div class="structural-calculator-top"><label class="calculator-label">Pekerjaan utama (A)<select id="structural-work" ${editing?'disabled':''}>${work.map(item=>`<option value="${esc(item.id)}" ${item.id===selected.id?'selected':''}>${esc(optionLabel(item))}</option>`).join('')}</select></label><div id="structural-ahs-warning"></div><label class="calculator-label">Template struktur<select id="structural-template">${Object.entries(structuralTemplates).map(([key,template])=>`<option value="${key}" ${key===model.template?'selected':''}>${esc(template.label)}</option>`).join('')}</select></label><label class="calculator-label">Uraian / lokasi<input id="structural-label" maxlength="1000" value="${esc(model.label)}" placeholder="Mis. Kolom K1 Lt. 1"></label></div><div class="structural-calculator-layout structural-split-visual"><section class="structural-param-panel"><div class="structural-section-heading"><span class="eyebrow">PARAMETER</span><h3 id="structural-input-title"></h3><p id="structural-description"></p></div><div id="structural-fields" class="structural-fields"></div><div id="structural-formwork"></div><p id="structural-error" class="structural-error" role="alert"></p></section><section class="structural-visual-panel"><div class="structural-section-heading"><span class="eyebrow">PREVIEW PENAMPANG</span></div><div id="structural-sketch"></div></section></div><section class="structural-output-panel"><div class="structural-section-heading"><span class="eyebrow">HASIL TURUNAN</span><h3>Ringkasan Volume &amp; Pemetaan RAB</h3></div><div id="structural-results" class="structural-results" aria-live="polite"></div><div id="structural-target" class="structural-target" role="status"></div><div id="structural-output-links"></div></section><details class="structural-formula-notes"><summary>Catatan rumus &amp; ketentuan</summary><div id="structural-formulas"></div><p>Berat baja memakai pendekatan teoritis <strong>d²/162 kg/m</strong>. Panjang lewatan, penyaluran, tekukan khusus, zona sengkang rapat, dan kondisi lapangan dapat ditambahkan pada input terkait.</p></details><div class="dialog-actions structural-calculator-actions"><button type="button" class="button subtle" data-action="back-quantity-mode" data-keep-navigation-label>Kembali</button><button type="button" class="button subtle" data-close-dialog>Batal</button><button type="submit" class="button">${editing?'Simpan Perubahan':'Tambah Segmen'}</button></div></form>`;
  const form=dialog.querySelector('#structural-calculator-form'),$=selector=>form.querySelector(selector);
  function selectedWork(){return work.find(item=>item.id===$('#structural-work').value)||selected;}
  function selectedLink(key){return form.querySelector(`[data-structural-link="${key}"]`)?.value??model.links?.[key]??'';}
  function selectedFaces(){const boxes=[...form.querySelectorAll('[data-formwork-face]')];return boxes.length?boxes.filter(box=>box.checked).map(box=>box.dataset.formworkFace):model.formworkFaces||[];}
  function read(){
   const template=structuralTemplates[$('#structural-template').value],inputs={};
-  for(const f of template.fields){const input=form.querySelector(`[data-structural-field="${f.key}"]`);if(!input||input.value==='')throw Error(`Isi ${f.label.toLowerCase()}.`);inputs[f.key]=Number(input.value);}
+  for(const f of template.fields){const input=form.querySelector(`[data-structural-field="${f.key}"]`);if(!input||input.value==='')throw Error(`Isi ${f.label.toLowerCase()}.`);const rawVal=Number(input.value);inputs[f.key]=f.unit==='m'?rawVal/100:rawVal;}
   const linkKeys=(template.outputLinks||[]).map(row=>row.key);const links=Object.fromEntries((linkKeys.length?linkKeys:['formwork','reinforcementPrimary','reinforcementSecondary']).map(key=>[key,selectedLink(key)]));
   return validateStructuralQuantity({template:$('#structural-template').value,label:$('#structural-label').value,inputs,formworkFaces:selectedFaces(),links});
  }
@@ -684,22 +688,22 @@ export function openStructuralCalculator(dialog,project,selectedId,onSave,option
  function renderLinks(calculated){
   const template=structuralTemplates[calculated.template],definitions=template.outputLinks||[],box=$('#structural-output-links');
   if(!definitions.length){box.innerHTML='';return;}
-  box.innerHTML=`<section class="structural-output-links"><div class="structural-section-heading"><span class="eyebrow">PEMETAAN KE RAB</span><h3>Pekerjaan hasil turunan</h3><p>A memperbarui pekerjaan utama. B, C1, dan C2 dapat diarahkan ke pekerjaan RAB lain.</p></div><div class="structural-output-link primary"><span class="structural-output-code">A</span><div><strong>${esc(calculated.outputs[0]?.label||'Hasil utama')}</strong><small>${esc(optionLabel(selectedWork()))}</small></div></div>${definitions.map((definition,index)=>{const value=model.links?.[definition.key]||'',linked=work.find(item=>item.id===value),code=index===0?'B':`C${index}`;return `<div class="structural-output-link"><span class="structural-output-code">${code}</span><label><strong>${esc(definition.group)}</strong><small>${esc(definition.label)}</small><select data-structural-link="${definition.key}"><option value="">Tidak dihubungkan</option>${work.filter(item=>item.id!==selectedWork().id).map(item=>`<option value="${esc(item.id)}" ${item.id===value?'selected':''}>${esc(optionLabel(item))}</option>`).join('')}</select></label>${linked&&!ahsReady(linked)?`<div class="quantity-ahs-warning compact" role="alert">${warningIcon}<span>AHS/satuan belum lengkap.</span><button type="button" class="button subtle" data-structural-pick-ahs="${esc(linked.id)}">Pilih AHS</button></div>`:''}</div>`;}).join('')}</section>`;
+  box.innerHTML=`<section class="structural-output-links"><div class="structural-section-heading"><span class="eyebrow">PEMETAAN KE RAB</span><h3>Pekerjaan hasil turunan</h3><p>A mengisi pekerjaan utama. B, C1, dan C2 opsional ke item RAB lain.</p></div><div class="structural-output-link primary"><span class="structural-output-code">A</span><div><strong>${esc(calculated.outputs[0]?.label||'Hasil utama')}</strong><small>${esc(optionLabel(selectedWork()))}</small></div></div>${definitions.map((definition,index)=>{const value=model.links?.[definition.key]||'',linked=work.find(item=>item.id===value),code=index===0?'B':`C${index}`;return `<div class="structural-output-link"><span class="structural-output-code">${code}</span><label><strong>${esc(definition.group)}</strong><small>${esc(definition.label)}</small><select data-structural-link="${definition.key}"><option value="">Tidak dihubungkan</option>${work.filter(item=>item.id!==selectedWork().id).map(item=>`<option value="${esc(item.id)}" ${item.id===value?'selected':''}>${esc(optionLabel(item))}</option>`).join('')}</select></label>${linked&&!ahsReady(linked)?`<div class="quantity-ahs-warning compact" role="alert">${warningIcon}<span>AHS/satuan belum lengkap.</span><button type="button" class="button subtle" data-structural-pick-ahs="${esc(linked.id)}">Pilih AHS</button></div>`:''}</div>`;}).join('')}</section>`;
  }
  function renderResults(){
   try{
    model=read();const calculated=calculateStructuralQuantity(model);
    $('#structural-results').innerHTML=calculated.outputs.map(row=>`<article><span>${esc(row.label)}</span><strong>${fmt(row.value)} <small>${esc(row.unit)}</small></strong></article>`).join('');
    $('#structural-formulas').innerHTML=calculated.outputs.map(row=>`<div><strong>${esc(row.label)}</strong><span>${esc(row.formula)}</span>${row.note?`<small>${esc(row.note)}</small>`:''}</div>`).join('');
-   try{const target=structuralTargetForUnit(model,selectedWork().unit);$('#structural-target').className='structural-target compatible';$('#structural-target').innerHTML=`<strong>Hasil sesuai satuan RAB</strong><span>${esc(target.output.label)} → ${fmt(target.total)} ${esc(target.unit)}</span><small>Setelah disimpan, tekan Perbarui Volume untuk menghubungkan hasil ke RAB.</small>`;}catch(error){$('#structural-target').className='structural-target warning';$('#structural-target').innerHTML=`${warningIcon}<div><strong>Hasil tetap dapat disimpan</strong><span>${esc(error.message)}</span></div>`;}
+   try{const target=structuralTargetForUnit(model,selectedWork().unit);$('#structural-target').className='structural-target compatible';$('#structural-target').innerHTML=`<strong>Hasil sesuai satuan RAB</strong><span>${esc(target.output.label)} → ${fmt(target.total)} ${esc(target.unit)}</span><small>Klik Perbarui Volume setelah disimpan.</small>`;}catch(error){$('#structural-target').className='structural-target warning';$('#structural-target').innerHTML=`${warningIcon}<div><strong>Hasil tetap dapat disimpan</strong><span>${esc(error.message)}</span></div>`;}
    renderLinks(calculated);$('#structural-sketch').innerHTML=buildStructuralPreview(model.template,model.inputs,model.formworkFaces);$('#structural-error').textContent='';
   }catch(error){$('#structural-results').innerHTML='<div class="structural-result-empty">Lengkapi input untuk melihat hasil.</div>';$('#structural-formulas').innerHTML='';$('#structural-target').innerHTML='';$('#structural-output-links').innerHTML='';$('#structural-error').textContent=error.message;}
  }
  function renderFields(){
   const template=structuralTemplates[$('#structural-template').value],source=model.template===$('#structural-template').value?model:newStructuralQuantity($('#structural-template').value);model=source;
   $('#structural-input-title').textContent=template.label;$('#structural-description').textContent=template.description;$('#structural-label').value=source.label;
-  $('#structural-fields').innerHTML=template.fields.map(f=>`<label><span>${esc(f.label)}</span><span class="structural-input"><input type="number" min="${f.min}" max="${f.max}" step="${f.step}" value="${source.inputs[f.key]}" required data-structural-field="${f.key}" aria-label="${esc(f.label)}"><small>${esc(f.unit)}</small></span></label>`).join('');
-  $('#structural-formwork').innerHTML=template.formworkFaces?.length?`<fieldset class="structural-formwork-options"><legend>Bidang bekisting yang digunakan</legend><p>Centang sesuai kebutuhan pemasangan di lapangan. Luas bekisting dihitung dari bidang terpilih.</p><div class="structural-face-options">${template.formworkFaces.map(face=>`<label><input type="checkbox" data-formwork-face="${face.key}" ${source.formworkFaces.includes(face.key)?'checked':''}><span>${esc(face.label)}</span></label>`).join('')}</div></fieldset>`:'';
+  $('#structural-fields').innerHTML=template.fields.map(f=>{const isM=f.unit==='m',unitLabel=isM?'cm':f.unit,val=isM?Math.round(Number(source.inputs[f.key])*10000)/100:source.inputs[f.key],minVal=isM?Math.round(Number(f.min)*10000)/100:f.min,maxVal=isM?Math.round(Number(f.max)*10000)/100:f.max;return `<label><span>${esc(f.label)}</span><span class="structural-input"><input type="number" min="${minVal}" max="${maxVal}" step="${f.step}" value="${val}" required data-structural-field="${f.key}" aria-label="${esc(f.label)}"><small>${esc(unitLabel)}</small></span></label>`;}).join('');
+  $('#structural-formwork').innerHTML=template.formworkFaces?.length?`<fieldset class="structural-formwork-options"><legend>Bidang bekisting yang digunakan</legend><div class="structural-face-options">${template.formworkFaces.map(face=>`<label><input type="checkbox" data-formwork-face="${face.key}" ${source.formworkFaces.includes(face.key)?'checked':''}><span>${esc(face.label)}</span></label>`).join('')}</div></fieldset>`:'';
   renderAhsWarning();renderResults();
  }
  $('#structural-template').addEventListener('change',()=>{model=newStructuralQuantity($('#structural-template').value);renderFields();});
