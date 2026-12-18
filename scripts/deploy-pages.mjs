@@ -10,7 +10,7 @@ const git = (args, cwd = root) => execFileSync('git', args, { cwd, encoding: 'ut
 await stat(join(root, 'dist/index.html'));
 const origin = git(['remote', 'get-url', 'origin']);
 const remoteUrl = (process.env.GITHUB_TOKEN && origin.startsWith('https://github.com/'))
-  ? origin.replace('https://github.com/', `https://x-access-token:${process.env.GITHUB_TOKEN}@`)
+  ? origin.replace('https://github.com/', `https://x-access-token:${process.env.GITHUB_TOKEN}@github.com/`)
   : origin;
 const existing = git(['ls-remote', '--heads', remoteUrl, 'refs/heads/gh-pages'], tmpdir());
 const staging = await mkdtemp(join(tmpdir(), 'ahsp-pages-'));
