@@ -1,6 +1,6 @@
-import {cleanResourceName,normalizedResourceUnit,resourceIdentity,buildResourceCodeIndex,buildResourceNameIndex,normalizeItemResources} from './resource-cleanup.1d5462089aed.js';
-import { validateQuantityRows, quantitySummary } from './quantity-core.1d5462089aed.js';
-import {validateStructuralQuantity,validateStructuralQuantities,structuralTargetsForUnit} from './quantity-structural.1d5462089aed.js';
+import {cleanResourceName,normalizedResourceUnit,resourceIdentity,buildResourceCodeIndex,buildResourceNameIndex,normalizeItemResources} from './resource-cleanup.ea1eebc665cc.js';
+import { validateQuantityRows, quantitySummary } from './quantity-core.ea1eebc665cc.js';
+import {validateStructuralQuantity,validateStructuralQuantities,structuralTargetsForUnit} from './quantity-structural.ea1eebc665cc.js';
 export const groups = ['Tenaga kerja', 'Bahan', 'Peralatan', 'Lain-lain'];
 export const moneyRound = n => Math.round((n + Number.EPSILON) * 100) / 100;
 export function nonnegative(value) {
@@ -361,7 +361,7 @@ export function validateProject(p) {
       return {group:c.group,name:c.name,unit:c.unit,coefficient:nonnegative(c.coefficient),code:String(c.code||'').slice(0,100),...(c.sourceName?{sourceName:c.sourceName}:{}),...(c.alternativeSet?{alternativeSet:c.alternativeSet}:{})};
     }) });
   });
-  for(const item of items)for(const calculation of item.structuralQuantities||[])for(const key of ['formwork','reinforcementPrimary','reinforcementSecondary'])if(calculation.links?.[key])calculation.links[key]=itemIdMap.get(calculation.links[key])||'';
+  for(const item of items)for(const calculation of item.structuralQuantities||[])for(const key of Object.keys(calculation.links||{}))if(calculation.links[key])calculation.links[key]=itemIdMap.get(calculation.links[key])||'';
   const validateSmkk=rows=>{
    if(!Array.isArray(rows)||rows.length>1000)throw Error('Maksimal 1000 komponen SMKK.');
    return rows.map(r=>{
