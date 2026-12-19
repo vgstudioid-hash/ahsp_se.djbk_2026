@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=01803ea16fa5")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=01803ea16fa5")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=01803ea16fa5")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=0cb0b2527e73")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=0cb0b2527e73")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=0cb0b2527e73")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=01803ea16fa5")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=0cb0b2527e73")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=01803ea16fa5")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=0cb0b2527e73")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -1492,3 +1492,32 @@ body:has(.sidebar.open){overflow:hidden}
 @media screen and (max-width:640px){
  .quantity-general-types.quantity-general-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* === v5.7.0.0: Radio button pilihan Bidang (Cipta Karya / SDA / Bina Marga) === */
+.structural-sector-field{display:flex;flex-direction:column;gap:6px;grid-column:1 / -1}
+.structural-sector-field>span{font-size:12px;font-weight:700;color:#334155}
+.structural-sector-radios{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 10px 0}
+.structural-sector-field .structural-sector-radios{margin:0}
+.structural-sector-radio{position:relative;display:inline-flex;align-items:center;cursor:pointer;margin:0}
+.structural-sector-radio input[type="radio"]{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.structural-sector-radio span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid #cbd5e1;border-radius:999px;background:#f8fafc;color:#1e293b;font-size:13px;line-height:1.2;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;user-select:none}
+.structural-sector-radio span::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #94a3b8;background:#fff;box-sizing:border-box;flex:none;transition:border-color .15s,box-shadow .15s}
+.structural-sector-radio strong{font-weight:700}
+.structural-sector-radio small{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e2e8f0;color:#334155;font-size:11px;font-weight:700}
+.structural-sector-radio input[type="radio"]:hover+span{border-color:#0f766e;background:#f0fdfa}
+.structural-sector-radio input[type="radio"]:focus-visible+span{outline:2px solid #0f766e;outline-offset:2px}
+.structural-sector-radio input[type="radio"]:checked+span{border-color:#0f766e;background:#0f766e;color:#fff;box-shadow:0 2px 6px rgba(15,118,110,.22)}
+.structural-sector-radio input[type="radio"]:checked+span::before{border-color:#fff;background:#0f766e;box-shadow:inset 0 0 0 3px #fff}
+.structural-sector-radio input[type="radio"]:checked+span small{background:rgba(255,255,255,.22);color:#fff}
+
+/* === v5.8.0.0: Rapikan tampilan Daftar Pustaka === */
+.hero-copy h1{letter-spacing:-.02em}
+.document-card h3{line-height:1.35}
+.source-note p{margin:0;line-height:1.5}
+.pustaka-view-nav{flex-wrap:wrap;gap:6px}
+
+/* === v5.9.0.0: Samakan footer splash page dengan halaman lainnya === */
+.app-home-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:18px 24px 0;border-top:1px solid var(--line);background:var(--white);color:var(--forest);text-align:center}
+.app-home-footer .footer-credit{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:var(--type-caption)!important;font-weight:600;line-height:1.6;color:var(--forest)}
+.app-home-footer .footer-separator{margin:0 7px;color:var(--sage)}
+.app-home-footer .footer-edition{color:var(--muted);font-size:var(--type-caption)!important;font-weight:600;letter-spacing:1.4px;white-space:nowrap}

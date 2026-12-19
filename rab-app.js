@@ -1,17 +1,17 @@
-import {pageMenuIcons} from './menu-icons.01803ea16fa5.js';
-import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.01803ea16fa5.js';
-import { initButtonNavigation } from './button-navigation.01803ea16fa5.js';
-import { initPersistentSidebar, setSidebarExpanded } from './sidebar-toggle.01803ea16fa5.js';
-import { computeTableFrozenLayout, computeDialogFrozenLayout } from './freeze-layout.01803ea16fa5.js';
-import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.01803ea16fa5.js';
-import { openQuantityCalculator } from './quantity-calculator.01803ea16fa5.js';
-import {openStructuralCalculator} from './quantity-structural-calculator.01803ea16fa5.js';
-import { mountAssistant } from './ai-ui.01803ea16fa5.js';
-import { quantityShapes, quantitySummary, quantityRowValue, quantityUnit, newQuantityRow, validateQuantityRows } from './quantity-core.01803ea16fa5.js';
-import {calculateStructuralQuantity} from './quantity-structural.01803ea16fa5.js';
-import { quantityWorks, quantityWork, structuralCalculations, quantityOverview, quantityModeChooser, quantitySheet, quantityReport, quantityExpression, quantityResultForItem, quantityAhsReady } from './quantity-ui.01803ea16fa5.js';
-import { formHeader, ahsForm, tkdnForm, tkdnConclusion, tkdnDetailForm, tkdnRecapForm, hsdForm } from './workbook-forms.01803ea16fa5.js';
-import { calculateProject, calculateItem, calculateTkdnReport, configureResourceCatalog, applyCatalogCorrections, applyCatalogTitles, prepareItemResources, resourceMetadata, setResourcePrice, setResourceMetadata, priceRegions, selectPriceRegion, snapshotPriceProfile, resources, rateKey, nonnegative, nextEmpiricalCode, toCsv, importRates, validateProject, groups, wbsNumbers, wbsTitle, wbsStructure, summarizeScopes, summarizeScopePackages, smkkScope, smkkRowResult, moneyRound, projectInformationErrors, ahsTitle, ahsCode } from './rab-core.01803ea16fa5.js';
+import {pageMenuIcons} from './menu-icons.0cb0b2527e73.js';
+import {createPriceCatalog,applyPriceCatalog,markPriceFieldManual,priceCatalogPreview} from './price-catalog.0cb0b2527e73.js';
+import { initButtonNavigation } from './button-navigation.0cb0b2527e73.js';
+import { initPersistentSidebar, setSidebarExpanded } from './sidebar-toggle.0cb0b2527e73.js';
+import { computeTableFrozenLayout, computeDialogFrozenLayout } from './freeze-layout.0cb0b2527e73.js';
+import { smkkRisks, createSmkkRows, updateSmkkDefaults, riskQuantityText } from './smkk-core.0cb0b2527e73.js';
+import { openQuantityCalculator } from './quantity-calculator.0cb0b2527e73.js';
+import {openStructuralCalculator} from './quantity-structural-calculator.0cb0b2527e73.js';
+import { mountAssistant } from './ai-ui.0cb0b2527e73.js';
+import { quantityShapes, quantitySummary, quantityRowValue, quantityUnit, newQuantityRow, validateQuantityRows } from './quantity-core.0cb0b2527e73.js';
+import {calculateStructuralQuantity} from './quantity-structural.0cb0b2527e73.js';
+import { quantityWorks, quantityWork, structuralCalculations, quantityOverview, quantityModeChooser, quantitySheet, quantityReport, quantityExpression, quantityResultForItem, quantityAhsReady } from './quantity-ui.0cb0b2527e73.js';
+import { formHeader, ahsForm, tkdnForm, tkdnConclusion, tkdnDetailForm, tkdnRecapForm, hsdForm } from './workbook-forms.0cb0b2527e73.js';
+import { calculateProject, calculateItem, calculateTkdnReport, configureResourceCatalog, applyCatalogCorrections, applyCatalogTitles, prepareItemResources, resourceMetadata, setResourcePrice, setResourceMetadata, priceRegions, selectPriceRegion, snapshotPriceProfile, resources, rateKey, nonnegative, nextEmpiricalCode, toCsv, importRates, validateProject, groups, wbsNumbers, wbsTitle, wbsStructure, summarizeScopes, summarizeScopePackages, smkkScope, smkkRowResult, moneyRound, projectInformationErrors, ahsTitle, ahsCode } from './rab-core.0cb0b2527e73.js';
 
 const smkkGroupNames={'1':'Penyiapan Dokumen Penerapan SMKK','2':'Sosialisasi, Promosi dan Pelatihan','3':'Alat Pelindung Kerja dan Alat Pelindung Diri','4':'Asuransi','5':'Personel Keselamatan Konstruksi','6':'Fasilitas Sarana, Prasarana dan Alat Kesehatan','7':'Rambu dan Perlengkapan Lalu Lintas','8':'Konsultasi dengan Ahli terkait Keselamatan Konstruksi','9':'Kegiatan dan Peralatan terkait Pengendalian Risiko Keselamatan Konstruksi'};
 const $ = s => document.querySelector(s);
@@ -60,7 +60,7 @@ function workspaceUnlocked(){return projectChosen&&workspaceEntered&&!Object.key
 function nav(){const locked=!workspaceUnlocked();$('#navigation').innerHTML=sidebarRoutes.map(key=>`<a href="#${key}" class="${view()===key?'active ':''}${locked&&key!=='project'?'nav-locked':''}" ${view()===key?'aria-current="page"':''} ${locked&&key!=='project'?'aria-disabled="true" tabindex="-1" title="Pilih Project dan lengkapi Informasi Umum Pekerjaan terlebih dahulu"':''}><span class="nav-symbol">${symbols[key]}</span><span>${names[key]}</span>${locked&&key!=='project'?'<span class="nav-lock" aria-hidden="true">'+svg('<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')+'</span>':key==='rab'?`<span class="nav-count">${project().items.filter(i=>!i.heading).length}</span>`:''}</a>`).join('')+`<a href="references.html#home" ${locked?'class="nav-locked" aria-disabled="true" tabindex="-1" title="Pilih Project dan lengkapi informasi wajib terlebih dahulu"':''}><span class="nav-symbol">${symbols.pustaka}</span><span>Dasar-dasar Perhitungan (Pustaka)</span>${locked?'<span class="nav-lock" aria-hidden="true">'+svg('<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')+'</span>':''}</a>`;const breadcrumb=$('#breadcrumb-current');if(breadcrumb)breadcrumb.textContent=names[view()]; }
 function informationHeader(){return '<div class="rab-heading information-heading"><div><h1>Informasi Umum Pekerjaan</h1><div class="eyebrow">AHSP SE DJBK NO. 47 TAHUN 2026</div></div></div>';}
 
-function homeFooter(){const build=document.documentElement.dataset.rabBuild;return `<div class="app-home-footer" role="contentinfo"><span>Divisi Pengendalian Mutu Teknik 🫰 made with love <span class="footer-separator">|</span> VGSTudio.id © <span class="footer-separator">|</span> <span class="footer-edition">EDISI 2026</span></span>${build?`<small class="app-build-version" aria-label="Versi aplikasi ${build}">Versi ${build}</small>`:''}</div>`;}
+function homeFooter(){const credit=document.querySelector('.workspace>footer .footer-credit')?.innerHTML||'Divisi Pengendalian Mutu Teknik 🫰 made with love <span class="footer-separator">|</span> VGSTudio.id © <span class="footer-separator">|</span> <span class="footer-edition">EDISI 2026 · v5.9.0.0</span>';const build=document.documentElement.dataset.rabBuild;return `<div class="app-home-footer" role="contentinfo"><span class="footer-credit">${credit}</span>${build?`<small class="app-build-version" aria-label="Versi aplikasi ${build}">Versi ${build}</small>`:''}</div>`;}
 function homeView(){
  return `<section class="app-home" aria-labelledby="app-home-title"><div class="app-home-copy"><div class="app-home-brand" aria-label="RAB Studio"><span class="app-home-brand-mark">a<span>▰</span></span><span class="app-home-brand-name"><span>RAB</span><strong>Studio<span>.</span></strong></span></div><div class="app-home-message"><div class="app-home-kicker">RAB STUDIO · AHSP 2026</div><h1 id="app-home-title">Rencanakan <span aria-hidden="true">|</span> Hitung <span aria-hidden="true">|</span> Wujudkan</h1><p>Susun informasi pekerjaan, hitung quantity dan analisa harga satuan, lalu rangkum anggaran dalam satu ruang kerja yang terhubung.</p><div class="app-home-actions"><a class="button" href="#project" data-navigation="forward">Mulai Rencanakan</a></div></div></div><div class="app-home-flow" aria-label="Alur kerja RAB Studio"><article><span class="app-home-step">01</span><span class="app-home-symbol" aria-hidden="true">${symbols.project}</span><div><h2>Informasi</h2><p>Tetapkan identitas, lokasi, tahun, dan pagu pekerjaan.</p></div></article><article><span class="app-home-step">02</span><span class="app-home-symbol" aria-hidden="true">${symbols.catalog}</span><div><h2>Analisis & Quantity</h2><p>Pilih AHS, lengkapi harga dasar, dan hitung volumenya.</p></div></article><article><span class="app-home-step">03</span><span class="app-home-symbol" aria-hidden="true">${symbols.rab}</span><div><h2>RAB & Rekapitulasi</h2><p>Periksa hasil akhir, ekspor data, atau cetak dokumen.</p></div></article></div>${homeFooter()}</section>`;
 }
@@ -323,9 +323,11 @@ function quantityView(){return '<div class="page-freeze-controls" data-freeze-pa
 function openQuantityModeChooser(){
  const content=dialog.querySelector('#analysis-content');content.innerHTML=quantityModeChooser();
  const form=content.querySelector('#quantity-mode-form');
- const update=()=>{const mode=form.elements['quantity-mode'].value;form.dataset.mode=mode;form.querySelectorAll('[data-quantity-mode-preview]').forEach(preview=>{preview.hidden=preview.dataset.quantityModePreview!==mode;});};
+ const updateSector=()=>{const activeSector=form.querySelector('input[name="quantity-structural-sector"]:checked')?.value||'ciptaKarya';form.querySelectorAll('.structural-sector-group[data-sector]').forEach(group=>{group.hidden=group.dataset.sector!==activeSector;});};
+ const update=()=>{const mode=form.elements['quantity-mode'].value;form.dataset.mode=mode;form.querySelectorAll('[data-quantity-mode-preview]').forEach(preview=>{preview.hidden=preview.dataset.quantityModePreview!==mode;});updateSector();};
  form.addEventListener('change',update);
  form.querySelectorAll('[data-quantity-general]').forEach(button=>button.addEventListener('click',()=>{try{dialog.close();addQuantity({category:button.dataset.quantityGeneral});}catch(error){notify(error.message);}}));
+ form.querySelectorAll('input[name="quantity-structural-sector"]').forEach(radio=>radio.addEventListener('change',updateSector));
  form.querySelectorAll('[data-quantity-structural]').forEach(button=>button.addEventListener('click',()=>{try{dialog.close();openStructuralQuantity({template:button.dataset.quantityStructural});}catch(error){notify(error.message);}}));
  form.addEventListener('submit',event=>{event.preventDefault();try{const mode=form.elements['quantity-mode'].value;dialog.close();if(mode==='structural')openStructuralQuantity({template:'column'});else addQuantity();}catch(error){notify(error.message);}});update();
  if(!dialog.open)dialog.showModal();requestAnimationFrame(()=>form.elements['quantity-mode'][0]?.focus({preventScroll:true}));
