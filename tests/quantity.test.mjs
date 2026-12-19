@@ -60,7 +60,8 @@ test('Quantity work list follows every billable RAB work in WBS order',()=>{
 });
 test('Quantity mode chooser exposes direct general and structural calculator buttons',()=>{
  const html=quantityModeChooser();
- assert.equal((html.match(/type="radio"/g)||[]).length,2);
+ assert.equal((html.match(/name="quantity-mode"/g)||[]).length,2);
+ assert.equal((html.match(/name="quantity-structural-sector"/g)||[]).length,3);
  assert.match(html,/value="general" checked/);assert.match(html,/Bidang\/Bangun Umum/);
  assert.match(html,/value="structural"/);assert.match(html,/Bangun Struktural/);
  assert.match(html,/Fondasi batu kali/);assert.match(html,/Pelat \/ slab/);assert.match(html,/Penutup atap/);
@@ -423,4 +424,14 @@ test('All 25 structural templates belong to 3 sectors, have dynamic SVG previews
   assert.ok(colWarns.mainBars && colWarns.mainDiameter, 'column low rho should flag mainBars & mainDiameter');
   const dptWarns = getStructuralFieldWarnings('retainingWall', { bottomWidth: 0.8, height: 2.5 });
   assert.ok(dptWarns.bottomWidth, 'low B2/H should flag bottomWidth');
+});
+
+test('v5.7.0.0: sector radio buttons exist in chooser and filter templates', () => {
+  const html = quantityModeChooser({ items: [{ id: '1', title: 'Beton Kolom', unit: 'm3', components: [{}] }] }, '1');
+  assert.match(html, /name="quantity-structural-sector"/);
+  assert.match(html, /value="ciptaKarya" checked/);
+  assert.match(html, /value="sda"/);
+  assert.match(html, /value="binaMarga"/);
+  assert.match(html, /data-sector="sda" hidden/);
+  assert.match(html, /data-sector="binaMarga" hidden/);
 });
