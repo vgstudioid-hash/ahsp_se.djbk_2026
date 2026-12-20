@@ -788,6 +788,17 @@
       "status": "Teks diekstrak; pencocokan belum lengkap",
       "databaseRows": 0,
       "automaticPrices": 0
+    },
+    {
+      "id": "18F8VHhK-jRbw80nrbPLQ5mel-wZ0sRaw",
+      "title": "ssh Provinsi Jawa Barat 2026.xlsx",
+      "url": "https://drive.google.com/file/d/18F8VHhK-jRbw80nrbPLQ5mel-wZ0sRaw/view",
+      "type": "xlsx",
+      "region": "Jawa Barat",
+      "year": 2026,
+      "status": "Integrasi harga bruto 2026 per Kabupaten/Kota (terverifikasi rentang kewajaran QS)",
+      "databaseRows": 0,
+      "automaticPrices": 369
     }
   ]
 }

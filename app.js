@@ -1,7 +1,7 @@
-import {pageMenuIcons} from './menu-icons.0cb0b2527e73.js';
-import { initButtonNavigation } from './button-navigation.0cb0b2527e73.js';
-import { initPersistentSidebar } from './sidebar-toggle.0cb0b2527e73.js';
-import { normalize } from './search-core.0cb0b2527e73.js';
+import {pageMenuIcons} from './menu-icons.d3f78783f0a4.js';
+import { initButtonNavigation } from './button-navigation.d3f78783f0a4.js';
+import { initPersistentSidebar } from './sidebar-toggle.d3f78783f0a4.js';
+import { normalize } from './search-core.d3f78783f0a4.js';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
@@ -53,7 +53,53 @@ function route() {
   const value = location.hash.slice(1).split('?')[0] || 'home';
   return ['home','library','fields','saved','search'].includes(value) ? value : 'home';
 }
-const names = { home: 'Ringkasan', library: 'Daftar Pustaka', fields: 'Bidang Pekerjaan', saved: 'Penanda', search: 'Pencarian' };
+const names = { home: 'Ringkasan', library: 'Daftar Pustaka', regulations: 'Regulasi & Harga', fields: 'Bidang Pekerjaan', saved: 'Penanda', search: 'Pencarian' };
+const referenceGroups = [
+  {
+    id: 'ahsp-pajak',
+    label: 'Regulasi AHSP, Pengadaan & Pajak',
+    items: [
+      { code: 'SE DJBK No. 47/SE/Dk/2026', year: '2026', scope: 'AHSP & SMKK', title: 'Pedoman Penyusunan Perkiraan Biaya Pekerjaan Konstruksi Bidang Pekerjaan Umum', note: 'Batang Tubuh serta Lampiran I–VII (SDA, Bina Marga, Cipta Karya, SMKK, dan usulan AHSP).', actionDoc: 'se' },
+      { code: 'Permen PUPR No. 8 Tahun 2023', year: '2023', scope: 'Hierarki AHSP', title: 'Pedoman Penyusunan Perkiraan Biaya Pekerjaan Konstruksi Bidang PUPR', note: 'Acuan hierarki teknis koefisien, biaya umum & keuntungan (10%–15%), serta struktur SMKK.' },
+      { code: 'Kepmen PUPR No. 33 Tahun 2025', year: '2025', scope: 'Tenaga Kerja', title: 'Besaran Remunerasi Minimal Tenaga Kerja Konstruksi', note: 'Rujukan remunerasi minimal tenaga ahli dan tenaga kerja konstruksi.' },
+      { code: 'PMK No. 131 Tahun 2024', year: '2024', scope: 'Perpajakan', title: 'Perlakuan PPN 12% dengan DPP Nilai Lain 11/12', note: 'Dasar perhitungan pajak efektif 11% (DPP 11/12 × PPN 12%) pada Rekapitulasi RAB Studio.' },
+      { code: 'PMK No. 31 Tahun 2024', year: '2024', scope: 'Eskalasi', title: 'Standar Proyeksi / Eskalasi Biaya Tahun Jamak', note: 'Acuan tarif eskalasi 2,50% per tahun untuk proyeksi anggaran multi-tahun.' }
+    ]
+  },
+  {
+    id: 'shs-harga',
+    label: 'Standar Harga Satuan (SHS / SSH / SBU) & Jurnal',
+    items: [
+      { code: 'Kepgub Jabar No. 900/Kep.319, 713 & 892-BPKAD/2025', year: '2026', scope: 'SHS Jabar 2026', title: 'Standar Harga Satuan Provinsi Jawa Barat TA 2026 (Induk, Perubahan I & II)', note: 'Mengacu Perpres 72/2025, PP 12/2019, dan Permendagri 77/2020; dilengkapi dataset Excel SSH (3.905 item) & SBU (1.317 item).', url: 'https://drive.google.com/drive/folders/1yXPx38FtRKkNQJ72HCBZOsfdILmWT-8B' },
+      { code: 'Perbup Kab. Karawang No. 28 Tahun 2025', year: '2026', scope: 'SHS Daerah', title: 'Standar Harga Satuan Kabupaten Karawang Tahun Anggaran 2026', note: 'Sumber utama harga bahan dan upah wilayah Kabupaten Karawang pada database HSD.' },
+      { code: 'Kepwal Kota Bekasi No. 271 / SSH Kota Bekasi 2026', year: '2026', scope: 'SHS Daerah', title: 'Standar Satuan Harga Kota Bekasi Tahun 2026', note: 'Sumber harga satuan bahan dan upah wilayah Kota Bekasi.' },
+      { code: 'SHS Jabar 2025 & Daerah Pembanding', year: '2024–2025', scope: 'SHS Daerah', title: 'Kepgub Jabar SHS TA 2025, Kab. Bandung, Kab. Subang, Cirebon, DKI Jakarta, Banten & Lampung', note: 'Rujukan tarif upah daerah dan pembanding harga satuan dasar lintas wilayah kerja.' },
+      { code: 'Jurnal Harga Bangunan Ed. 44 (2025) & Ed. 42 (2023)', year: '2023–2025', scope: 'Jurnal & Sewa', title: 'Jurnal Harga Satuan Bahan Bangunan, Konstruksi & Interior serta Billing Rate INKINDO 2025', note: 'Sumber harga pasar material konstruksi, sewa peralatan, dan billing rate konsultan.' },
+      { code: 'Indeks Harga BPS', year: '2023–2026', scope: 'Indeks Eskalasi', title: 'Indeks Harga Konsumen / Indeks Kemahalan Konstruksi BPS', note: 'Rujukan penyesuaian indeks regional untuk sumber harga tahun sebelumnya.' }
+    ]
+  },
+  {
+    id: 'tkdn',
+    label: 'Regulasi & Data TKDN (P3DN)',
+    items: [
+      { code: 'Permenperin No. 16/M-IND/PER/2/2011', year: '2011', scope: 'Metodologi TKDN', title: 'Ketentuan dan Tata Cara Penghitungan Tingkat Komponen Dalam Negeri (TKDN)', note: 'Dasar perhitungan KDN/KLN untuk barang, jasa, serta gabungan barang dan jasa konstruksi.' },
+      { code: 'Database P3DN Kemenperin 2025', year: '2025', scope: 'Sertifikat TKDN', title: 'Data Sertifikat TKDN 2025 Per Januari & Data Sertifikat BMP 2025', note: 'Acuan verifikasi nomor sertifikat, pabrikan, dan masa berlaku TKDN produk pabrikan.', url: 'https://tkdn.kemenperin.go.id/' }
+    ]
+  },
+  {
+    id: 'teknis',
+    label: 'Standar Teknis Struktur & Geometri (Quantity)',
+    items: [
+      { code: 'SNI 2847:2019', year: '2019', scope: 'Beton Struktural', title: 'Persyaratan Beton Struktural untuk Bangunan Gedung', note: 'Acuan selimut beton, rasio tulangan minimum/maksimum, dan kait sengkang 135° pada Kalkulator Bangun Struktural.' },
+      { code: 'SNI 2052:2017', year: '2017', scope: 'Baja Tulangan', title: 'Baja Tulangan Beton', note: 'Acuan berat nominal tulangan teoritis (0,006165 × d² kg/m atau d²/162) pada volume tulangan.' }
+    ]
+  }
+];
+function regulationsSection(compact=false) {
+  const totalRefs = referenceGroups.reduce((n, g) => n + g.items.length, 0);
+  const groupsToShow = compact ? referenceGroups.slice(0, 2) : referenceGroups;
+  return `<section class="regulations-section"><div class="section-heading"><div><div class="eyebrow">REGULASI &amp; SUMBER RUJUKAN</div><h2>${compact?'Regulasi pendukung RAB Studio':'Daftar regulasi, standar harga, TKDN &amp; SNI'}</h2><p>${compact?`Selain 8 dokumen PDF SE DJBK 2026, perhitungan RAB, HSD, pajak, TKDN, dan Quantity mengacu pada ${totalRefs} sumber regulasi dan standar berikut.`:`Seluruh ${totalRefs} regulasi, standar harga daerah, jurnal, pedoman TKDN, dan SNI yang menjadi dasar perhitungan di RAB Studio.`}</p></div>${compact?`<a class="text-link" href="#regulations">Lihat semua (${totalRefs}) ${icon('arrow')}</a>`:''}</div>${groupsToShow.map(g=>`<div class="reg-group"><h3 class="reg-group-title">${esc(g.label)}</h3><div class="reg-table-wrap"><table class="reg-table"><thead><tr><th>Nomor / Sumber</th><th>Tahun</th><th>Lingkup</th><th>Uraian &amp; Peran dalam RAB Studio</th><th>Akses</th></tr></thead><tbody>${g.items.map(it=>`<tr><td class="reg-code">${esc(it.code)}</td><td class="reg-year">${esc(it.year)}</td><td><span class="reg-badge">${esc(it.scope)}</span></td><td><strong>${esc(it.title)}</strong><div class="reg-note">${esc(it.note)}</div></td><td class="reg-action">${it.actionDoc?`<button class="read-link" data-open="${it.actionDoc}">Buka PDF ${icon('arrow')}</button>`:it.url?`<a class="read-link" href="${esc(it.url)}" target="_blank" rel="noopener">Tautan ${icon('external')}</a>`:'<span class="reg-muted">Acuan normatif</span>'}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}</section>`;
+}
 function updateNav() {
   $('#navigation').innerHTML = [['project','Informasi Umum Pekerjaan'],['quantity','Quantity Pekerjaan'],['recap','Rekapitulasi RAB'],['rab','Rencana Anggaran Biaya (RAB)'],['catalog','Analisa Harga Satuan (AHS)'],['prices','Harga Satuan Dasar (HSD)']].map(([r,label])=>`<a href="index.html#${r}"><span class="nav-symbol">${pageMenuIcons[r]}</span><span>${label}</span></a>`).join('')+`<a href="#home" class="active" aria-current="page"><span class="nav-symbol">${pageMenuIcons.pustaka}</span><span>Dasar-dasar Perhitungan (Pustaka)</span></a>`;
   const breadcrumb=$('#breadcrumb-current');if(breadcrumb)breadcrumb.textContent = names[route()] || names.home;
@@ -84,7 +130,7 @@ function runSearch(q) {
   $('#search-input').value=q;
   if (q.trim().length<2) { $('#search-results').innerHTML='<div class="empty-state">Masukkan minimal dua karakter untuk mulai mencari.</div>'; return; }
   if (!worker) {
-    worker=new Worker(new URL('./search-worker.0cb0b2527e73.js', import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./search-worker.d3f78783f0a4.js', import.meta.url),{type:'module'});
     worker.onmessage=({data})=>{
       if(data.id!==searchId || route()!=='search') return;
       const total=data.groups.reduce((n,g)=>n+g.total,0); const query=new URLSearchParams(location.hash.split('?')[1]).get('q')||'';
@@ -99,12 +145,13 @@ function closeMenu(){ $('#sidebar').classList.remove('open');$('#nav-overlay').h
 function render() {
   updateNav(); closeMenu();
   const r=route();
-  if(r==='library') main.innerHTML=library();
+  if(r==='library') main.innerHTML=library()+regulationsSection(true);
+  else if(r==='regulations') main.innerHTML=`<section class="page-intro"><div class="eyebrow">DASAR PERHITUNGAN RAB STUDIO</div><h1>Regulasi &amp; Sumber Rujukan</h1><p>Daftar lengkap peraturan perundangan, standar harga satuan daerah, jurnal harga, pedoman TKDN, dan SNI yang digunakan pada RAB Studio.</p></section>`+regulationsSection(false);
   else if(r==='fields') main.innerHTML=fields();
   else if(r==='saved') main.innerHTML=savedPage();
   else if(r==='search') main.innerHTML=searchPage();
-  else { titleQuery=''; main.innerHTML=hero()+library(true)+`<section class="guide-banner"><span class="guide-icon">${icon('shield')}</span><div><span class="eyebrow">LAMPIRAN III · KESELAMATAN KONSTRUKSI</span><h2>Biaya Penerapan SMKK</h2><p>Acuan identifikasi bahaya (IBPRP), pengendalian risiko, dan 9 komponen biaya keselamatan konstruksi.</p></div><button class="button" data-open="iii">Pelajari Lampiran III ${icon('arrow')}</button></section>`; }
-  main.insertAdjacentHTML('afterbegin',`<div class="pustaka-view-nav" role="group" aria-label="Tampilan pustaka">${[['home','Ringkasan'],['library','Daftar Pustaka'],['fields','Per Bidang'],['saved','Penanda']].map(([key,label])=>`<a href="#${key}" class="${r===key?'active':''}">${label}</a>`).join('')}</div>`);
+  else { titleQuery=''; main.innerHTML=hero()+library(true)+regulationsSection(true)+`<section class="guide-banner"><span class="guide-icon">${icon('shield')}</span><div><span class="eyebrow">LAMPIRAN III · KESELAMATAN KONSTRUKSI</span><h2>Biaya Penerapan SMKK</h2><p>Acuan identifikasi bahaya (IBPRP), pengendalian risiko, dan 9 komponen biaya keselamatan konstruksi.</p></div><button class="button" data-open="iii">Pelajari Lampiran III ${icon('arrow')}</button></section>`; }
+  main.insertAdjacentHTML('afterbegin',`<div class="pustaka-view-nav" role="group" aria-label="Tampilan pustaka">${[['home','Ringkasan'],['library','Daftar Pustaka'],['regulations','Regulasi & Harga'],['fields','Per Bidang'],['saved','Penanda']].map(([key,label])=>`<a href="#${key}" class="${r===key?'active':''}">${label}</a>`).join('')}</div>`);
   if($('#document-grid')) renderCards();
   if(r==='search') runSearch((new URLSearchParams(location.hash.split('?')[1]).get('q')||'').slice(0,120));
   document.title=`${names[r]||'Ringkasan'} — Daftar Pustaka AHSP 2026`;
