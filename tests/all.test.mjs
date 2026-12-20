@@ -21,3 +21,4 @@ import "./price-catalog.test.mjs";
 import "./price-database.test.mjs";
 
 import './scroll-layout.test.mjs';
+import './tkdn-defaults.test.mjs';

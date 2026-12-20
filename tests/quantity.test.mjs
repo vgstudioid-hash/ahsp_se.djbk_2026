@@ -435,3 +435,17 @@ test('v5.7.0.0: sector radio buttons exist in chooser and filter templates', () 
   assert.match(html, /data-sector="sda" hidden/);
   assert.match(html, /data-sector="binaMarga" hidden/);
 });
+
+test('v5.11.0.0: non-rebar/non-concrete templates have no reinforcement or formwork outputLinks and no duplicate primary link', () => {
+  const nonRebar = ['stripEarthwork','padEarthwork','earthFill','stoneFoundation','masonryWall','roofTrussLightSteel','roofTrussTimber','roof','openChannel','retainingWall','gabionWall','embankmentLevee','flexiblePavement'];
+  for (const key of nonRebar) {
+    const t = structuralTemplates[key];
+    assert.ok(t, `missing template ${key}`);
+    const linkKeys = (t.outputLinks || []).map(l => l.key);
+    for (const bad of ['formwork','reinforcement','reinforcementPrimary','reinforcementSecondary']) {
+      assert.equal(linkKeys.includes(bad), false, `${key} should not include ${bad}`);
+    }
+  }
+  const fpLinks = (structuralTemplates.flexiblePavement.outputLinks || []).map(l => l.key);
+  assert.equal(fpLinks.includes('acwcTon'), false, 'flexiblePavement should not duplicate primary acwcTon in outputLinks');
+});

@@ -296,3 +296,8 @@ test('RAB and Rekap share project and cost panels while long work units remain i
  assert.doesNotMatch(app,/Ekspor rekap CSV|Cetak rekap \/ PDF|Proyek|proyek|PROYEK|Impor Project/);assert.match(app,/Project Baru/);
  assert.match(css,/\.workspace>footer\{justify-content:center;text-align:center\}/);
 });
+
+test('v5.15.0.0: Daftar Pustaka mencakup regulasi harga, pajak, TKDN, dan SNI yang dirujuk RAB Studio',async()=>{
+ const lib=await readFile(new URL('../app.js',import.meta.url),'utf8');
+ for(const ref of ['Permen PUPR No. 8 Tahun 2023','PMK No. 131 Tahun 2024','PMK No. 31 Tahun 2024','900/Kep.319, 713 & 892-BPKAD/2025','Permenperin No. 16/M-IND/PER/2/2011','SNI 2847:2019','SNI 2052:2017','regulationsSection'])assert(lib.includes(ref),ref);
+});

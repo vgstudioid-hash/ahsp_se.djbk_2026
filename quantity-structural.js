@@ -747,7 +747,6 @@ export const structuralTemplates={
    countUnit('ruas')
   ],
   outputLinks:[
-   outputLink('acwcTon','Campuran aspal AC-WC','AC-WC'),
    outputLink('acbcTon','Campuran aspal AC-BC','AC-BC'),
    outputLink('lpa','Lapis pondasi agregat A (LPA)','LPA'),
    outputLink('lpb','Lapis pondasi agregat B (LPB)','LPB'),
