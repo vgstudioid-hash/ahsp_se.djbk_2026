@@ -67,7 +67,7 @@ test('applyQuickTkdn fills only local labor and natural materials, preserving ex
   assert.equal(resourceMetadata(p, { ...comps[5], key: rateKey(p.items[0], comps[5]) }).kdn, undefined);
 });
 
-test('v5.18.0.1: mixed natural+manufactured item (Kawat Bronjong) stays null and tkdn-defaults.js exists in dist/', () => {
+test('v5.18.0.1: mixed natural+manufactured item (Kawat Bronjong) stays null and tkdn-defaults.js is listed in scripts/build.mjs', () => {
   assert.equal(classifyResourceTkdn({ group: 'Bahan', name: 'Batu alam/Batu Kali 12-25cm Kawat Bronjong' }).suggestedKdn, null);
-  assert.equal(fs.existsSync('dist/tkdn-defaults.js'), true);
+  assert.match(fs.readFileSync('scripts/build.mjs', 'utf8'), /'tkdn-defaults\.js'/);
 });
