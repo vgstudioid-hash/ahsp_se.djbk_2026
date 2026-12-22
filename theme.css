@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=3fbb21ab62d8")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=3fbb21ab62d8")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=3fbb21ab62d8")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=7e2d86cc0143")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=7e2d86cc0143")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=7e2d86cc0143")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=3fbb21ab62d8")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=7e2d86cc0143")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=3fbb21ab62d8")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=7e2d86cc0143")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -2832,4 +2832,369 @@ html[data-theme="dark"] {
     color: #111111 !important;
     border-color: #999999 !important;
   }
+}
+/* === v5.21.0.0: Master Audit UI/UX Sprint 1-4 Global & Per-Page Fixes === */
+:root,
+html[data-theme="light"] {
+  --ds-danger: #B91C1C;
+  --ds-danger-bg: rgba(185, 28, 28, 0.08);
+  --ds-ok: #1E3B2F;
+  --ds-ok-bg: rgba(127, 140, 106, 0.18);
+}
+html[data-theme="dark"] {
+  --ds-danger: #FCA5A5;
+  --ds-danger-bg: rgba(252, 165, 165, 0.12);
+  --ds-ok: #D3DAD9;
+  --ds-ok-bg: rgba(127, 140, 106, 0.24);
+}
+
+@media screen {
+  /* [Global #6] Bright sun icon in Dark Mode, raise #toast above footer, zero collapsed brand bleed */
+  html[data-theme="dark"] .theme-mode-toggle svg {
+    color: #FACC15 !important;
+    stroke: #FACC15 !important;
+  }
+  html[data-theme] #toast {
+    bottom: 56px !important;
+    z-index: 90 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  html[data-theme] #toast[hidden] {
+    display: none !important;
+  }
+  html[data-theme] .toast-undo {
+    background: var(--ds-primary) !important;
+    color: var(--ds-primary-ink) !important;
+    border: 1px solid var(--ds-border-strong) !important;
+    border-radius: 6px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+  }
+  html[data-theme] .sidebar:not(.sidebar-pinned) .brand > span:not(.brand-mark) {
+    width: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* [Global #1 & #2] Danger text token + eliminate white-on-white :focus/:hover in Dark Mode */
+  html[data-theme] .mandatory-warning,
+  html[data-theme] .mandatory-warning span,
+  html[data-theme] .field-warning {
+    color: var(--ds-danger) !important;
+  }
+  html[data-theme="dark"] button:focus,
+  html[data-theme="dark"] a.button:focus,
+  html[data-theme="dark"] summary.button:focus {
+    outline: none !important;
+  }
+  html[data-theme="dark"] button:focus-visible,
+  html[data-theme="dark"] a.button:focus-visible,
+  html[data-theme="dark"] summary.button:focus-visible {
+    outline: 2px solid #D3DAD9 !important;
+    outline-offset: 2px !important;
+  }
+  html[data-theme="dark"] .button:not(.subtle):focus,
+  html[data-theme="dark"] .button:not(.subtle):hover:not(:disabled) {
+    background: var(--ds-primary-hover) !important;
+    color: var(--ds-primary-ink) !important;
+  }
+  html[data-theme="dark"] .button.subtle:focus,
+  html[data-theme="dark"] .button.subtle:hover:not(:disabled) {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+  }
+
+  /* [Global #3] Tabular-nums & right alignment on all currency cells & price inputs */
+  html[data-theme] .numeric,
+  html[data-theme] .price-input,
+  html[data-theme] td.numeric,
+  html[data-theme] th.numeric,
+  html[data-theme] .budget-summary dd {
+    font-variant-numeric: tabular-nums !important;
+    text-align: right !important;
+  }
+  /* Fix swapped tfoot alignment on Rekapitulasi RAB */
+  html[data-theme] .scope-recap-table tfoot tr th:first-child {
+    text-align: left !important;
+  }
+  html[data-theme] .scope-recap-table tfoot tr th.numeric,
+  html[data-theme] #recap-subtotal {
+    text-align: right !important;
+  }
+
+  /* [Global #4] Viewport clamping for Kelola Project & Ekspor popovers */
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > .compact-project-body {
+    max-width: calc(100vw - 24px) !important;
+    min-width: min(460px, calc(100vw - 24px)) !important;
+  }
+  html[data-theme] .rab-export-menu {
+    position: relative !important;
+  }
+  html[data-theme] .rab-export-options {
+    max-width: calc(100vw - 24px) !important;
+    z-index: 52 !important;
+  }
+
+  /* [Global #5] Zero horizontal overflow at 1280px & prevent mid-word header breaks (N/O, SATUA/N, GABU/NGAN) */
+  html[data-theme] .rab-table thead th,
+  html[data-theme] .scope-recap-table thead th,
+  html[data-theme] .quantity-table thead th,
+  html[data-theme] .workbook-hsd thead th,
+  html[data-theme] .workbook-ahs thead th,
+  html[data-theme] .tkdn-recap-table thead th {
+    white-space: nowrap !important;
+  }
+  @media (max-width: 1320px) {
+    html[data-theme] .rab-table th,
+    html[data-theme] .rab-table td,
+    html[data-theme] .scope-recap-table th,
+    html[data-theme] .scope-recap-table td,
+    html[data-theme] .workbook-hsd th,
+    html[data-theme] .workbook-hsd td,
+    html[data-theme] .tkdn-recap-table th,
+    html[data-theme] .tkdn-recap-table td {
+      padding-left: 7px !important;
+      padding-right: 7px !important;
+    }
+    html[data-theme] .scope-recap-table,
+    html[data-theme] .workbook-hsd,
+    html[data-theme] .tkdn-recap-table {
+      min-width: 0 !important;
+    }
+  }
+
+  /* [Page 02 — #project] Fix missing SVG icons on Dark Mode init + padding + Kembali actions */
+  html[data-theme] .project-entry-choice .entry-line-icon svg,
+  html[data-theme] .saved-project-delete svg,
+  html[data-theme] .saved-information-controls svg {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+  html[data-theme] .saved-information-label {
+    padding: 14px 16px !important;
+  }
+  html[data-theme] .info-continue-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* [Page 03 — #recap] Terbilang & Pagu Anggaran indicator + flush card alignment */
+  html[data-theme] .budget-bottom {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+  html[data-theme] .budget-terbilang {
+    margin: 10px 0 0 !important;
+    padding-top: 10px;
+    border-top: 1px solid var(--ds-border);
+    font-size: 12.5px !important;
+    color: var(--ds-ink-body) !important;
+    line-height: 1.45;
+  }
+  html[data-theme] .pagu-indicator {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    border: 1px solid var(--ds-border);
+  }
+  html[data-theme] .pagu-indicator.pagu-ok {
+    background: var(--ds-ok-bg) !important;
+    color: var(--ds-ok) !important;
+  }
+  html[data-theme] .pagu-indicator.pagu-over {
+    background: var(--ds-danger-bg) !important;
+    color: var(--ds-danger) !important;
+    border-color: var(--ds-danger) !important;
+  }
+  html[data-theme] .pagu-badge {
+    font-weight: 700;
+  }
+
+  /* [Page 04 & 05 — Modals & Quantity] Cap modal height, zero double scroll, dark mode mode chooser */
+  html[data-theme] #analysis-dialog {
+    max-height: min(86vh, 720px) !important;
+    overflow-y: auto !important;
+  }
+  html[data-theme] .quantity-mode-grid,
+  html[data-theme] .quantity-mode-head {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink) !important;
+  }
+  html[data-theme] .quantity-work-summary span,
+  html[data-theme] .quantity-work-summary small {
+    color: var(--ds-ink-muted) !important;
+  }
+
+  /* [Page 06 & 07 — #catalog & #prices] Readable code pills in Dark Mode + clickable HSD source link + lightning icon */
+  html[data-theme] .ahs-card code {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border) !important;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  html[data-theme] .hsd-source-link {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ds-primary) !important;
+    text-decoration: underline;
+  }
+  html[data-theme="dark"] .hsd-source-link {
+    color: #EBD5D5 !important;
+  }
+  html[data-theme="light"] [data-action="quick-tkdn"] svg {
+    stroke: #1E3B2F !important;
+  }
+
+  /* [Page 08 — #tkdn] Distinct active vs inactive tabs & dark-mode TKDN banners/cards */
+  html[data-theme] .tkdn-preview-tab[aria-current="page"] {
+    background: var(--ds-primary) !important;
+    color: var(--ds-primary-ink) !important;
+    border-color: var(--ds-primary) !important;
+  }
+  html[data-theme] .tkdn-preview-tab:not([aria-current="page"]) {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink) !important;
+    border-color: var(--ds-border-strong) !important;
+  }
+  html[data-theme] .tkdn-work-volume,
+  html[data-theme] .tkdn-conclusion,
+  html[data-theme] .tkdn-conclusion > div {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border-color: var(--ds-border) !important;
+  }
+  html[data-theme] .tkdn-work-volume span,
+  html[data-theme] .tkdn-conclusion span {
+    color: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .tkdn-work-volume strong,
+  html[data-theme] .tkdn-conclusion strong {
+    color: var(--ds-total-ink) !important;
+  }
+
+  /* [Page 09 — #assistant] Dark accordion, aligned action-row, error banner & quick prompt chips */
+  html[data-theme] #ai-panel details,
+  html[data-theme] #ai-panel details > summary {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-control) !important;
+  }
+  html[data-theme] #ai-panel .action-row {
+    margin-left: 0 !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+  html[data-theme] #ai-status:not(:empty) {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--ds-danger-bg) !important;
+    color: var(--ds-danger) !important;
+    border: 1px solid var(--ds-danger) !important;
+    font-size: 12.5px;
+    margin: 10px 0;
+  }
+  html[data-theme] .ai-quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  html[data-theme] .ai-chip {
+    height: 32px !important;
+    min-height: 32px !important;
+    font-size: 12px !important;
+    padding: 0 11px !important;
+  }
+
+  /* [Page 10 — Pustaka] Crisp badge contrast in Dark Mode */
+  html[data-theme="dark"] .hero-badge,
+  html[data-theme="dark"] .card-tags > span,
+  html[data-theme="dark"] .doc-count,
+  html[data-theme="dark"] .field-count {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border-strong) !important;
+  }
+}
+
+/* === v5.21.1.0: Final Master Audit Polish (Custom Confirm, Sticky Dialog Actions, AHS Meta, Quantity Select, PDF Spinner) === */
+@media screen {
+  html[data-theme] .used-ahs-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ds-border, rgba(30,59,47,0.14));
+    font-size: 12.5px;
+  }
+  html[data-theme] .confirm-dialog-message {
+    margin: 12px 0 18px; line-height: 1.55; color: var(--ds-ink, inherit);
+  }
+  html[data-theme] .danger-action {
+    background: var(--ds-danger, #B91C1C) !important;
+    color: #FFFFFF !important;
+    border-color: var(--ds-danger, #B91C1C) !important;
+  }
+  html[data-theme="dark"] .danger-action {
+    background: #DC2626 !important;
+    color: #FFFFFF !important;
+    border-color: #DC2626 !important;
+  }
+  html[data-theme] .quantity-table select[data-q-field="sign"] {
+    min-width: 108px;
+  }
+  html[data-theme] #analysis-dialog {
+    overflow-x: hidden;
+  }
+  html[data-theme] #analysis-dialog .dialog-actions {
+    position: sticky; bottom: 0; z-index: 5;
+    background: var(--ds-surface, #FFFFFF);
+    padding: 12px 0 4px;
+    border-top: 1px solid var(--ds-border, rgba(30,59,47,0.14));
+    margin-top: 14px;
+  }
+  html[data-theme="dark"] #analysis-dialog .dialog-actions {
+    background: #44444E;
+    border-top-color: rgba(211,218,217,0.16);
+  }
+  html[data-theme] .pdf-frame-wrap {
+    position: relative; width: 100%; height: 100%; min-height: 420px;
+  }
+  html[data-theme] .pdf-frame-wrap .pdf-frame {
+    position: relative; z-index: 2;
+  }
+  html[data-theme] .pdf-loading-spinner {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    color: var(--ds-muted, #526158); font-size: 13px;
+  }
+  html[data-theme] .spinner-ring {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 3px solid rgba(127,140,106,0.28);
+    border-top-color: var(--ds-primary, #1E3B2F);
+    animation: rab-spin 0.8s linear infinite;
+  }
+  html[data-theme="dark"] .spinner-ring {
+    border-color: rgba(211,218,217,0.2);
+    border-top-color: #D3DAD9;
+  }
+  @keyframes rab-spin { to { transform: rotate(360deg); } }
 }
