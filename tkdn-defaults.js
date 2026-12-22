@@ -1,5 +1,5 @@
 // Fast QS TKDN default helper (user-triggered, explicit assumption; never fabricates P3DN certificates).
-import { resources, resourceMetadata, setResourceMetadata } from './rab-core.7e2d86cc0143.js';
+import { resources, resourceMetadata, setResourceMetadata } from './rab-core.e3edff9212a5.js';
 
 const NATURAL_MATERIAL_PATTERN = /^(?:air(?:\s+(?:kerja|bersih|tawar|laut|minum))?|pasir(?:\s+(?:pasang|beton|urug|kali|gunung|sungai|kasar|halus|darat|silika|batu))?|batu\s+(?:kali|belah|gunung|pecah|bulat|boulder|koral|kerikil|alam|andesit|granit|kapur|apung|karang)|kerikil|koral|sirtu|agregat\s+(?:kasar|halus|kelas\s+[abc]|pecah|alam)|tanah\s+(?:urug|timbun|timbunan|liat|merah|subur|biasa|padas)|bambu(?:\s|$)|dolken(?:\s|$)|ijuk(?:\s|$)|kayu\s+(?:gelam|bakar|bulat|cerucuk)|rumput(?:\s|$)|kapur\s+(?:padam|tohor|tulis)|trass(?:\s|$)|pozzolan(?:\s|$)|abu\s+batu|makadam|base\s+course)/i;
 

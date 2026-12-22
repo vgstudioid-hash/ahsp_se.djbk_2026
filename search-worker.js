@@ -1,4 +1,4 @@
-import { findMatches } from './search-core.7e2d86cc0143.js';
+import { findMatches } from './search-core.e3edff9212a5.js';
 const cache = new Map();
 async function load(doc) {
   if (!cache.has(doc.id)) cache.set(doc.id, fetch(doc.index).then(r => {

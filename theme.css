@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=7e2d86cc0143")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=7e2d86cc0143")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=7e2d86cc0143")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=e3edff9212a5")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=e3edff9212a5")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=e3edff9212a5")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=7e2d86cc0143")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=e3edff9212a5")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=7e2d86cc0143")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=e3edff9212a5")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -3197,4 +3197,144 @@ html[data-theme="dark"] {
     border-top-color: #D3DAD9;
   }
   @keyframes rab-spin { to { transform: rotate(360deg); } }
+}
+
+/* === v5.22.0.0: Per-Page Audit Fixes (Reports 01 Beranda/Sidebar, 02 Informasi Umum, 03 Rekapitulasi RAB) === */
+@media screen {
+  /* Native Dark Mode scrollbars & form controls */
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --sidebar-fg: #EDF1F0;
+    --sidebar-fg-muted: #B8C0CC;
+  }
+  html[data-theme="light"] {
+    --sidebar-fg: #F5F0E6;
+    --sidebar-fg-muted: rgba(245, 240, 230, 0.84);
+  }
+
+  /* Report 01: Sidebar text contrast in BOTH Dark & Light Mode */
+  html[data-theme="dark"] .sidebar,
+  html[data-theme="dark"] .sidebar .brand,
+  html[data-theme="dark"] .sidebar .brand-bold,
+  html[data-theme="dark"] .sidebar .sidebar-edition strong,
+  html[data-theme="dark"] .sidebar .sidebar-bottom p {
+    color: var(--sidebar-fg, #EDF1F0) !important;
+  }
+  html[data-theme="dark"] .sidebar .sidebar-caption,
+  html[data-theme="dark"] .sidebar .nav-label,
+  html[data-theme="dark"] .sidebar .tiny-label,
+  html[data-theme="dark"] .sidebar .sidebar-edition small,
+  html[data-theme="dark"] .sidebar .sidebar-bottom small {
+    color: var(--sidebar-fg-muted, #B8C0CC) !important;
+  }
+  html[data-theme="light"] .sidebar .sidebar-edition strong,
+  html[data-theme="light"] .sidebar .sidebar-bottom p,
+  html[data-theme="light"] .sidebar .brand,
+  html[data-theme="light"] .sidebar .brand-bold {
+    color: #F5F0E6 !important;
+  }
+  html[data-theme="light"] .sidebar .sidebar-edition small,
+  html[data-theme="light"] .sidebar .sidebar-bottom small,
+  html[data-theme="light"] .sidebar .sidebar-caption,
+  html[data-theme="light"] .sidebar .nav-label,
+  html[data-theme="light"] .sidebar .tiny-label {
+    color: rgba(245, 240, 230, 0.84) !important;
+  }
+
+  /* Report 01: Prevent tagline clipping, #sidebar-toggle collision & horizontal scrollbar */
+  html[data-theme] .sidebar {
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+  }
+  html[data-theme] .sidebar .sidebar-caption {
+    font-size: 9.5px !important;
+    letter-spacing: 0.08em !important;
+    padding-right: 16px !important;
+    white-space: nowrap;
+  }
+  html[data-theme] .sidebar-toggle {
+    top: 24px !important;
+  }
+  html[data-theme] .sidebar #navigation a {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+  html[data-theme="dark"] .sidebar:not(.sidebar-pinned):not(.open) #navigation a.nav-locked .sidebar-menu-icon {
+    opacity: 0.42 !important;
+    filter: grayscale(0.45);
+  }
+  html[data-theme] .nav-overlay {
+    background: rgba(0, 0, 0, 0.45) !important;
+  }
+  html[data-theme] .sidebar.open,
+  html[data-theme] .sidebar.sidebar-pinned {
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.28) !important;
+  }
+  html[data-theme] .app-home h1 .flow-word {
+    white-space: nowrap;
+  }
+  html[data-theme] .app-home-step-card.is-clickable {
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  html[data-theme] .app-home-step-card.is-clickable:hover {
+    transform: translateY(-2px);
+    border-color: var(--ds-primary, #1E3B2F) !important;
+  }
+  html[data-theme] .button svg.navigation-direction-icon,
+  html[data-theme] .button svg {
+    color: currentColor;
+  }
+
+  /* Report 02: Clean icon wrapper ("A = lebih bersih"), Project Tersimpan padding & width, select padding */
+  html[data-theme] .project-entry-choice .entry-line-icon.is-clean {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  html[data-theme] .saved-information-label {
+    padding: 16px 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+  html[data-theme] .saved-information-controls {
+    gap: 8px !important;
+    padding-right: 4px !important;
+  }
+  html[data-theme] .saved-project-delete:focus-visible {
+    outline: 2px solid var(--ds-danger, #B91C1C) !important;
+    outline-offset: 2px !important;
+  }
+  html[data-theme] select {
+    padding-right: 32px !important;
+  }
+  html[data-theme="dark"] select:invalid {
+    color: #9CA3AF !important;
+  }
+
+  /* Report 03: Rekapitulasi Biaya card alignment, SATUAN column width & KETERANGAN wrap */
+  html[data-theme] .budget-summary {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--ds-border, rgba(30, 59, 47, 0.16)) !important;
+  }
+  html[data-theme] .scope-recap-table th:nth-child(4),
+  html[data-theme] .scope-recap-table td:nth-child(4) {
+    min-width: 78px !important;
+    width: 88px !important;
+    max-width: 96px !important;
+  }
+  html[data-theme] .scope-recap-table td:nth-child(7) {
+    white-space: normal !important;
+  }
+  html[data-theme] #compact-project .compact-project-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
 }
