@@ -13,5 +13,5 @@
   "engines": {
     "node": ">=20"
   },
-  "appVersion": "v5.18.0.2"
+  "appVersion": "v5.19.0.0"
 }

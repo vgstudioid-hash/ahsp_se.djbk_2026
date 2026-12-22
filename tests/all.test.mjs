@@ -22,3 +22,4 @@ import "./price-database.test.mjs";
 
 import './scroll-layout.test.mjs';
 import './tkdn-defaults.test.mjs';
+import './ui-polish.test.mjs';

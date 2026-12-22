@@ -1835,3 +1835,605 @@ table.quantity-table th:nth-child(7){min-width:120px;text-align:right}
 [data-theme="dark"] .reg-table th,[data-theme="dark"] .reg-year,[data-theme="dark"] .reg-note,[data-theme="dark"] .reg-muted{color:#94a3b8;border-color:#24324a}
 [data-theme="dark"] .reg-table td{border-color:#24324a}
 [data-theme="dark"] .reg-badge{background:#172554;color:#93c5fd}
+/* === v5.19.0.0: UI/UX & Dark/Light Mode Comprehensive Polish === */
+:root {
+  --v19-radius-control: 8px;
+  --v19-radius-card: 12px;
+  --v19-font-body: 13px;
+  --v19-font-th: 11.5px;
+  --v19-font-eyebrow: 11px;
+  --v19-font-h1: 22px;
+  --v19-font-total: 15px;
+  --v19-control-h: 38px;
+  --v19-icon-sm: 16px;
+  --v19-icon-md: 18px;
+}
+
+/* [Item 4] Camouflage build version text on all pages (both light & dark mode) */
+.app-build-version {
+  color: transparent !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  font-size: 1px !important;
+  line-height: 0 !important;
+  position: absolute !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+}
+
+/* [Item 2] Splash Page Footer: remove top divider line & solid footer strip */
+.app-home-footer {
+  border-top: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .app-home-footer {
+  border-top: none !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .app-home-footer .footer-credit,
+html[data-theme="dark"] .app-home-footer .footer-edition {
+  color: #cbd5e1 !important;
+}
+
+/* [Item 3] Splash Page Dark Mode: replace bright white right split with deep dark-green/teal */
+html[data-theme="dark"] .app-home {
+  background: linear-gradient(135deg, #0b1220 0 58%, #0d3b38 58% 100%) !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .app-home-copy h1,
+html[data-theme="dark"] .app-home-brand-name,
+html[data-theme="dark"] .app-home-flow h2 {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .app-home-copy p,
+html[data-theme="dark"] .app-home-flow p {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .app-home-kicker {
+  color: #5eead4 !important;
+}
+html[data-theme="dark"] .app-home-flow article {
+  background: rgba(15, 23, 42, 0.86) !important;
+  border-color: rgba(45, 212, 191, 0.24) !important;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45) !important;
+}
+html[data-theme="dark"] .app-home-step {
+  color: #5eead4 !important;
+}
+html[data-theme="dark"] .app-home-symbol {
+  background: rgba(15, 118, 110, 0.25) !important;
+  color: #5eead4 !important;
+  border-color: rgba(45, 212, 191, 0.3) !important;
+}
+
+/* [Item 1] Theme toggle accessible on all pages including splash */
+.theme-mode-toggle {
+  z-index: 60 !important;
+  border-radius: var(--v19-radius-control) !important;
+  font-size: 12.5px !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+}
+
+/* [Item 7] Standardized heading hierarchy (Title on top, Eyebrow underneath) */
+.rab-heading.aligned-information-heading h1,
+.information-heading h1 {
+  font-size: var(--v19-font-h1) !important;
+  line-height: 1.25 !important;
+  margin: 0 0 3px 0 !important;
+}
+.rab-heading.aligned-information-heading .eyebrow,
+.information-heading .eyebrow,
+.analysis-head .eyebrow,
+.quantity-calculation-heading .eyebrow {
+  display: block;
+  font-size: var(--v19-font-eyebrow) !important;
+  letter-spacing: 0.06em !important;
+  margin: 2px 0 0 0 !important;
+  opacity: 0.8;
+}
+.analysis-head h2 {
+  font-size: 17px !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+
+/* [Item 8] Inline PROJECT AKTIF / Kelola Project on the exact same row as toolbar buttons */
+:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .rab-heading {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 14px !important;
+  margin-bottom: 8px !important;
+}
+:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: none !important;
+}
+:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-rab-toolbar {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+}
+:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project {
+  width: auto !important;
+  max-width: 340px !important;
+  margin: 0 !important;
+  border-radius: var(--v19-radius-control) !important;
+  position: relative !important;
+}
+:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary {
+  height: var(--v19-control-h) !important;
+  min-height: var(--v19-control-h) !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: var(--v19-font-body) !important;
+  border-radius: var(--v19-radius-control) !important;
+  white-space: nowrap !important;
+}
+:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary strong {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--v19-font-body) !important;
+}
+:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary span:first-child {
+  font-size: 10.5px !important;
+  letter-spacing: 0.05em;
+  opacity: 0.78;
+}
+:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > .compact-project-body {
+  position: absolute !important;
+  right: 0 !important;
+  top: calc(100% + 6px) !important;
+  z-index: 48 !important;
+  min-width: min(560px, 90vw) !important;
+  padding: 14px !important;
+  border-radius: var(--v19-radius-card) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2) !important;
+}
+.page-freeze-controls:has(.compact-project[open]) {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* [Items 5, 11, 12] Standardized buttons, inputs, border-radius, icons & font-size across ALL pages */
+.button,
+button.button,
+a.button,
+.rab-export-menu > summary.button,
+.action-row .button,
+.action-row .rab-export-menu > summary {
+  height: var(--v19-control-h) !important;
+  min-height: var(--v19-control-h) !important;
+  padding: 0 13px !important;
+  font-size: var(--v19-font-body) !important;
+  line-height: 1.2 !important;
+  border-radius: var(--v19-radius-control) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+}
+.button svg,
+.rab-export-menu > summary svg,
+.action-row svg,
+.icon-label-button svg,
+.add-icon,
+.smkk-jump-icon,
+.export-format-icon {
+  width: var(--v19-icon-sm) !important;
+  height: var(--v19-icon-sm) !important;
+  flex-shrink: 0 !important;
+}
+.nav-symbol svg {
+  width: var(--v19-icon-md) !important;
+  height: var(--v19-icon-md) !important;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+.icon-button,
+.trash-button,
+.saved-project-open,
+.row-tools button {
+  border-radius: var(--v19-radius-control) !important;
+  font-size: var(--v19-font-body) !important;
+}
+.ahs-card,
+.budget-summary,
+.project-identity-form,
+.project-entry-choice,
+.structural-segment-card,
+.structural-result-grid > article,
+.used-ahs-entry,
+.quantity-calculation,
+.quantity-work-entry,
+.table-wrap,
+.rab-export-options,
+#analysis-dialog {
+  border-radius: var(--v19-radius-card) !important;
+}
+
+/* [Item 6] Compact auto-wrapping textareas in RAB & all tables (no tall empty 82px boxes) */
+.wbs-table textarea {
+  min-height: 34px !important;
+  height: auto !important;
+  max-height: 220px !important;
+  padding: 6px 8px !important;
+  line-height: 1.4 !important;
+  font-size: var(--v19-font-body) !important;
+  overflow-y: hidden !important;
+  resize: none !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+}
+.wbs-table input[type="number"],
+.wbs-table input[type="text"],
+.scope-recap-table input[type="number"] {
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 4px 8px !important;
+  font-size: var(--v19-font-body) !important;
+}
+
+/* [Items 5, 12 & Pages 9-10] Uniform table typography & header-to-cell alignment */
+.rab-table thead th,
+.scope-recap-table thead th,
+.quantity-table thead th,
+.workbook-hsd thead th,
+.workbook-ahs thead th,
+.resource-sheet thead th,
+.smkk-analysis-table thead th {
+  font-size: var(--v19-font-th) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  padding: 10px 10px !important;
+  vertical-align: middle !important;
+}
+.rab-table tbody td,
+.scope-recap-table tbody td,
+.quantity-table tbody td,
+.workbook-hsd tbody td,
+.workbook-ahs tbody td,
+.resource-sheet tbody td,
+.smkk-analysis-table tbody td {
+  font-size: var(--v19-font-body) !important;
+  vertical-align: middle !important;
+}
+/* Rekapitulasi RAB: fix NO wrapping, remove unnecessary horizontal scroll, align headers & cells */
+.scope-recap-table {
+  min-width: 760px !important;
+  width: 100% !important;
+}
+.scope-recap-table th:nth-child(1),
+.scope-recap-table td:nth-child(1) {
+  width: 54px !important;
+  min-width: 54px !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+.scope-recap-table th:nth-child(2),
+.scope-recap-table td:nth-child(2),
+.scope-recap-table th:nth-child(7),
+.scope-recap-table td:nth-child(7) {
+  text-align: left !important;
+}
+.scope-recap-table th:nth-child(4),
+.scope-recap-table td:nth-child(4) {
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+.scope-recap-table th:nth-child(3),
+.scope-recap-table td:nth-child(3),
+.scope-recap-table th:nth-child(5),
+.scope-recap-table td:nth-child(5),
+.scope-recap-table th:nth-child(6),
+.scope-recap-table td:nth-child(6) {
+  text-align: right !important;
+}
+/* RAB WBS table header alignment matched with cell values */
+#rab-table th:nth-child(1),
+#rab-table td:nth-child(1) {
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+#rab-table th:nth-child(2),
+#rab-table td:nth-child(2),
+#rab-table th:nth-child(7),
+#rab-table td:nth-child(7) {
+  text-align: left !important;
+}
+#rab-table th:nth-child(4),
+#rab-table td:nth-child(4) {
+  text-align: center !important;
+}
+#rab-table th:nth-child(3),
+#rab-table td:nth-child(3),
+#rab-table th:nth-child(5),
+#rab-table td:nth-child(5),
+#rab-table th:nth-child(6),
+#rab-table td:nth-child(6) {
+  text-align: right !important;
+}
+
+/* [Item 12] Summary panel typography: uniform 13px, highlight ONLY final/rounded total */
+.budget-summary dt,
+.budget-summary dd {
+  font-size: var(--v19-font-body) !important;
+}
+.budget-summary .summary-total dt,
+.budget-summary .summary-total dd {
+  font-size: var(--v19-font-total) !important;
+  font-weight: 700 !important;
+}
+
+/* [Item 10] Frozen table header overlay: eliminate row bleed-through & double-border seam */
+.other-frozen-header,
+.rab-frozen-header {
+  background: var(--forest) !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  overflow: hidden !important;
+}
+.other-frozen-header table,
+.other-frozen-header thead,
+.other-frozen-header th {
+  background: var(--forest) !important;
+  border-bottom: none !important;
+}
+
+/* =========================================================================
+   [Items 5, 9, 10 & Pages 9-12] Comprehensive DARK MODE across ALL pages
+   ========================================================================= */
+html[data-theme="dark"] .page-freeze-controls,
+html[data-theme="dark"] .hsd-controls {
+  background: #0b1220 !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+/* Frozen header in dark mode */
+html[data-theme="dark"] .other-frozen-header,
+html[data-theme="dark"] .rab-frozen-header,
+html[data-theme="dark"] .other-frozen-header table,
+html[data-theme="dark"] .other-frozen-header thead,
+html[data-theme="dark"] .other-frozen-header th,
+html[data-theme="dark"] .rab-table thead th,
+html[data-theme="dark"] .scope-recap-table thead th,
+html[data-theme="dark"] .quantity-table thead th,
+html[data-theme="dark"] .workbook-hsd thead th,
+html[data-theme="dark"] .workbook-ahs thead th,
+html[data-theme="dark"] .resource-sheet thead th,
+html[data-theme="dark"] .smkk-analysis-table thead th {
+  background: #132238 !important;
+  color: #f1f5f9 !important;
+  border-color: #24344d !important;
+}
+
+/* [Item 9] Kelola Project / compact-project / project-switch in dark mode */
+html[data-theme="dark"] .compact-project,
+html[data-theme="dark"] .compact-project > summary,
+html[data-theme="dark"] .compact-project-body,
+html[data-theme="dark"] .project-switch {
+  background: #111c2e !important;
+  color: #e2e8f0 !important;
+  border-color: #29384d !important;
+}
+html[data-theme="dark"] .compact-project > summary strong,
+html[data-theme="dark"] .compact-project > summary span,
+html[data-theme="dark"] .project-switch label,
+html[data-theme="dark"] #save-state {
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .compact-project-toggle {
+  color: #5eead4 !important;
+}
+
+/* Export dropdown menu & buttons in dark mode */
+html[data-theme="dark"] .rab-export-options {
+  background: #111c2e !important;
+  border-color: #29384d !important;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.55) !important;
+}
+html[data-theme="dark"] .rab-export-options button {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .rab-export-options button:hover {
+  background: #1e293b !important;
+}
+html[data-theme="dark"] .button.subtle,
+html[data-theme="dark"] .rab-export-menu > summary.button {
+  background: #162235 !important;
+  color: #e2e8f0 !important;
+  border-color: #2c3e57 !important;
+}
+html[data-theme="dark"] .button.subtle:hover,
+html[data-theme="dark"] .rab-export-menu > summary.button:hover {
+  background: #1e2f47 !important;
+}
+
+/* RAB Table rows, WBS headings, SMKK scope row & hover in dark mode */
+html[data-theme="dark"] .wbs-heading td {
+  background: #16253b !important;
+  color: #f1f5f9 !important;
+  border-color: #263850 !important;
+}
+html[data-theme="dark"] .wbs-heading textarea {
+  color: #f8fafc !important;
+  background: #0f1a2c !important;
+  border-color: #2b3f5a !important;
+}
+html[data-theme="dark"] .smkk-scope-row td {
+  background: #142b29 !important;
+  color: #d1fae5 !important;
+  border-color: #1f4440 !important;
+}
+html[data-theme="dark"] .rab-table tbody tr:hover td,
+html[data-theme="dark"] .scope-recap-table tbody tr:hover td {
+  background: #162234 !important;
+}
+
+/* [Pages 9-10] Rekapitulasi RAB tfoot & Budget Summary in dark mode */
+html[data-theme="dark"] .scope-recap-table tfoot th,
+html[data-theme="dark"] .scope-recap-table tfoot td {
+  background: #142438 !important;
+  color: #f8fafc !important;
+  border-color: #2a3e58 !important;
+}
+html[data-theme="dark"] .budget-summary {
+  background: #111c2e !important;
+  color: #e2e8f0 !important;
+  border-color: #263850 !important;
+}
+html[data-theme="dark"] .budget-summary dt {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .budget-summary dd {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .budget-summary .summary-total dt,
+html[data-theme="dark"] .budget-summary .summary-total dd {
+  color: #5eead4 !important;
+}
+html[data-theme="dark"] .complete-label {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .missing-label {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fcd34d !important;
+}
+
+/* [Pages 11-12] Quantity Pekerjaan Dark Mode: structural cards, metrics & saved work list */
+html[data-theme="dark"] .quantity-calculation,
+html[data-theme="dark"] .structural-quantity-detail,
+html[data-theme="dark"] .quantity-work-entry,
+html[data-theme="dark"] .quantity-work-details {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #24344d !important;
+}
+html[data-theme="dark"] .quantity-calculation-heading,
+html[data-theme="dark"] .quantity-work-bar {
+  background: #162338 !important;
+  color: #f1f5f9 !important;
+  border-color: #293c57 !important;
+}
+html[data-theme="dark"] .quantity-calculation-heading strong,
+html[data-theme="dark"] .quantity-calculation-heading small,
+html[data-theme="dark"] .quantity-calculation-heading .eyebrow {
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .structural-segment-card {
+  background: #111c2e !important;
+  color: #e2e8f0 !important;
+  border-color: #283a54 !important;
+}
+html[data-theme="dark"] .structural-segment-head,
+html[data-theme="dark"] .structural-segment-head strong,
+html[data-theme="dark"] .structural-segment-head span {
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .structural-result-grid > article {
+  background: #17253b !important;
+  color: #f8fafc !important;
+  border: 1px solid #2d4261 !important;
+}
+html[data-theme="dark"] .structural-result-grid > article span,
+html[data-theme="dark"] .structural-result-grid > article small {
+  color: #94a3b8 !important;
+}
+html[data-theme="dark"] .structural-result-grid > article strong {
+  color: #5eead4 !important;
+}
+html[data-theme="dark"] .structural-segment-target,
+html[data-theme="dark"] .structural-linked-result,
+html[data-theme="dark"] .quantity-summary,
+html[data-theme="dark"] .quantity-formula,
+html[data-theme="dark"] .quantity-guide {
+  background: #142236 !important;
+  color: #e2e8f0 !important;
+  border-color: #283b56 !important;
+}
+html[data-theme="dark"] .quantity-ahs-warning {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #fde68a !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html[data-theme="dark"] .used-ahs-entry {
+  background: #111c2e !important;
+  border-color: #263850 !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .used-ahs-entry > summary {
+  background: #16243a !important;
+  color: #f1f5f9 !important;
+  border-color: #263850 !important;
+}
+html[data-theme="dark"] .used-ahs-entry > summary * {
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .quantity-mode-option {
+  background: #111c2e !important;
+  color: #e2e8f0 !important;
+  border-color: #293c57 !important;
+}
+html[data-theme="dark"] .quantity-mode-option:hover {
+  background: #192a44 !important;
+  border-color: #2dd4bf !important;
+}
+
+/* AHS, HSD, TKDN, Dialogs & Informasi Umum in Dark Mode */
+html[data-theme="dark"] .ahs-card,
+html[data-theme="dark"] .project-identity-form,
+html[data-theme="dark"] .project-entry-choice,
+html[data-theme="dark"] .saved-information-label,
+html[data-theme="dark"] .catalog-coverage {
+  background: #111c2e !important;
+  color: #e2e8f0 !important;
+  border-color: #263850 !important;
+}
+html[data-theme="dark"] .analysis-totals,
+html[data-theme="dark"] .group-row th,
+html[data-theme="dark"] .workbook-ahs-title,
+html[data-theme="dark"] .workbook-subtotal td,
+html[data-theme="dark"] .workbook-group td,
+html[data-theme="dark"] .resource-category th,
+html[data-theme="dark"] .other-frozen-header .resource-category th,
+html[data-theme="dark"] .tkdn-kind-row th,
+html[data-theme="dark"] .tkdn-formula {
+  background: #16243a !important;
+  color: #f1f5f9 !important;
+  border-color: #293c57 !important;
+}
+html[data-theme="dark"] .rab-alert {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #fde68a !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html[data-theme="dark"] #analysis-dialog,
+html[data-theme="dark"] #analysis-dialog .analysis-head,
+html[data-theme="dark"] #analysis-dialog .ahs-frozen-head {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #263850 !important;
+}
