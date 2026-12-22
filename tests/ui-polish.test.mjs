@@ -39,7 +39,7 @@ test('v5.20.0.0: Compact auto-sizing textareas, inline project switcher & standa
   assert.match(rabApp, /<h1>\$\{title\}<\/h1><div class="eyebrow">AHSP SE DJBK NO\. 47 TAHUN 2026<\/div>/);
   assert.match(qtyUi, /<h2 id="analysis-title">Pilih Jenis Perhitungan Volume<\/h2><span class="eyebrow">/);
   assert.match(css, /\.scope-recap-table th:nth-child\(1\)[\s\S]*?white-space:\s*nowrap\s*!important/);
-  assert.equal(pkg.appVersion, 'v5.20.0.1');
+  assert.equal(pkg.appVersion, 'v5.21.1.0');
 });
 
 test('v5.20.0.0: Website logo, brand mark, and favicon adapt cleanly to Light & Dark palettes', () => {
@@ -59,4 +59,37 @@ test('v5.20.0.1: High-specificity html[data-theme] beats legacy dark mode, secon
   assert.match(css, /html\[data-theme\] \.balloon-control:disabled/);
   assert.match(css, /html\[data-theme\] \.component-editor-row > td/);
   assert.match(css, /@media print\s*\{[\s\S]*?html\[data-theme="dark"\] #printout/);
+});
+
+test('v5.21.1.0: Master Audit Sprint 1-4 UI/UX, navigation, Terbilang, Pagu, Undo & AI polish', () => {
+  const appJs = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const refsHtml = fs.readFileSync(new URL('../references.html', import.meta.url), 'utf8');
+  const wfJs = fs.readFileSync(new URL('../workbook-forms.js', import.meta.url), 'utf8');
+  const aiJs = fs.readFileSync(new URL('../ai-ui.js', import.meta.url), 'utf8');
+  assert.match(appJs, /\['home','library','regulations','fields','saved','search'\]/);
+  assert.match(appJs, /\['tkdn','TKDN'\]/);
+  assert.match(appJs, /\['assistant','Asisten AI'\]/);
+  assert.match(rabApp, /function terbilangRupiah/);
+  assert.match(rabApp, /function paguIndicatorHtml/);
+  assert.match(rabApp, /data-action="undo-delete"/);
+  assert.match(rabApp, /Divisi Operasi & Pemeliharaan SDA/);
+  assert.doesNotMatch(rabApp, /Pemerliharaan/);
+  assert.match(wfJs, /const fmtMoney=n=>new Intl\.NumberFormat\('id-ID',\{minimumFractionDigits:2,maximumFractionDigits:2\}\)/);
+  assert.match(wfJs, /Buka tautan sumber/);
+  assert.match(aiJs, /ai-quick-prompts/);
+  assert.match(aiJs, /id="ai-test-conn"/);
+  assert.match(css, /--ds-danger:\s*#FCA5A5/);
+  assert.match(css, /\.budget-terbilang/);
+});
+
+test('v5.21.1.0: Custom confirm modal, AHS citation & duplicate, picker empty state, Quantity Undo & PDF spinner', () => {
+  const appJs = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(rabApp, /if\(!confirm\(/);
+  assert.match(rabApp, /data-confirm-delete-project/);
+  assert.match(rabApp, /data-duplicate-ahs/);
+  assert.match(rabApp, /data-action="undo-qty-delete"/);
+  assert.match(rabApp, /Tidak ada AHS yang sesuai/);
+  assert.match(appJs, /pdf-loading-spinner/);
+  assert.match(css, /\.quantity-table select\[data-q-field="sign"\]/);
+  assert.match(css, /#analysis-dialog \.dialog-actions/);
 });

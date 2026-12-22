@@ -258,7 +258,7 @@ test('home routes, compact splash content, mobile drawer layering and shared typ
  assert.match(app,/function view\(\).*\['home','project','quantity','recap','rab','catalog','prices','tkdn','assistant'\].*\?route:'home'/);
  assert.match(home,/function homeView\(\)/);assert.match(home,/Rencanakan .*\|.* Hitung .*\|.* Wujudkan/);assert.match(home,/href="#project"[^>]*>Mulai Rencanakan</);assert.doesNotMatch(home,/references\.html#home|Ikhtisar Pustaka/);assert.match(home,/class="app-home-brand"/);assert.match(home,/class="app-home-message"/);assert.match(home,/class="app-home-footer"/);assert.match(app,/if\(v==='home'\)setSidebarExpanded\(false,true\)/);
  assert.match(app,/!\['home','project'\]\.includes\(requested\)/);assert.match(app,/main\.classList\.toggle\('home-page',v==='home'\)/);assert.match(app,/v==='home'\?homeView\(\)/);
- assert.match(library,/\['home','library','fields','saved','search'\]\.includes\(value\) \? value : 'home'/);assert.match(library,/href="#home" class="active"/);
+ assert.match(library,/\['home','library','regulations','fields','saved','search'\]\.includes\(value\) \? value : 'home'/);assert.match(library,/href="#home" class="active"/);
  assert.match(css,/--type-caption:11px/);assert.match(css,/--type-page:32px/);assert.match(css,/\.app-home\{/);assert.match(css,/\.app-home-brand-mark\{[^}]*width:88px;height:92px/);assert.match(css,/\.app-home-brand-name\{[^}]*font-size:27px/);assert.match(css,/\.app-home-message\{[^}]*margin-top:44px/);assert.match(css,/\.app-home-flow\{[^}]*margin-top:136px/);assert.match(css,/\.app-home-footer\{[^}]*grid-column:1\/-1/);assert.match(css,/\.sidebar:not\(\.sidebar-pinned\) #navigation\{margin-top:54px\}/);assert.match(css,/\.app-home h1\{[^}]*font-size:clamp\(27px,2\.4vw,30px\)/);assert.match(css,/\.sidebar\{z-index:80\}/);assert.match(css,/\.nav-overlay\{z-index:79\}/);assert.match(css,/\.floating-mobile-menu\{z-index:82;transition:left \.2s ease/);assert.match(css,/\.sidebar\.open~\.workspace \.floating-mobile-menu\{left:calc\(var\(--sidebar\) - 52px\)\}/);
 });
 
@@ -287,7 +287,7 @@ test('RAB and Rekap share project and cost panels while long work units remain i
  assert.match(recap,/compactProjectToolbar\(\).*recapReport\(r\)/);
  assert.doesNotMatch(recap,/data-action="new"|data-action="import-project"/);
  assert.match(app,/function recapReport\(r,printing=false\).*printing\?budgetSummaryReport\(project\(\),r,true\):budgetSummaryCard\(project\(\),r\)/);
- assert.match(app,/function workUnitLabel\(unit\).*Divisi Operasi & Pemerliharaan SDA \/ Listrik/);
+ assert.match(app,/function workUnitLabel\(unit\).*Divisi Operasi & Pemeliharaan SDA \/ Listrik/);
  assert.match(app,/class="work-unit-select"[^>]*title="\$\{esc\(p\.workUnit\|\|'Pilih Unit Kerja'\)\}"/);
  assert.match(app,/option value="\$\{esc\(unit\)\}" title="\$\{esc\(unit\)\}"[^>]*>\$\{esc\(workUnitLabel\(unit\)\)\}/);
  assert.match(css,/:is\(\[data-freeze-page="rab"\],\[data-freeze-page="recap"\]\) \.compact-rab-toolbar/);
