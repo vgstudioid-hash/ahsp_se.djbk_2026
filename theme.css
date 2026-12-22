@@ -105,9 +105,9 @@ button.trash-button:focus-visible,button.edit-icon-button:focus-visible{outline:
 @media screen {
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none;vertical-align:middle;font-size:0!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]) svg{display:none!important}
-:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=ff6e32bbacfb")}
-button.edit-icon-button::before{background-image:url("icons/edit.svg?v=ff6e32bbacfb")!important}
-#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=ff6e32bbacfb")!important}
+:is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last])::before{content:"";display:block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("icons/delete.svg?v=3fbb21ab62d8")}
+button.edit-icon-button::before{background-image:url("icons/edit.svg?v=3fbb21ab62d8")!important}
+#analysis-dialog button.icon-button[data-close-dialog]::before,#close-reader::before{background-image:url("icons/close.svg?v=3fbb21ab62d8")!important}
 :is(#analysis-dialog button.icon-button[data-close-dialog],#close-reader,button.trash-button,button.edit-icon-button,button[data-component-remove],button[data-component-last]):hover{filter:brightness(.93);box-shadow:0 0 0 3px #c7b58b55}
 }
 @media screen {
@@ -589,7 +589,7 @@ button.component-move:disabled{opacity:.35}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])>svg{display:none!important}
 :is(.workbook-ahs button.component-move,.workbook-ahs button.component-edit,.workbook-ahs .ahs-history-button,.workbook-ahs [data-component-add])::before{content:"";display:block;width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat}
 .workbook-ahs [data-component-add]::before{background-image:url("icons/add.svg")!important}
-.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=ff6e32bbacfb")!important}
+.workbook-ahs button.component-edit::before{background-image:url("icons/edit.svg?v=3fbb21ab62d8")!important}
 .workbook-ahs button.component-move[data-direction="-1"]::before{background-image:url("icons/up.svg")!important}
 .workbook-ahs button.component-move[data-direction="1"]::before{background-image:url("icons/down.svg")!important}
 .workbook-ahs .ahs-undo-button::before{background-image:url("icons/undo.svg")!important}
@@ -602,7 +602,7 @@ button.component-move:disabled{opacity:.35}
 
 :is(button.icon-button[data-close-dialog],#close-reader){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;font-size:0!important}
 :is(button.icon-button[data-close-dialog],#close-reader)>svg{display:none!important}
-:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=ff6e32bbacfb")}
+:is(button.icon-button[data-close-dialog],#close-reader)::before{content:"";display:block;width:24px;height:24px;background:center/contain no-repeat url("icons/close.svg?v=3fbb21ab62d8")}
 :is(button.icon-button[data-close-dialog],#close-reader):hover{filter:brightness(.94);box-shadow:0 0 0 3px #eb454533!important}
 
 .ahs-disclosure-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
@@ -1835,8 +1835,40 @@ table.quantity-table th:nth-child(7){min-width:120px;text-align:right}
 [data-theme="dark"] .reg-table th,[data-theme="dark"] .reg-year,[data-theme="dark"] .reg-note,[data-theme="dark"] .reg-muted{color:#94a3b8;border-color:#24324a}
 [data-theme="dark"] .reg-table td{border-color:#24324a}
 [data-theme="dark"] .reg-badge{background:#172554;color:#93c5fd}
-/* === v5.19.0.0: UI/UX & Dark/Light Mode Comprehensive Polish === */
-:root {
+/* === v5.20.0.1: Dual-Palette UI/UX Complete Overhaul (High-Specificity + Print-Safe) === */
+:root,
+html[data-theme="light"] {
+  /* Palette 1 — Light Mode: #1E3B2F · #7F8C6A · #C8B48A · #F5F0E6 */
+  --ds-bg: #F5F0E6;
+  --ds-surface: #FFFFFF;
+  --ds-surface-2: #ECE6D9;
+  --ds-surface-3: #E3DAC6;
+  --ds-input-bg: #FFFFFF;
+  --ds-sidebar: #1E3B2F;
+  --ds-sidebar-ink: #F5F0E6;
+  --ds-sidebar-active-bg: #C8B48A;
+  --ds-sidebar-active-ink: #1E3B2F;
+  --ds-sidebar-hover: rgba(200, 180, 138, 0.22);
+  --ds-th-bg: #1E3B2F;
+  --ds-th-ink: #F5F0E6;
+  --ds-primary: #1E3B2F;
+  --ds-primary-hover: #2A5040;
+  --ds-primary-ink: #F5F0E6;
+  --ds-secondary: #7F8C6A;
+  --ds-accent: #C8B48A;
+  --ds-ink: #1E3B2F;
+  --ds-ink-body: #253A31;
+  --ds-ink-muted: #53614E;
+  --ds-placeholder: #7D8978;
+  --ds-border: #D9D0BE;
+  --ds-border-strong: #B8AE97;
+  --ds-total-ink: #1E3B2F;
+  --ds-metric-ink: #1E3B2F;
+  --ds-splash-bg: linear-gradient(135deg, #F5F0E6 0 58%, #E6DEC9 58% 100%);
+  --ds-sketch-bg: #FFFFFF;
+  --ds-ring: rgba(30, 59, 47, 0.22);
+
+  /* Geometry & Type Tokens */
   --v19-radius-control: 8px;
   --v19-radius-card: 12px;
   --v19-font-body: 13px;
@@ -1849,591 +1881,955 @@ table.quantity-table th:nth-child(7){min-width:120px;text-align:right}
   --v19-icon-md: 18px;
 }
 
-/* [Item 4] Camouflage build version text on all pages (both light & dark mode) */
-.app-build-version {
-  color: transparent !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  user-select: none !important;
-  font-size: 1px !important;
-  line-height: 0 !important;
-  position: absolute !important;
-  overflow: hidden !important;
-  width: 1px !important;
-  height: 1px !important;
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Palette 2 — Dark Mode: #37353E · #44444E · #715A5A · #D3DAD9 */
+  --ds-bg: #37353E;
+  --ds-surface: #44444E;
+  --ds-surface-2: #4E4D58;
+  --ds-surface-3: #554A4D;
+  --ds-input-bg: #323039;
+  --ds-sidebar: #2C2A32;
+  --ds-sidebar-ink: #D3DAD9;
+  --ds-sidebar-active-bg: #715A5A;
+  --ds-sidebar-active-ink: #F5F7F7;
+  --ds-sidebar-hover: rgba(113, 90, 90, 0.35);
+  --ds-th-bg: #2D2B34;
+  --ds-th-ink: #D3DAD9;
+  --ds-primary: #715A5A;
+  --ds-primary-hover: #856B6B;
+  --ds-primary-ink: #F6F8F8;
+  --ds-secondary: #8C7676;
+  --ds-accent: #715A5A;
+  --ds-ink: #EDF1F0;
+  --ds-ink-body: #D3DAD9;
+  --ds-ink-muted: #B6C0BF;
+  --ds-placeholder: #929C9B;
+  --ds-border: #595764;
+  --ds-border-strong: #715A5A;
+  --ds-total-ink: #EBD5D5;
+  --ds-metric-ink: #EBD5D5;
+  --ds-splash-bg: linear-gradient(135deg, #37353E 0 58%, #4F4247 58% 100%);
+  --ds-sketch-bg: #D3DAD9;
+  --ds-ring: rgba(113, 90, 90, 0.42);
+
+  /* Re-bind legacy custom properties so inherited rules never leak old navy/teal */
+  --white: #37353E;
+  --ivory: #37353E;
+  --surface: #44444E;
+  --line: #595764;
+  --forest: #D3DAD9;
+  --muted: #B6C0BF;
+  --sage: #715A5A;
+  --sand: #4E4D58;
+  --dark-teal: #715A5A;
+  --green: #715A5A;
+  --control-bg: #44444E;
+  --control-line: #595764;
+  --control-hover: #4E4D58;
+  --ui-action-hover: #4E4D58;
+  --ui-action-hover-line: #715A5A;
+  --ui-action-hover-ring: rgba(113, 90, 90, 0.42);
 }
 
-/* [Item 2] Splash Page Footer: remove top divider line & solid footer strip */
-.app-home-footer {
-  border-top: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-html[data-theme="dark"] .app-home-footer {
-  border-top: none !important;
-  background: transparent !important;
-  color: #cbd5e1 !important;
-}
-html[data-theme="dark"] .app-home-footer .footer-credit,
-html[data-theme="dark"] .app-home-footer .footer-edition {
-  color: #cbd5e1 !important;
+@media screen {
+  /* =========================================================================
+     1. Global Canvas, Sidebar & Zero-Residue Layout (High-Specificity)
+     ========================================================================= */
+  html[data-theme] body,
+  html[data-theme] .workspace,
+  html[data-theme] .workspace > main,
+  html[data-theme] .topbar,
+  html[data-theme] .page-freeze-controls,
+  html[data-theme] .hsd-controls,
+  html[data-theme] footer {
+    background: var(--ds-bg) !important;
+    color: var(--ds-ink-body) !important;
+  }
+  html[data-theme] .page-freeze-controls,
+  html[data-theme] .hsd-controls,
+  html[data-theme] footer {
+    border-bottom: none !important;
+    border-top: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Sidebar — clean palette, zero neon cyan scrollbar residue */
+  html[data-theme] .sidebar {
+    background: var(--ds-sidebar) !important;
+    color: var(--ds-sidebar-ink) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: none !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--ds-secondary) var(--ds-sidebar) !important;
+  }
+  html[data-theme] .sidebar::-webkit-scrollbar { width: 5px; }
+  html[data-theme] .sidebar::-webkit-scrollbar-track { background: var(--ds-sidebar); }
+  html[data-theme] .sidebar::-webkit-scrollbar-thumb { background: var(--ds-secondary); border-radius: 999px; }
+  html[data-theme] .sidebar nav a {
+    color: var(--ds-sidebar-ink) !important;
+    border-radius: var(--v19-radius-control) !important;
+  }
+  html[data-theme] .sidebar nav a:hover:not(.active) {
+    background: var(--ds-sidebar-hover) !important;
+    color: var(--ds-sidebar-ink) !important;
+  }
+  html[data-theme] .sidebar nav a.active {
+    background: var(--ds-sidebar-active-bg) !important;
+    color: var(--ds-sidebar-active-ink) !important;
+    box-shadow: none !important;
+  }
+  /* [Fix #5] Crisp icon contrast on active sidebar pill */
+  html[data-theme="light"] .sidebar nav a.active .nav-symbol {
+    background: rgba(30, 59, 47, 0.14) !important;
+    border-radius: 6px !important;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+  }
+  html[data-theme="dark"] .sidebar nav a.active .nav-symbol {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-radius: 6px !important;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.28));
+  }
+  html[data-theme] .sidebar-toggle,
+  html[data-theme] .floating-mobile-menu,
+  html[data-theme] .theme-mode-toggle {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-control) !important;
+  }
+  html[data-theme] .sidebar-toggle {
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+  html[data-theme] .sidebar-toggle::before {
+    border-color: var(--ds-sidebar-ink) !important;
+  }
+  html[data-theme] .theme-mode-toggle {
+    z-index: 60 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+    cursor: pointer !important;
+  }
+  html[data-theme] .theme-mode-toggle:hover {
+    border-color: var(--ds-primary) !important;
+    background: var(--ds-surface-2) !important;
+  }
+
+  /* Camouflage build version text in both modes */
+  html[data-theme] .app-build-version {
+    color: transparent !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    font-size: 1px !important;
+    line-height: 0 !important;
+    position: absolute !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+  }
+
+  /* =========================================================================
+     2. Splash Page (#home) — Seamless Diagonal & Borderless Footer
+     ========================================================================= */
+  html[data-theme] .app-home {
+    background: var(--ds-splash-bg) !important;
+    color: var(--ds-ink-body) !important;
+  }
+  html[data-theme] .app-home-footer {
+    border-top: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .app-home-footer .footer-credit,
+  html[data-theme] .app-home-footer .footer-edition {
+    color: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .app-home-copy h1,
+  html[data-theme] .app-home-brand-name,
+  html[data-theme] .app-home-flow h2 {
+    color: var(--ds-ink) !important;
+  }
+  html[data-theme] .app-home-copy p,
+  html[data-theme] .app-home-flow p {
+    color: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .app-home-kicker,
+  html[data-theme] .app-home-step {
+    color: var(--ds-secondary) !important;
+  }
+  html[data-theme] .app-home-flow article {
+    background: var(--ds-surface) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-card) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+  }
+  html[data-theme] .app-home-symbol {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border) !important;
+  }
+
+  /* =========================================================================
+     3. Zero "Warna Mati" — Guaranteed High-Contrast Typography Across All Pages
+     ========================================================================= */
+  html[data-theme] h1,
+  html[data-theme] h2,
+  html[data-theme] h3,
+  html[data-theme] h4,
+  html[data-theme] strong,
+  html[data-theme] .document-card h3,
+  html[data-theme] .budget-summary dd,
+  html[data-theme] .project-entry-choice strong {
+    color: var(--ds-ink) !important;
+  }
+  html[data-theme] p,
+  html[data-theme] li,
+  html[data-theme] td,
+  html[data-theme] dt,
+  html[data-theme] .footer-credit {
+    color: var(--ds-ink-body);
+  }
+  html[data-theme] label,
+  html[data-theme] .project-identity-form label,
+  html[data-theme] .settings-grid label,
+  html[data-theme] .information-program-grid > label,
+  html[data-theme] .account-code-pair > label,
+  html[data-theme] .component-fields label,
+  html[data-theme] .dimension-unit-label,
+  html[data-theme] .ahs-pick-row small,
+  html[data-theme] .empty-component-group,
+  html[data-theme] .setting-note,
+  html[data-theme] .source-note p,
+  html[data-theme] .eyebrow,
+  html[data-theme] .muted,
+  html[data-theme] .card-label,
+  html[data-theme] .ahs-note,
+  html[data-theme] .document-card > p,
+  html[data-theme] .project-entry-choice span,
+  html[data-theme] .empty-state p,
+  html[data-theme] .footer-edition,
+  html[data-theme] .availability,
+  html[data-theme] .collection-meta,
+  html[data-theme] .blueprint,
+  html[data-theme] .blueprint-label,
+  html[data-theme] .blueprint-corner,
+  html[data-theme] .footer-separator,
+  html[data-theme] #information-status,
+  html[data-theme] #save-state,
+  html[data-theme] .budget-summary dt {
+    color: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .rab-heading.aligned-information-heading h1,
+  html[data-theme] .information-heading h1 {
+    font-size: var(--v19-font-h1) !important;
+    line-height: 1.25 !important;
+    margin: 0 0 3px 0 !important;
+  }
+  html[data-theme] .rab-heading.aligned-information-heading .eyebrow,
+  html[data-theme] .information-heading .eyebrow,
+  html[data-theme] .analysis-head .eyebrow,
+  html[data-theme] .quantity-calculation-heading .eyebrow {
+    display: block;
+    font-size: var(--v19-font-eyebrow) !important;
+    letter-spacing: 0.06em !important;
+    margin: 2px 0 0 0 !important;
+  }
+  html[data-theme] .analysis-head h2 {
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+
+  /* =========================================================================
+     4. Unified Controls, Buttons, Hover (Beating #main & .balloon-control)
+     ========================================================================= */
+  html[data-theme] .button,
+  html[data-theme] button.button,
+  html[data-theme] a.button,
+  html[data-theme] .search-form button,
+  html[data-theme] #main .rab-heading > .action-row :is(button.button, a.button),
+  html[data-theme] #analysis-dialog .dialog-actions > .button {
+    background: var(--ds-primary) !important;
+    color: var(--ds-primary-ink) !important;
+    border: 1px solid var(--ds-primary) !important;
+    height: var(--v19-control-h) !important;
+    min-height: var(--v19-control-h) !important;
+    padding: 0 13px !important;
+    font-size: var(--v19-font-body) !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    border-radius: var(--v19-radius-control) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+  }
+  html[data-theme] .button:hover:not(:disabled),
+  html[data-theme] button.button:hover:not(:disabled),
+  html[data-theme] a.button:hover:not(:disabled),
+  html[data-theme] .search-form button:hover:not(:disabled),
+  html[data-theme] #main .rab-heading > .action-row :is(button.button, a.button):hover:not(:disabled) {
+    background: var(--ds-primary-hover) !important;
+    border-color: var(--ds-primary-hover) !important;
+    color: var(--ds-primary-ink) !important;
+    box-shadow: 0 0 0 3px var(--ds-ring) !important;
+  }
+
+  /* Subtle, Export, Balloon & Inline RAB Table Buttons (beating #main #rab-table specificity) */
+  html[data-theme] .button.subtle,
+  html[data-theme] button.button.subtle,
+  html[data-theme] a.button.subtle,
+  html[data-theme] .rab-export-menu > summary.button,
+  html[data-theme] #main .rab-heading > .action-row summary.balloon-control,
+  html[data-theme] #main .compact-project-body .project-switch > .button,
+  html[data-theme] #main #rab-table .wbs-source > .text-action,
+  html[data-theme] #main #rab-table .quantity-row-link,
+  html[data-theme] #main #rab-table .balloon-control:not(.icon-only-control),
+  html[data-theme] .component-controls button,
+  html[data-theme] .reader-modes button {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border-strong) !important;
+    border-radius: var(--v19-radius-control) !important;
+    box-shadow: none !important;
+  }
+  html[data-theme] #main .rab-heading > .action-row summary.balloon-control,
+  html[data-theme] #main .compact-project-body .project-switch > .button {
+    height: var(--v19-control-h) !important;
+    min-height: var(--v19-control-h) !important;
+    padding: 0 13px !important;
+  }
+  html[data-theme] .button.subtle:hover:not(:disabled),
+  html[data-theme] .rab-export-menu > summary.button:hover,
+  html[data-theme] .balloon-control:hover:not(:disabled),
+  html[data-theme] .balloon-control.symbol-direction:hover:not(:disabled),
+  html[data-theme] .balloon-control.navigation-button:hover:not(:disabled),
+  html[data-theme] #main .rab-heading > .action-row .rab-export-menu > summary.balloon-control:hover,
+  html[data-theme] #main .compact-project-body .project-switch > .button:hover:not(:disabled),
+  html[data-theme] #main #rab-table .wbs-source > .text-action:hover,
+  html[data-theme] #main #rab-table .quantity-row-link:hover,
+  html[data-theme] #main #rab-table .balloon-control:hover:not(:disabled),
+  html[data-theme] #main #rab-table .balloon-control.symbol-direction:hover:not(:disabled),
+  html[data-theme] #main #rab-table .balloon-control.symbol-destructive:hover:not(:disabled),
+  html[data-theme] body > :is(button.balloon-control, a.balloon-control):hover:not(:disabled),
+  html[data-theme] .component-controls button:hover:not(:disabled) {
+    background: var(--ds-surface-2) !important;
+    border-color: var(--ds-primary) !important;
+    color: var(--ds-ink) !important;
+    box-shadow: 0 0 0 3px var(--ds-ring) !important;
+  }
+  html[data-theme] .reader-modes button.active {
+    background: var(--ds-primary) !important;
+    color: var(--ds-primary-ink) !important;
+    border-color: var(--ds-primary) !important;
+  }
+
+  /* [Fix #4] Disabled buttons & minor action buttons */
+  html[data-theme] .balloon-control:disabled,
+  html[data-theme] button:disabled,
+  html[data-theme] .button:disabled {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink-muted) !important;
+    border-color: var(--ds-border) !important;
+    box-shadow: none !important;
+    opacity: 0.55 !important;
+    cursor: not-allowed !important;
+  }
+  html[data-theme] .delete-button,
+  html[data-theme] .bookmark-button {
+    color: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .delete-button:hover,
+  html[data-theme] .bookmark-button:hover {
+    color: var(--ds-ink) !important;
+  }
+
+  html[data-theme] .button svg,
+  html[data-theme] .rab-export-menu > summary svg,
+  html[data-theme] .action-row svg,
+  html[data-theme] .icon-label-button svg,
+  html[data-theme] .add-icon,
+  html[data-theme] .smkk-jump-icon,
+  html[data-theme] .export-format-icon {
+    width: var(--v19-icon-sm) !important;
+    height: var(--v19-icon-sm) !important;
+    flex-shrink: 0 !important;
+  }
+  html[data-theme] .nav-symbol svg {
+    width: var(--v19-icon-md) !important;
+    height: var(--v19-icon-md) !important;
+  }
+
+  /* Inputs, Selects, Textareas — Clean recessed surface, single border */
+  html[data-theme] input:not([type="checkbox"]):not([type="radio"]):not([type="search"]),
+  html[data-theme] select,
+  html[data-theme] textarea {
+    background: var(--ds-input-bg) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-control) !important;
+    font-size: var(--v19-font-body) !important;
+    box-shadow: none !important;
+  }
+  html[data-theme] input:not([type="checkbox"]):not([type="radio"]):focus,
+  html[data-theme] select:focus,
+  html[data-theme] textarea:focus {
+    border-color: var(--ds-primary) !important;
+    outline: 2px solid var(--ds-ring) !important;
+    outline-offset: 0 !important;
+  }
+  html[data-theme] input::placeholder,
+  html[data-theme] textarea::placeholder {
+    color: var(--ds-placeholder) !important;
+  }
+
+  /* Search Bar Single-Frame (Zero Double-Box / White-Border Residue) */
+  html[data-theme] .title-filter,
+  html[data-theme] #main .catalog-tools .title-filter,
+  html[data-theme] #analysis-dialog .title-filter {
+    background: var(--ds-input-bg) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-control) !important;
+    padding: 0 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    box-shadow: none !important;
+  }
+  html[data-theme] .title-filter:focus-within,
+  html[data-theme] #analysis-dialog .title-filter:has(#picker-query):focus-within {
+    border-color: var(--ds-primary) !important;
+    outline: 2px solid var(--ds-ring) !important;
+    outline-offset: 0 !important;
+  }
+  html[data-theme] .title-filter input[type="search"],
+  html[data-theme] #main .title-filter input[type="search"],
+  html[data-theme] #analysis-dialog .title-filter input[type="search"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: var(--ds-ink) !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 4px !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+  }
+  html[data-theme] .title-filter .search-symbol {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    stroke: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .title-filter .search-symbol rect {
+    stroke: var(--ds-border-strong) !important;
+  }
+
+  /* Cards, Panels, Dialogs, SMKK, AI Assistant & Secondary Surfaces [Fix #3] */
+  html[data-theme] .ahs-card,
+  html[data-theme] .ai-card,
+  html[data-theme] #ai-panel,
+  html[data-theme] .smkk-panel,
+  html[data-theme] .manual-component-group,
+  html[data-theme] .budget-summary,
+  html[data-theme] .project-identity-form,
+  html[data-theme] .project-entry-choice,
+  html[data-theme] .saved-information-label,
+  html[data-theme] .catalog-coverage,
+  html[data-theme] .structural-segment-card,
+  html[data-theme] .used-ahs-entry,
+  html[data-theme] .quantity-calculation,
+  html[data-theme] .quantity-work-entry,
+  html[data-theme] .quantity-work-details,
+  html[data-theme] .quantity-mode-option,
+  html[data-theme] .quantity-mode-card,
+  html[data-theme] .quantity-general-card,
+  html[data-theme] .structural-param-panel,
+  html[data-theme] .structural-visual-panel,
+  html[data-theme] .structural-output-panel,
+  html[data-theme] .structural-sector-group,
+  html[data-theme] .hero,
+  html[data-theme] .document-card,
+  html[data-theme] .field-card,
+  html[data-theme] .saved-item,
+  html[data-theme] .search-result,
+  html[data-theme] .guide-banner,
+  html[data-theme] .source-note,
+  html[data-theme] .empty-state,
+  html[data-theme] .panel,
+  html[data-theme] .document-text,
+  html[data-theme] .rab-export-options,
+  html[data-theme] #analysis-dialog,
+  html[data-theme] dialog {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink-body) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-card) !important;
+    box-shadow: none !important;
+  }
+  html[data-theme] #ai-panel {
+    background: transparent !important;
+    border: none !important;
+  }
+  html[data-theme] .rab-export-options {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
+  }
+  html[data-theme] .rab-export-options button {
+    background: transparent !important;
+    color: var(--ds-ink) !important;
+    border: none !important;
+  }
+  html[data-theme] .rab-export-options button:hover {
+    background: var(--ds-surface-2) !important;
+  }
+  html[data-theme] #analysis-dialog .analysis-head,
+  html[data-theme] #analysis-dialog .ahs-frozen-head,
+  html[data-theme] .reader-bar,
+  html[data-theme] .reader-tools {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink) !important;
+    border-color: var(--ds-border) !important;
+  }
+  html[data-theme] .ahs-actions,
+  html[data-theme] .card-bottom {
+    border-top-color: var(--ds-border) !important;
+  }
+  html[data-theme] .component-editor-row > td,
+  html[data-theme] .empirical-choice,
+  html[data-theme] .ahs-evidence,
+  html[data-theme] .entry-line-icon,
+  html[data-theme] .doc-symbol,
+  html[data-theme] .adjusted-badge {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border-color: var(--ds-border) !important;
+  }
+  html[data-theme] .field-number {
+    color: var(--ds-border-strong) !important;
+  }
+  html[data-theme] .structural-sketch,
+  html[data-theme] #structural-sketch,
+  html[data-theme] .quantity-general-thumb {
+    background: var(--ds-sketch-bg) !important;
+    color: #1E3B2F !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: 10px !important;
+    padding: 8px;
+  }
+  html[data-theme="dark"] .col-status-badge.ok,
+  html[data-theme="dark"] .col-status-banner.ok {
+    background: rgba(127, 140, 106, 0.24) !important;
+    color: #D3DAD9 !important;
+    border: 1px solid #7F8C6A !important;
+  }
+
+  /* =========================================================================
+     5. Inline PROJECT AKTIF / Kelola Project on RAB & Rekapitulasi RAB
+     ========================================================================= */
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .rab-heading {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px 14px !important;
+    margin-bottom: 8px !important;
+  }
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    max-width: none !important;
+  }
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-rab-toolbar {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+  }
+  html[data-theme] .compact-project,
+  html[data-theme] .compact-project > summary,
+  html[data-theme] .compact-project-body,
+  html[data-theme] .project-switch {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink) !important;
+    border-color: var(--ds-border) !important;
+  }
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project {
+    width: auto !important;
+    max-width: 340px !important;
+    margin: 0 !important;
+    border-radius: var(--v19-radius-control) !important;
+    position: relative !important;
+  }
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary {
+    height: var(--v19-control-h) !important;
+    min-height: var(--v19-control-h) !important;
+    padding: 0 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: var(--v19-font-body) !important;
+    border-radius: var(--v19-radius-control) !important;
+    white-space: nowrap !important;
+  }
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary strong {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--v19-font-body) !important;
+    color: var(--ds-ink) !important;
+  }
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary span:first-child {
+    font-size: 10.5px !important;
+    letter-spacing: 0.05em;
+    color: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .compact-project-toggle {
+    color: var(--ds-secondary) !important;
+    font-weight: 600 !important;
+  }
+  html[data-theme] :is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > .compact-project-body {
+    position: absolute !important;
+    right: 0 !important;
+    top: calc(100% + 6px) !important;
+    z-index: 48 !important;
+    min-width: min(560px, 90vw) !important;
+    padding: 14px !important;
+    border-radius: var(--v19-radius-card) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+  }
+  html[data-theme] .page-freeze-controls:has(.compact-project[open]) {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* =========================================================================
+     6. Tables, Zero Corner/Line Residue, Auto-Fit Textareas & Frozen Headers
+     ========================================================================= */
+  html[data-theme] .table-wrap {
+    background: var(--ds-surface) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-card) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    box-shadow: none !important;
+  }
+  html[data-theme] .table-wrap > table {
+    border: none !important;
+    margin: 0 !important;
+    background: var(--ds-surface) !important;
+  }
+  html[data-theme] .table-wrap > table > thead > tr:first-child > th:first-child {
+    border-top-left-radius: 11px !important;
+  }
+  html[data-theme] .table-wrap > table > thead > tr:first-child > th:last-child {
+    border-top-right-radius: 11px !important;
+  }
+  html[data-theme] table th,
+  html[data-theme] .rab-table thead th,
+  html[data-theme] .scope-recap-table thead th,
+  html[data-theme] .quantity-table thead th,
+  html[data-theme] .workbook-hsd thead th,
+  html[data-theme] .workbook-ahs thead th,
+  html[data-theme] .resource-sheet thead th,
+  html[data-theme] .smkk-analysis-table thead th,
+  html[data-theme] .other-frozen-header,
+  html[data-theme] .rab-frozen-header,
+  html[data-theme] .other-frozen-header table,
+  html[data-theme] .other-frozen-header thead,
+  html[data-theme] .other-frozen-header th {
+    background: var(--ds-th-bg) !important;
+    color: var(--ds-th-ink) !important;
+    border-color: var(--ds-border) !important;
+    font-size: var(--v19-font-th) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.03em !important;
+    padding: 10px !important;
+    vertical-align: middle !important;
+  }
+  html[data-theme] .other-frozen-header,
+  html[data-theme] .rab-frozen-header {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+    border-bottom: 1px solid var(--ds-border-strong) !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+  html[data-theme] table td,
+  html[data-theme] .rab-table tbody td,
+  html[data-theme] .scope-recap-table tbody td,
+  html[data-theme] .quantity-table tbody td,
+  html[data-theme] .workbook-hsd tbody td,
+  html[data-theme] .workbook-ahs tbody td,
+  html[data-theme] .resource-sheet tbody td,
+  html[data-theme] .smkk-analysis-table tbody td {
+    background: var(--ds-surface) !important;
+    color: var(--ds-ink-body) !important;
+    border-color: var(--ds-border) !important;
+    font-size: var(--v19-font-body) !important;
+    vertical-align: middle !important;
+  }
+  html[data-theme] .rab-table tbody tr:hover td,
+  html[data-theme] .scope-recap-table tbody tr:hover td {
+    background: var(--ds-surface-2) !important;
+  }
+  html[data-theme] .wbs-heading td,
+  html[data-theme] .smkk-scope-row td,
+  html[data-theme] .scope-recap-table tfoot th,
+  html[data-theme] .scope-recap-table tfoot td,
+  html[data-theme] .analysis-totals,
+  html[data-theme] .group-row th,
+  html[data-theme] .workbook-ahs-title,
+  html[data-theme] .workbook-subtotal td,
+  html[data-theme] .workbook-group td,
+  html[data-theme] .resource-category th,
+  html[data-theme] .other-frozen-header .resource-category th,
+  html[data-theme] .tkdn-kind-row th,
+  html[data-theme] .tkdn-formula {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border-color: var(--ds-border) !important;
+  }
+  html[data-theme] .smkk-scope-row td {
+    background: var(--ds-surface-3) !important;
+  }
+
+  /* Compact Auto-Wrapping Textareas */
+  html[data-theme] .wbs-table textarea {
+    min-height: 34px !important;
+    height: auto !important;
+    max-height: 220px !important;
+    padding: 6px 8px !important;
+    line-height: 1.4 !important;
+    font-size: var(--v19-font-body) !important;
+    overflow-y: hidden !important;
+    resize: none !important;
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
+  }
+  html[data-theme] .wbs-heading textarea {
+    min-height: 32px !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+  html[data-theme] .wbs-heading textarea:hover,
+  html[data-theme] .wbs-heading textarea:focus {
+    background: var(--ds-input-bg) !important;
+    border-color: var(--ds-border) !important;
+  }
+  html[data-theme] .wbs-table input[type="number"],
+  html[data-theme] .wbs-table input[type="text"],
+  html[data-theme] .scope-recap-table input[type="number"] {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 4px 8px !important;
+    font-size: var(--v19-font-body) !important;
+  }
+
+  /* Rekapitulasi RAB & RAB Alignment */
+  .scope-recap-table {
+    min-width: 760px !important;
+    width: 100% !important;
+  }
+  .scope-recap-table th:nth-child(1),
+  .scope-recap-table td:nth-child(1),
+  #rab-table th:nth-child(1),
+  #rab-table td:nth-child(1) {
+    width: 54px !important;
+    min-width: 54px !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+  .scope-recap-table th:nth-child(2),
+  .scope-recap-table td:nth-child(2),
+  .scope-recap-table th:nth-child(7),
+  .scope-recap-table td:nth-child(7),
+  #rab-table th:nth-child(2),
+  #rab-table td:nth-child(2),
+  #rab-table th:nth-child(7),
+  #rab-table td:nth-child(7) {
+    text-align: left !important;
+  }
+  .scope-recap-table th:nth-child(4),
+  .scope-recap-table td:nth-child(4),
+  #rab-table th:nth-child(4),
+  #rab-table td:nth-child(4) {
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+  .scope-recap-table th:nth-child(3),
+  .scope-recap-table td:nth-child(3),
+  .scope-recap-table th:nth-child(5),
+  .scope-recap-table td:nth-child(5),
+  .scope-recap-table th:nth-child(6),
+  .scope-recap-table td:nth-child(6),
+  #rab-table th:nth-child(3),
+  #rab-table td:nth-child(3),
+  #rab-table th:nth-child(5),
+  #rab-table td:nth-child(5),
+  #rab-table th:nth-child(6),
+  #rab-table td:nth-child(6) {
+    text-align: right !important;
+  }
+
+  /* Budget Summary — uniform 13px, highlight ONLY Dibulatkan / final total */
+  html[data-theme] .budget-summary dt,
+  html[data-theme] .budget-summary dd {
+    font-size: var(--v19-font-body) !important;
+  }
+  html[data-theme] .budget-summary .summary-total dt,
+  html[data-theme] .budget-summary .summary-total dd {
+    font-size: var(--v19-font-total) !important;
+    font-weight: 700 !important;
+    color: var(--ds-total-ink) !important;
+  }
+
+  /* =========================================================================
+     7. Quantity Pekerjaan, Pills, Filter Tabs & Pustaka (Both Modes)
+     ========================================================================= */
+  html[data-theme] .quantity-calculation-heading,
+  html[data-theme] .quantity-work-bar,
+  html[data-theme] .used-ahs-entry > summary,
+  html[data-theme] .structural-segment-target,
+  html[data-theme] .structural-linked-result,
+  html[data-theme] .quantity-summary,
+  html[data-theme] .quantity-formula,
+  html[data-theme] .quantity-guide {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border-color: var(--ds-border) !important;
+  }
+  html[data-theme] .used-ahs-entry > summary * {
+    color: var(--ds-ink) !important;
+  }
+  html[data-theme] .structural-result-grid > article {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-card) !important;
+  }
+  html[data-theme] .structural-result-grid > article span,
+  html[data-theme] .structural-result-grid > article small {
+    color: var(--ds-ink-muted) !important;
+  }
+  html[data-theme] .structural-result-grid > article strong {
+    color: var(--ds-metric-ink) !important;
+  }
+  html[data-theme] .hero-badge,
+  html[data-theme] .card-tags > span,
+  html[data-theme] .structural-sector-radio span,
+  html[data-theme] .filter-tabs button,
+  html[data-theme] .quantity-structural-types button,
+  html[data-theme] .pustaka-view-nav a {
+    background: var(--ds-surface-2) !important;
+    color: var(--ds-ink) !important;
+    border: 1px solid var(--ds-border) !important;
+    border-radius: var(--v19-radius-control) !important;
+  }
+  html[data-theme] .filter-tabs button.active,
+  html[data-theme] .pustaka-view-nav a.active,
+  html[data-theme] .structural-sector-radio input[type="radio"]:checked + span {
+    background: var(--ds-primary) !important;
+    color: var(--ds-primary-ink) !important;
+    border-color: var(--ds-primary) !important;
+  }
+  html[data-theme] .complete-label {
+    background: color-mix(in srgb, var(--ds-secondary) 22%, transparent) !important;
+    color: var(--ds-ink) !important;
+  }
+  html[data-theme] .missing-label,
+  html[data-theme] .rab-alert,
+  html[data-theme] .quantity-ahs-warning {
+    background: color-mix(in srgb, var(--ds-accent) 24%, transparent) !important;
+    color: var(--ds-ink) !important;
+    border-color: var(--ds-border-strong) !important;
+  }
+
+  /* =========================================================================
+     8. Website Logo / Brand Mark & Splash Brand Harmonization (Light & Dark)
+     ========================================================================= */
+  html[data-theme="light"] .sidebar .brand-mark,
+  .sidebar .brand-mark {
+    background: #F5F0E6 !important;
+    color: #1E3B2F !important;
+    border: 1px solid #C8B48A !important;
+  }
+  html[data-theme="light"] .sidebar .brand-mark > span,
+  .sidebar .brand-mark > span {
+    color: #7F8C6A !important;
+  }
+  html[data-theme="light"] .sidebar .brand-dot,
+  .sidebar .brand-dot {
+    color: #C8B48A !important;
+  }
+  html[data-theme="light"] .app-home-brand-mark,
+  .app-home-brand-mark {
+    background: #1E3B2F !important;
+    color: #F5F0E6 !important;
+    border: 1px solid #7F8C6A !important;
+  }
+  html[data-theme="light"] .app-home-brand-mark > span,
+  .app-home-brand-mark > span {
+    color: #C8B48A !important;
+  }
+  html[data-theme="light"] .app-home-brand-name > strong > span,
+  .app-home-brand-name > strong > span {
+    color: #7F8C6A !important;
+  }
+
+  html[data-theme="dark"] .sidebar .brand-mark {
+    background: #44444E !important;
+    color: #D3DAD9 !important;
+    border: 1px solid #715A5A !important;
+  }
+  html[data-theme="dark"] .sidebar .brand-mark > span {
+    color: #9A8080 !important;
+  }
+  html[data-theme="dark"] .sidebar .brand-dot {
+    color: #B69B9B !important;
+  }
+  html[data-theme="dark"] .app-home-brand-mark {
+    background: #44444E !important;
+    color: #D3DAD9 !important;
+    border: 1px solid #715A5A !important;
+  }
+  html[data-theme="dark"] .app-home-brand-mark > span {
+    color: #9A8080 !important;
+  }
+  html[data-theme="dark"] .app-home-brand-name > strong > span {
+    color: #B69B9B !important;
+  }
 }
 
-/* [Item 3] Splash Page Dark Mode: replace bright white right split with deep dark-green/teal */
-html[data-theme="dark"] .app-home {
-  background: linear-gradient(135deg, #0b1220 0 58%, #0d3b38 58% 100%) !important;
-  color: #e2e8f0 !important;
-}
-html[data-theme="dark"] .app-home-copy h1,
-html[data-theme="dark"] .app-home-brand-name,
-html[data-theme="dark"] .app-home-flow h2 {
-  color: #f8fafc !important;
-}
-html[data-theme="dark"] .app-home-copy p,
-html[data-theme="dark"] .app-home-flow p {
-  color: #cbd5e1 !important;
-}
-html[data-theme="dark"] .app-home-kicker {
-  color: #5eead4 !important;
-}
-html[data-theme="dark"] .app-home-flow article {
-  background: rgba(15, 23, 42, 0.86) !important;
-  border-color: rgba(45, 212, 191, 0.24) !important;
-  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45) !important;
-}
-html[data-theme="dark"] .app-home-step {
-  color: #5eead4 !important;
-}
-html[data-theme="dark"] .app-home-symbol {
-  background: rgba(15, 118, 110, 0.25) !important;
-  color: #5eead4 !important;
-  border-color: rgba(45, 212, 191, 0.3) !important;
-}
-
-/* [Item 1] Theme toggle accessible on all pages including splash */
-.theme-mode-toggle {
-  z-index: 60 !important;
-  border-radius: var(--v19-radius-control) !important;
-  font-size: 12.5px !important;
-  height: 36px !important;
-  padding: 0 12px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  cursor: pointer !important;
-}
-
-/* [Item 7] Standardized heading hierarchy (Title on top, Eyebrow underneath) */
-.rab-heading.aligned-information-heading h1,
-.information-heading h1 {
-  font-size: var(--v19-font-h1) !important;
-  line-height: 1.25 !important;
-  margin: 0 0 3px 0 !important;
-}
-.rab-heading.aligned-information-heading .eyebrow,
-.information-heading .eyebrow,
-.analysis-head .eyebrow,
-.quantity-calculation-heading .eyebrow {
-  display: block;
-  font-size: var(--v19-font-eyebrow) !important;
-  letter-spacing: 0.06em !important;
-  margin: 2px 0 0 0 !important;
-  opacity: 0.8;
-}
-.analysis-head h2 {
-  font-size: 17px !important;
-  line-height: 1.3 !important;
-  margin: 0 !important;
-}
-
-/* [Item 8] Inline PROJECT AKTIF / Kelola Project on the exact same row as toolbar buttons */
-:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .rab-heading {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 10px 14px !important;
-  margin-bottom: 8px !important;
-}
-:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 8px !important;
-  max-width: none !important;
-}
-:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-rab-toolbar {
-  display: inline-flex !important;
-  align-items: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  position: relative !important;
-}
-:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project {
-  width: auto !important;
-  max-width: 340px !important;
-  margin: 0 !important;
-  border-radius: var(--v19-radius-control) !important;
-  position: relative !important;
-}
-:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary {
-  height: var(--v19-control-h) !important;
-  min-height: var(--v19-control-h) !important;
-  padding: 0 12px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  font-size: var(--v19-font-body) !important;
-  border-radius: var(--v19-radius-control) !important;
-  white-space: nowrap !important;
-}
-:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary strong {
-  max-width: 140px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--v19-font-body) !important;
-}
-:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > summary span:first-child {
-  font-size: 10.5px !important;
-  letter-spacing: 0.05em;
-  opacity: 0.78;
-}
-:is([data-freeze-page="rab"], [data-freeze-page="recap"]) .action-row .compact-project > .compact-project-body {
-  position: absolute !important;
-  right: 0 !important;
-  top: calc(100% + 6px) !important;
-  z-index: 48 !important;
-  min-width: min(560px, 90vw) !important;
-  padding: 14px !important;
-  border-radius: var(--v19-radius-card) !important;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2) !important;
-}
-.page-freeze-controls:has(.compact-project[open]) {
-  max-height: none !important;
-  overflow: visible !important;
-}
-
-/* [Items 5, 11, 12] Standardized buttons, inputs, border-radius, icons & font-size across ALL pages */
-.button,
-button.button,
-a.button,
-.rab-export-menu > summary.button,
-.action-row .button,
-.action-row .rab-export-menu > summary {
-  height: var(--v19-control-h) !important;
-  min-height: var(--v19-control-h) !important;
-  padding: 0 13px !important;
-  font-size: var(--v19-font-body) !important;
-  line-height: 1.2 !important;
-  border-radius: var(--v19-radius-control) !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  box-sizing: border-box !important;
-}
-.button svg,
-.rab-export-menu > summary svg,
-.action-row svg,
-.icon-label-button svg,
-.add-icon,
-.smkk-jump-icon,
-.export-format-icon {
-  width: var(--v19-icon-sm) !important;
-  height: var(--v19-icon-sm) !important;
-  flex-shrink: 0 !important;
-}
-.nav-symbol svg {
-  width: var(--v19-icon-md) !important;
-  height: var(--v19-icon-md) !important;
-}
-input:not([type="checkbox"]):not([type="radio"]),
-select,
-textarea,
-.icon-button,
-.trash-button,
-.saved-project-open,
-.row-tools button {
-  border-radius: var(--v19-radius-control) !important;
-  font-size: var(--v19-font-body) !important;
-}
-.ahs-card,
-.budget-summary,
-.project-identity-form,
-.project-entry-choice,
-.structural-segment-card,
-.structural-result-grid > article,
-.used-ahs-entry,
-.quantity-calculation,
-.quantity-work-entry,
-.table-wrap,
-.rab-export-options,
-#analysis-dialog {
-  border-radius: var(--v19-radius-card) !important;
-}
-
-/* [Item 6] Compact auto-wrapping textareas in RAB & all tables (no tall empty 82px boxes) */
-.wbs-table textarea {
-  min-height: 34px !important;
-  height: auto !important;
-  max-height: 220px !important;
-  padding: 6px 8px !important;
-  line-height: 1.4 !important;
-  font-size: var(--v19-font-body) !important;
-  overflow-y: hidden !important;
-  resize: none !important;
-  box-sizing: border-box !important;
-  vertical-align: middle !important;
-}
-.wbs-table input[type="number"],
-.wbs-table input[type="text"],
-.scope-recap-table input[type="number"] {
-  min-height: 34px !important;
-  height: 34px !important;
-  padding: 4px 8px !important;
-  font-size: var(--v19-font-body) !important;
-}
-
-/* [Items 5, 12 & Pages 9-10] Uniform table typography & header-to-cell alignment */
-.rab-table thead th,
-.scope-recap-table thead th,
-.quantity-table thead th,
-.workbook-hsd thead th,
-.workbook-ahs thead th,
-.resource-sheet thead th,
-.smkk-analysis-table thead th {
-  font-size: var(--v19-font-th) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.03em !important;
-  padding: 10px 10px !important;
-  vertical-align: middle !important;
-}
-.rab-table tbody td,
-.scope-recap-table tbody td,
-.quantity-table tbody td,
-.workbook-hsd tbody td,
-.workbook-ahs tbody td,
-.resource-sheet tbody td,
-.smkk-analysis-table tbody td {
-  font-size: var(--v19-font-body) !important;
-  vertical-align: middle !important;
-}
-/* Rekapitulasi RAB: fix NO wrapping, remove unnecessary horizontal scroll, align headers & cells */
-.scope-recap-table {
-  min-width: 760px !important;
-  width: 100% !important;
-}
-.scope-recap-table th:nth-child(1),
-.scope-recap-table td:nth-child(1) {
-  width: 54px !important;
-  min-width: 54px !important;
-  white-space: nowrap !important;
-  text-align: center !important;
-}
-.scope-recap-table th:nth-child(2),
-.scope-recap-table td:nth-child(2),
-.scope-recap-table th:nth-child(7),
-.scope-recap-table td:nth-child(7) {
-  text-align: left !important;
-}
-.scope-recap-table th:nth-child(4),
-.scope-recap-table td:nth-child(4) {
-  text-align: center !important;
-  white-space: nowrap !important;
-}
-.scope-recap-table th:nth-child(3),
-.scope-recap-table td:nth-child(3),
-.scope-recap-table th:nth-child(5),
-.scope-recap-table td:nth-child(5),
-.scope-recap-table th:nth-child(6),
-.scope-recap-table td:nth-child(6) {
-  text-align: right !important;
-}
-/* RAB WBS table header alignment matched with cell values */
-#rab-table th:nth-child(1),
-#rab-table td:nth-child(1) {
-  text-align: center !important;
-  white-space: nowrap !important;
-}
-#rab-table th:nth-child(2),
-#rab-table td:nth-child(2),
-#rab-table th:nth-child(7),
-#rab-table td:nth-child(7) {
-  text-align: left !important;
-}
-#rab-table th:nth-child(4),
-#rab-table td:nth-child(4) {
-  text-align: center !important;
-}
-#rab-table th:nth-child(3),
-#rab-table td:nth-child(3),
-#rab-table th:nth-child(5),
-#rab-table td:nth-child(5),
-#rab-table th:nth-child(6),
-#rab-table td:nth-child(6) {
-  text-align: right !important;
-}
-
-/* [Item 12] Summary panel typography: uniform 13px, highlight ONLY final/rounded total */
-.budget-summary dt,
-.budget-summary dd {
-  font-size: var(--v19-font-body) !important;
-}
-.budget-summary .summary-total dt,
-.budget-summary .summary-total dd {
-  font-size: var(--v19-font-total) !important;
-  font-weight: 700 !important;
-}
-
-/* [Item 10] Frozen table header overlay: eliminate row bleed-through & double-border seam */
-.other-frozen-header,
-.rab-frozen-header {
-  background: var(--forest) !important;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-  overflow: hidden !important;
-}
-.other-frozen-header table,
-.other-frozen-header thead,
-.other-frozen-header th {
-  background: var(--forest) !important;
-  border-bottom: none !important;
-}
-
-/* =========================================================================
-   [Items 5, 9, 10 & Pages 9-12] Comprehensive DARK MODE across ALL pages
-   ========================================================================= */
-html[data-theme="dark"] .page-freeze-controls,
-html[data-theme="dark"] .hsd-controls {
-  background: #0b1220 !important;
-  border-bottom: 1px solid #1e293b !important;
-}
-
-/* Frozen header in dark mode */
-html[data-theme="dark"] .other-frozen-header,
-html[data-theme="dark"] .rab-frozen-header,
-html[data-theme="dark"] .other-frozen-header table,
-html[data-theme="dark"] .other-frozen-header thead,
-html[data-theme="dark"] .other-frozen-header th,
-html[data-theme="dark"] .rab-table thead th,
-html[data-theme="dark"] .scope-recap-table thead th,
-html[data-theme="dark"] .quantity-table thead th,
-html[data-theme="dark"] .workbook-hsd thead th,
-html[data-theme="dark"] .workbook-ahs thead th,
-html[data-theme="dark"] .resource-sheet thead th,
-html[data-theme="dark"] .smkk-analysis-table thead th {
-  background: #132238 !important;
-  color: #f1f5f9 !important;
-  border-color: #24344d !important;
-}
-
-/* [Item 9] Kelola Project / compact-project / project-switch in dark mode */
-html[data-theme="dark"] .compact-project,
-html[data-theme="dark"] .compact-project > summary,
-html[data-theme="dark"] .compact-project-body,
-html[data-theme="dark"] .project-switch {
-  background: #111c2e !important;
-  color: #e2e8f0 !important;
-  border-color: #29384d !important;
-}
-html[data-theme="dark"] .compact-project > summary strong,
-html[data-theme="dark"] .compact-project > summary span,
-html[data-theme="dark"] .project-switch label,
-html[data-theme="dark"] #save-state {
-  color: #e2e8f0 !important;
-}
-html[data-theme="dark"] .compact-project-toggle {
-  color: #5eead4 !important;
-}
-
-/* Export dropdown menu & buttons in dark mode */
-html[data-theme="dark"] .rab-export-options {
-  background: #111c2e !important;
-  border-color: #29384d !important;
-  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.55) !important;
-}
-html[data-theme="dark"] .rab-export-options button {
-  background: transparent !important;
-  color: #e2e8f0 !important;
-}
-html[data-theme="dark"] .rab-export-options button:hover {
-  background: #1e293b !important;
-}
-html[data-theme="dark"] .button.subtle,
-html[data-theme="dark"] .rab-export-menu > summary.button {
-  background: #162235 !important;
-  color: #e2e8f0 !important;
-  border-color: #2c3e57 !important;
-}
-html[data-theme="dark"] .button.subtle:hover,
-html[data-theme="dark"] .rab-export-menu > summary.button:hover {
-  background: #1e2f47 !important;
-}
-
-/* RAB Table rows, WBS headings, SMKK scope row & hover in dark mode */
-html[data-theme="dark"] .wbs-heading td {
-  background: #16253b !important;
-  color: #f1f5f9 !important;
-  border-color: #263850 !important;
-}
-html[data-theme="dark"] .wbs-heading textarea {
-  color: #f8fafc !important;
-  background: #0f1a2c !important;
-  border-color: #2b3f5a !important;
-}
-html[data-theme="dark"] .smkk-scope-row td {
-  background: #142b29 !important;
-  color: #d1fae5 !important;
-  border-color: #1f4440 !important;
-}
-html[data-theme="dark"] .rab-table tbody tr:hover td,
-html[data-theme="dark"] .scope-recap-table tbody tr:hover td {
-  background: #162234 !important;
-}
-
-/* [Pages 9-10] Rekapitulasi RAB tfoot & Budget Summary in dark mode */
-html[data-theme="dark"] .scope-recap-table tfoot th,
-html[data-theme="dark"] .scope-recap-table tfoot td {
-  background: #142438 !important;
-  color: #f8fafc !important;
-  border-color: #2a3e58 !important;
-}
-html[data-theme="dark"] .budget-summary {
-  background: #111c2e !important;
-  color: #e2e8f0 !important;
-  border-color: #263850 !important;
-}
-html[data-theme="dark"] .budget-summary dt {
-  color: #cbd5e1 !important;
-}
-html[data-theme="dark"] .budget-summary dd {
-  color: #f8fafc !important;
-}
-html[data-theme="dark"] .budget-summary .summary-total dt,
-html[data-theme="dark"] .budget-summary .summary-total dd {
-  color: #5eead4 !important;
-}
-html[data-theme="dark"] .complete-label {
-  background: rgba(16, 185, 129, 0.16) !important;
-  color: #6ee7b7 !important;
-}
-html[data-theme="dark"] .missing-label {
-  background: rgba(245, 158, 11, 0.18) !important;
-  color: #fcd34d !important;
-}
-
-/* [Pages 11-12] Quantity Pekerjaan Dark Mode: structural cards, metrics & saved work list */
-html[data-theme="dark"] .quantity-calculation,
-html[data-theme="dark"] .structural-quantity-detail,
-html[data-theme="dark"] .quantity-work-entry,
-html[data-theme="dark"] .quantity-work-details {
-  background: #0f172a !important;
-  color: #e2e8f0 !important;
-  border-color: #24344d !important;
-}
-html[data-theme="dark"] .quantity-calculation-heading,
-html[data-theme="dark"] .quantity-work-bar {
-  background: #162338 !important;
-  color: #f1f5f9 !important;
-  border-color: #293c57 !important;
-}
-html[data-theme="dark"] .quantity-calculation-heading strong,
-html[data-theme="dark"] .quantity-calculation-heading small,
-html[data-theme="dark"] .quantity-calculation-heading .eyebrow {
-  color: #e2e8f0 !important;
-}
-html[data-theme="dark"] .structural-segment-card {
-  background: #111c2e !important;
-  color: #e2e8f0 !important;
-  border-color: #283a54 !important;
-}
-html[data-theme="dark"] .structural-segment-head,
-html[data-theme="dark"] .structural-segment-head strong,
-html[data-theme="dark"] .structural-segment-head span {
-  color: #f1f5f9 !important;
-}
-html[data-theme="dark"] .structural-result-grid > article {
-  background: #17253b !important;
-  color: #f8fafc !important;
-  border: 1px solid #2d4261 !important;
-}
-html[data-theme="dark"] .structural-result-grid > article span,
-html[data-theme="dark"] .structural-result-grid > article small {
-  color: #94a3b8 !important;
-}
-html[data-theme="dark"] .structural-result-grid > article strong {
-  color: #5eead4 !important;
-}
-html[data-theme="dark"] .structural-segment-target,
-html[data-theme="dark"] .structural-linked-result,
-html[data-theme="dark"] .quantity-summary,
-html[data-theme="dark"] .quantity-formula,
-html[data-theme="dark"] .quantity-guide {
-  background: #142236 !important;
-  color: #e2e8f0 !important;
-  border-color: #283b56 !important;
-}
-html[data-theme="dark"] .quantity-ahs-warning {
-  background: rgba(245, 158, 11, 0.14) !important;
-  color: #fde68a !important;
-  border-color: rgba(245, 158, 11, 0.35) !important;
-}
-html[data-theme="dark"] .used-ahs-entry {
-  background: #111c2e !important;
-  border-color: #263850 !important;
-  color: #e2e8f0 !important;
-}
-html[data-theme="dark"] .used-ahs-entry > summary {
-  background: #16243a !important;
-  color: #f1f5f9 !important;
-  border-color: #263850 !important;
-}
-html[data-theme="dark"] .used-ahs-entry > summary * {
-  color: #e2e8f0 !important;
-}
-html[data-theme="dark"] .quantity-mode-option {
-  background: #111c2e !important;
-  color: #e2e8f0 !important;
-  border-color: #293c57 !important;
-}
-html[data-theme="dark"] .quantity-mode-option:hover {
-  background: #192a44 !important;
-  border-color: #2dd4bf !important;
-}
-
-/* AHS, HSD, TKDN, Dialogs & Informasi Umum in Dark Mode */
-html[data-theme="dark"] .ahs-card,
-html[data-theme="dark"] .project-identity-form,
-html[data-theme="dark"] .project-entry-choice,
-html[data-theme="dark"] .saved-information-label,
-html[data-theme="dark"] .catalog-coverage {
-  background: #111c2e !important;
-  color: #e2e8f0 !important;
-  border-color: #263850 !important;
-}
-html[data-theme="dark"] .analysis-totals,
-html[data-theme="dark"] .group-row th,
-html[data-theme="dark"] .workbook-ahs-title,
-html[data-theme="dark"] .workbook-subtotal td,
-html[data-theme="dark"] .workbook-group td,
-html[data-theme="dark"] .resource-category th,
-html[data-theme="dark"] .other-frozen-header .resource-category th,
-html[data-theme="dark"] .tkdn-kind-row th,
-html[data-theme="dark"] .tkdn-formula {
-  background: #16243a !important;
-  color: #f1f5f9 !important;
-  border-color: #293c57 !important;
-}
-html[data-theme="dark"] .rab-alert {
-  background: rgba(245, 158, 11, 0.14) !important;
-  color: #fde68a !important;
-  border-color: rgba(245, 158, 11, 0.35) !important;
-}
-html[data-theme="dark"] #analysis-dialog,
-html[data-theme="dark"] #analysis-dialog .analysis-head,
-html[data-theme="dark"] #analysis-dialog .ahs-frozen-head {
-  background: #0f172a !important;
-  color: #e2e8f0 !important;
-  border-color: #263850 !important;
+/* [Fix #6] Print / PDF Safety: always crisp white paper & dark ink even when printing from Dark Mode */
+@media print {
+  html[data-theme="dark"],
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] .workspace,
+  html[data-theme="dark"] #printout,
+  html[data-theme="dark"] .print-sheet,
+  html[data-theme="dark"] .print-sheet table,
+  html[data-theme="dark"] .print-sheet td,
+  html[data-theme="dark"] .print-sheet th {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #999999 !important;
+  }
 }
