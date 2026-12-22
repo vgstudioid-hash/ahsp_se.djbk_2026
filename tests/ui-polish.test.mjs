@@ -39,7 +39,7 @@ test('v5.20.0.0: Compact auto-sizing textareas, inline project switcher & standa
   assert.match(rabApp, /<h1>\$\{title\}<\/h1><div class="eyebrow">AHSP SE DJBK NO\. 47 TAHUN 2026<\/div>/);
   assert.match(qtyUi, /<h2 id="analysis-title">Pilih Jenis Perhitungan Volume<\/h2><span class="eyebrow">/);
   assert.match(css, /\.scope-recap-table th:nth-child\(1\)[\s\S]*?white-space:\s*nowrap\s*!important/);
-  assert.equal(pkg.appVersion, 'v5.21.1.0');
+  assert.equal(pkg.appVersion, 'v5.22.0.0');
 });
 
 test('v5.20.0.0: Website logo, brand mark, and favicon adapt cleanly to Light & Dark palettes', () => {
@@ -61,7 +61,7 @@ test('v5.20.0.1: High-specificity html[data-theme] beats legacy dark mode, secon
   assert.match(css, /@media print\s*\{[\s\S]*?html\[data-theme="dark"\] #printout/);
 });
 
-test('v5.21.1.0: Master Audit Sprint 1-4 UI/UX, navigation, Terbilang, Pagu, Undo & AI polish', () => {
+test('v5.22.0.0: Master Audit Sprint 1-4 UI/UX, navigation, Terbilang, Pagu, Undo & AI polish', () => {
   const appJs = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   const refsHtml = fs.readFileSync(new URL('../references.html', import.meta.url), 'utf8');
   const wfJs = fs.readFileSync(new URL('../workbook-forms.js', import.meta.url), 'utf8');
@@ -82,7 +82,7 @@ test('v5.21.1.0: Master Audit Sprint 1-4 UI/UX, navigation, Terbilang, Pagu, Und
   assert.match(css, /\.budget-terbilang/);
 });
 
-test('v5.21.1.0: Custom confirm modal, AHS citation & duplicate, picker empty state, Quantity Undo & PDF spinner', () => {
+test('v5.22.0.0: Custom confirm modal, AHS citation & duplicate, picker empty state, Quantity Undo & PDF spinner', () => {
   const appJs = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   assert.doesNotMatch(rabApp, /if\(!confirm\(/);
   assert.match(rabApp, /data-confirm-delete-project/);
@@ -92,4 +92,16 @@ test('v5.21.1.0: Custom confirm modal, AHS citation & duplicate, picker empty st
   assert.match(appJs, /pdf-loading-spinner/);
   assert.match(css, /\.quantity-table select\[data-q-field="sign"\]/);
   assert.match(css, /#analysis-dialog \.dialog-actions/);
+});
+
+test('v5.22.0.0: Reports 01-03 granular fixes (sidebar contrast, clean card icon, saved panel padding, recap alignment & color-scheme dark)', () => {
+  assert.match(rabApp, /class="flow-word">Rencanakan/);
+  assert.match(rabApp, /app-home-step-card is-clickable/);
+  assert.match(rabApp, /entry-line-icon is-clean/);
+  assert.match(rabApp, /name="priceRegion"/);
+  assert.match(rabApp, /Project berhasil disimpan\./);
+  assert.match(css, /color-scheme:\s*dark/);
+  assert.match(css, /--sidebar-fg:\s*#EDF1F0/);
+  assert.match(css, /\.saved-information-label\s*\{[\s\S]*?padding:\s*16px 20px/);
+  assert.match(css, /\.scope-recap-table th:nth-child\(4\)/);
 });
